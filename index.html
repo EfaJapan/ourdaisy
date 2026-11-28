@@ -2983,6 +2983,15 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
   </div>
 </div><!-- /screen-catalog -->
 
+<!-- 2026-11-28 「おしえる」ボタン（どの画面でも、いちばん下に出る。クラスIDのときは出さない） -->
+<section class="ods-sec" id="ods-sec" aria-label="この図書館をおしえる">
+  <div class="ods-card">
+    <p>📣 この <ruby>図書館<rt>としょかん</rt></ruby>を、しりあいの おうちの <ruby>人<rt>ひと</rt></ruby>や <ruby>先生<rt>せんせい</rt></ruby>に おしえて ください。<span class="en">Please tell other families and teachers about this library.</span></p>
+    <button type="button" class="ods-btn" onclick="ODS.share()">📤 おしえる<span class="en">Share the library</span></button>
+    <p class="ods-msg" id="ods-msg" hidden></p>
+  </div>
+</section>
+
 <!-- =====================================================  FOOTER -->
 <footer class="site-footer">
   <div class="footer-logo-wrap">
@@ -5355,6 +5364,7 @@ async function rgSubmit() {
   if (!res.ok) return rgShowErr([], 'いま 登録できませんでした。もういちど おしてください。<br>Please try again.');
   // 登録できた → そのまま図書館へ
   LR.onAuth(res);
+  if (res.created && window.ODS) ODS.registered();   // 2026-11-28：共有されたアドレスから来た人の登録を数える（だれかは送らない）
   safe(() => { sessionStorage.setItem('efa_email', v.email); localStorage.setItem('efa_last_email', v.email); });
   try { _email = v.email; } catch (e) {}
   LR.closeRegister();
@@ -5665,6 +5675,7 @@ function odGoLogin() {
     ] },
     { c: 's2', t: '👪 おうちの ' + R('方', 'かた') + '・' + R('先生', 'せんせい') + '・' + R('支援者', 'しえんしゃ') + 'の ' + R('方', 'かた') + 'へ', en: 'For parents, teachers and supporters', items: [
       ['about', '🏠', 'OurDAISY とは', 'About OurDAISY'],
+      ['share', '📣', 'この ' + R('図書館', 'としょかん') + 'を おしえる', 'Tell others about this library'],   // 2026-11-28
       ['rules', '📜', R('図書館', 'としょかん') + 'の ルール', 'Library rules'],
       ['privacy', '🔒', R('個人情報', 'こじんじょうほう') + 'の ' + R('取', 'と') + 'り' + R('扱', 'あつか') + 'い', 'Privacy'],
       ['help', '❓', 'こまったとき', 'Help']
@@ -5727,6 +5738,21 @@ function odGoLogin() {
         ja('🏠 おうちで：おうちの ' + R('人', 'ひと') + 'と いっしょに ' + R('母語', 'ぼご') + 'で きいて、そのあと ' + R('日本語', 'にほんご') + 'で よんで みましょう。', 'At home: listen together in your family language, then try reading in Japanese.') +
         ja('🏫 ' + R('学校', 'がっこう') + 'や ことばの ' + R('教室', 'きょうしつ') + 'で：' + R('先生', 'せんせい') + 'や ' + R('支援者', 'しえんしゃ') + 'が、' + R('子', 'こ') + 'どもと いっしょに よめます。', 'At school or in a language class: teachers and supporters can read together with children.') +
         ja('✋ ' + R('本', 'ほん') + 'は、ボランティアの みなさんが ' + R('翻訳', 'ほんやく') + 'と ' + R('音声', 'おんせい') + 'の ' + R('確認', 'かくにん') + 'を して つくっています。', 'Volunteers translate the books and check the audio.') +
+        '</div>';
+    },
+    share: function () {   // 2026-11-28：「おしえる」（しくみは下の ODS。送るのは図書館の入口のアドレスと短い案内だけ）
+      return '<div class="odm-card">' +
+        ja('この ' + R('図書館', 'としょかん') + 'の アドレスを、LINE・WhatsApp・Zalo・Messenger などで おくれます。', 'You can send the library\'s address by LINE, WhatsApp, Zalo, Messenger and other apps.') +
+        ja('うけとった ' + R('人', 'ひと') + 'が ひらくと、いま えらんでいる ことばで ' + R('図書館', 'としょかん') + 'が ひらきます。', 'When they open it, the library opens in the language you are using now.') +
+        '</div>' +
+        btn('orange', 'id="ods-p-share" onclick="ODS.share()"', '📤 アプリで おくる', 'Send with an app') +
+        btn('', 'onclick="ODS.copy()"', '🔗 リンクを コピーする', 'Copy the link') +
+        btn('', 'onclick="ODS.qr()"', '🔳 QRコードを みせる', 'Show a QR code') +
+        '<p class="ods-msg" id="ods-pmsg" hidden></p><div class="ods-qr" id="ods-qr" hidden></div>' +
+        '<code class="ods-url" id="ods-url" data-od-skip></code>' +
+        '<div class="odm-card" style="margin-top:12px">' +
+        ja('おくるのは、' + R('図書館', 'としょかん') + 'の アドレスと みじかい ' + R('案内', 'あんない') + 'だけです。' + R('本', 'ほん') + 'や ファイルは おくらないで ください。', 'Only the library\'s address and a short message are sent. Please do not send books or files.') +
+        ja('この ボタンは、あなたの ' + R('名前', 'なまえ') + 'や メールアドレスを SNS の ' + R('会社', 'かいしゃ') + 'に おくりません。', 'This button does not send your name or email address to social media companies.') +
         '</div>';
     },
     rules: function () {
@@ -5947,6 +5973,7 @@ function odGoLogin() {
     $('odm-body').scrollTop = 0;
     if (p === 'leave') wireLeave();
     if (p === 'org') wireOrg();   // 2026-11-27：団体利用
+    if (p === 'share' && window.ODS) ODS.wire();   // 2026-11-28：おしえる
   }
   function open(page) {
     lastFocus = document.activeElement;
@@ -6260,6 +6287,132 @@ html.od-class .odm-item[data-odm-go="leave"], html.od-class .odm-item[data-odm-g
 .odo-more li{font-size:13px;line-height:1.65;margin:6px 0}
 @media (max-width:420px){.odo-mode{grid-template-columns:1fr}}
 </style>
+<!-- ===== 2026-11-28 「おしえる」ボタン：スマホの「共有」の画面を開く（SNS の部品は読み込まない）。数えるのは GAS の library_share.gs ===== -->
+<style id="ods-css">
+.ods-sec{background:#F7FBFF;padding:8px 16px 28px}
+.ods-card{max-width:560px;margin:0 auto;background:#fff;border:2px solid #F4B183;border-radius:18px;padding:16px 16px 18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.ods-card p{margin:0 0 12px;font-size:15px;line-height:1.7;color:#1A2E45}
+.ods-card p .en{display:block;font-size:12.5px;color:#546E7A}
+.ods-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;min-width:220px;padding:8px 22px;border:0;border-radius:26px;background:#E8730C;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.ods-btn .en{font-size:12px;font-weight:400;color:#fff!important;opacity:.95}
+.ods-qr{margin:12px auto 4px;text-align:center}
+.ods-qr svg{width:220px;height:220px;background:#fff;border-radius:8px}
+.ods-url{display:block;margin:8px 0 0;font-size:12px;color:#546E7A;word-break:break-all;user-select:all;-webkit-user-select:all}
+.ods-msg{margin:8px 0 0;font-size:14px;line-height:1.6;color:#1D6B3D}
+.ods-msg.bad{color:#A3361B}
+.ods-msg .en{display:block;font-size:12.5px;color:#546E7A}
+#ods-p-share[hidden], .ods-msg[hidden], .ods-qr[hidden]{display:none!important}
+html.od-class #ods-sec, html.od-class .odm-item[data-odm-go="share"]{display:none!important}
+</style>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'od_from_v1', DAYS = 30;
+  var MSG_JA = 'OurDAISY（アワデイジー）は、外国に ルーツを もつ 子どもの ための 無料の 電子図書館です。母語と 日本語で、声と いっしょに 絵本が よめます。';
+  var MSG_EN = 'OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.';
+  var QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+  var $ = function (id) { return document.getElementById(id); };
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function cls() { return document.documentElement.classList.contains('od-class'); }
+  function lang() { try { return (window.OD_I18N && OD_I18N.lang) || ''; } catch (e) { return ''; } }
+  function tr(s) { try { return (lang() && window.OD_I18N && OD_I18N.tr) ? (OD_I18N.tr(s) || s) : s; } catch (e) { return s; } }
+  function loggedIn() { try { return !!(window.LR && LR.token && LR.token()); } catch (e) { return false; } }
+
+  // 送るアドレス：図書館の入口だけ（本のページは送らない）。言葉と、数えるための印をつける
+  function link(from) {
+    var l = lang();
+    return location.origin + location.pathname + '?' + (l ? 'lang=' + l + '&' : '') + 'from=' + (from || 'share');
+  }
+  function text() { return lang() ? tr(MSG_EN) + '\n\n' + MSG_JA : MSG_JA + '\n' + MSG_EN; }
+
+  // 数える（名前・メール・通行証は送らない）
+  function hit(kind, from, l) {
+    try {
+      var url = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.GAS_URL) || ''; if (!url) return;
+      var body = new URLSearchParams({ action: 'share', kind: kind, from: from || '', lang: l === undefined ? lang() : l });
+      if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return;
+      fetch(url, { method: 'POST', body: body, mode: 'no-cors', keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function say(id, ja, en, bad) {
+    var m = $(id); if (!m) return;
+    m.className = 'ods-msg' + (bad ? ' bad' : '');
+    m.innerHTML = ja + '<span class="en">' + en + '</span>'; m.hidden = false;
+  }
+  function thanks() {   // メニューの「おしえる」のページから送ったときはそのページに、ほかは いちばん下の「おしえる」に出す
+    say($('ods-pmsg') ? 'ods-pmsg' : 'ods-msg', '✅ ありがとう！', 'Thank you for sharing!');
+  }
+
+  // 📤 おしえる：スマホの「共有」の画面。使えない端末では、メニューの「おしえる」のページ（コピー・QR）を開く
+  function share() {
+    if (cls()) return;
+    if (!navigator.share) { if (window.odm) odm.open('share'); return; }
+    navigator.share({ title: 'OurDAISY', text: text(), url: link('share') })
+      .then(function () { hit('sent', 'share'); thanks(); })
+      .catch(function (e) { if (e && e.name === 'AbortError') return; if (window.odm) odm.open('share'); });
+  }
+  function copy() {
+    var s = text() + '\n' + link('share');
+    var done = function () { hit('copy', 'share'); say('ods-pmsg', '✅ コピーしました。LINE などに はりつけて おくって ください。', 'Copied. Paste it into LINE or another app to send it.'); };
+    var fail = function () { say('ods-pmsg', 'リンクを コピーできませんでした。下の アドレスを 長おしして コピーして ください。', 'Could not copy the link. Press and hold the address below to copy it.', true); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(s).then(done, function () { legacy() ? done() : fail(); }); return; }
+    } catch (e) {}
+    legacy() ? done() : fail();
+    function legacy() {
+      try { var t = document.createElement('textarea'); t.value = s; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); var ok = document.execCommand('copy'); t.remove(); return ok; } catch (e) { return false; }
+    }
+  }
+  var qrLoading = null;
+  function qrLib() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    if (qrLoading) return qrLoading;
+    qrLoading = new Promise(function (ok, ng) {
+      var s = document.createElement('script'); s.src = QR_LIB; s.crossOrigin = 'anonymous';
+      s.onload = function () { window.qrcode ? ok(window.qrcode) : ng(); }; s.onerror = function () { qrLoading = null; ng(); };
+      document.head.appendChild(s);
+    });
+    return qrLoading;
+  }
+  function qr() {
+    var box = $('ods-qr'); if (!box) return;
+    var u = link('qr');
+    qrLib().then(function (Q) {
+      var q = Q(0, 'M'); q.addData(u); q.make();
+      box.innerHTML = q.createSvgTag(6, 24) + '<p class="odm-note">まわりの 人の スマホで よみとって もらって ください。<span class="en">Ask the other person to scan it with their phone.</span></p>';
+      box.hidden = false; hit('qr', 'qr');
+      box.scrollIntoView({ block: 'nearest' });
+    }).catch(function () { say('ods-pmsg', 'QRコードを 出せませんでした。インターネットを たしかめて ください。', 'Could not show the QR code. Please check your internet connection.', true); });
+  }
+  // メニューの「おしえる」のページを開いたとき（index.html のメニューの renderPage から呼ぶ）
+  function wire() {
+    var u = $('ods-url'); if (u) u.textContent = link('share');
+    var b = $('ods-p-share'); if (b) b.hidden = !navigator.share;
+  }
+  // 会員登録できたとき（rgSubmit から呼ぶ）：共有されたアドレスで来て30日以内なら、1回だけ数える
+  function registered() {
+    try {
+      var f = JSON.parse(ls(KEY) || 'null');
+      if (f && !f.done && Date.now() - f.t < DAYS * 864e5) { hit('register', f.f, f.l); f.done = 1; ls(KEY, JSON.stringify(f)); }
+    } catch (e) {}
+  }
+  // 共有されたアドレス（?from=share／qr／group）で来たとき：アドレスから from を消し、ログインしていない人だけ数える（同じ端末は30日に1回）
+  (function arrive() {
+    var m = /[?&]from=(share|qr|group)(?:&|$)/.exec(location.search); if (!m) return;   // group：まとめ役の方がグループに流す案内文
+    try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])from=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+    if (loggedIn()) return;
+    var f = null; try { f = JSON.parse(ls(KEY) || 'null'); } catch (e) {}
+    if (f && Date.now() - f.t < DAYS * 864e5) return;
+    var l = (/[?&]lang=([a-z]{2})/.exec(location.search) || [])[1] || '';
+    ls(KEY, JSON.stringify({ f: m[1], l: l, t: Date.now() }));
+    hit('visit', m[1], l);
+  })();
+
+  window.ODS = { share: share, copy: copy, qr: qr, wire: wire, registered: registered, link: link, text: text };
+})();
+</script>
+
 <!-- 画面の言葉の切り替え（2026-11-22 追加）。しくみは i18n/od-i18n.js、訳は i18n/<言語>.json -->
 <script src="i18n/od-i18n.js?v=1_2_3" defer></script>
 
