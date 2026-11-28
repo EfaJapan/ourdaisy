@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "Hindi tama ang class ID na ito. Paki-tsek sa iyong guro.",
   "This class ID has expired. Please ask your teacher.": "Expired na ang class ID na ito. Magtanong sa iyong guro.",
   "Class IDs are not available right now.": "Hindi pa magagamit ang mga class ID ngayon.",
-  "Could not connect. Please try again.": "Hindi makakonekta. Pakisubukang muli."
+  "Could not connect. Please try again.": "Hindi makakonekta. Pakisubukang muli.",
+  "Please tell other families and teachers about this library.": "Pakisabi sa ibang pamilya at mga guro ang tungkol sa aklatang ito.",
+  "Share the library": "Ibahagi ang aklatan",
+  "Tell others about this library": "Ikuwento sa iba ang aklatang ito",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "Maipapadala mo ang address ng aklatan sa LINE, WhatsApp, Zalo, Messenger at iba pang app.",
+  "When they open it, the library opens in the language you are using now.": "Pagbukas nila, lalabas ang aklatan sa wikang ginagamit mo ngayon.",
+  "Send with an app": "Ipadala gamit ang app",
+  "Copy the link": "Kopyahin ang link",
+  "Show a QR code": "Ipakita ang QR code",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "Ang address lang ng aklatan at maikling mensahe ang ipinapadala. Huwag magpadala ng mga aklat o file.",
+  "This button does not send your name or email address to social media companies.": "Hindi ipinapadala ng button na ito ang iyong pangalan o email sa mga kompanya ng social media.",
+  "Copied. Paste it into LINE or another app to send it.": "Nakopya na. I-paste sa LINE o ibang app para maipadala.",
+  "Could not copy the link. Press and hold the address below to copy it.": "Hindi makopya ang link. Pindutin nang matagal ang address sa ibaba para makopya.",
+  "Could not show the QR code. Please check your internet connection.": "Hindi maipakita ang QR code. Pakitingnan ang iyong internet.",
+  "Ask the other person to scan it with their phone.": "Ipa-scan ito sa kausap mo gamit ang kanyang phone.",
+  "Thank you for sharing!": "Salamat sa pagbabahagi!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "Ang OurDAISY ay isang libreng digital na aklatan para sa mga batang may pinagmulan sa ibang bansa. Makakabasa ang mga bata ng mga picture book na may audio sa wika ng kanilang pamilya at sa Japanese."
  }
 }

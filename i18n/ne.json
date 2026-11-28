@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "यो कक्षा ID मिलेन। शिक्षकसँग जाँच गर्नुहोस्।",
   "This class ID has expired. Please ask your teacher.": "यो कक्षा ID को म्याद सकियो। शिक्षकलाई सोध्नुहोस्।",
   "Class IDs are not available right now.": "अहिले कक्षा ID प्रयोग गर्न मिल्दैन।",
-  "Could not connect. Please try again.": "जडान हुन सकेन। फेरि प्रयास गर्नुहोस्।"
+  "Could not connect. Please try again.": "जडान हुन सकेन। फेरि प्रयास गर्नुहोस्।",
+  "Please tell other families and teachers about this library.": "यो पुस्तकालयबारे अरू परिवार र शिक्षकहरूलाई पनि भन्नुहोस्।",
+  "Share the library": "पुस्तकालय सेयर गर्नुहोस्",
+  "Tell others about this library": "यो पुस्तकालयबारे अरूलाई भन्नुहोस्",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "पुस्तकालयको ठेगाना LINE, WhatsApp, Zalo, Messenger र अरू एपबाट पठाउन सकिन्छ।",
+  "When they open it, the library opens in the language you are using now.": "उहाँहरूले खोल्दा, तपाईंले अहिले प्रयोग गरिरहेको भाषामा पुस्तकालय खुल्छ।",
+  "Send with an app": "एपबाट पठाउनुहोस्",
+  "Copy the link": "लिङ्क कपी गर्नुहोस्",
+  "Show a QR code": "QR कोड देखाउनुहोस्",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "पुस्तकालयको ठेगाना र छोटो सन्देश मात्र पठाइन्छ। किताब वा फाइल नपठाउनुहोस्।",
+  "This button does not send your name or email address to social media companies.": "यो बटनले तपाईंको नाम वा इमेल ठेगाना सामाजिक सञ्जाल कम्पनीलाई पठाउँदैन।",
+  "Copied. Paste it into LINE or another app to send it.": "कपी भयो। LINE वा अरू एपमा टाँसेर पठाउनुहोस्।",
+  "Could not copy the link. Press and hold the address below to copy it.": "लिङ्क कपी हुन सकेन। तलको ठेगाना थिचिराखेर कपी गर्नुहोस्।",
+  "Could not show the QR code. Please check your internet connection.": "QR कोड देखाउन सकिएन। इन्टरनेट जाँच गर्नुहोस्।",
+  "Ask the other person to scan it with their phone.": "अर्को व्यक्तिलाई आफ्नो फोनले स्क्यान गर्न भन्नुहोस्।",
+  "Thank you for sharing!": "सेयर गर्नुभएकोमा धन्यवाद!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY विदेशी मूल भएका बालबालिकाका लागि निःशुल्क डिजिटल पुस्तकालय हो। बालबालिकाले परिवारको भाषा र जापानी भाषामा आवाजसहित चित्रकथा पढ्न सक्छन्।"
  }
 }

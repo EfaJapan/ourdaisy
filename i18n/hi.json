@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "यह कक्षा ID सही नहीं है। अपने शिक्षक से जाँच करें।",
   "This class ID has expired. Please ask your teacher.": "इस कक्षा ID की अवधि खत्म हो गई है। अपने शिक्षक से पूछें।",
   "Class IDs are not available right now.": "अभी कक्षा ID उपलब्ध नहीं हैं।",
-  "Could not connect. Please try again.": "कनेक्ट नहीं हो सका। फिर से कोशिश करें।"
+  "Could not connect. Please try again.": "कनेक्ट नहीं हो सका। फिर से कोशिश करें।",
+  "Please tell other families and teachers about this library.": "इस पुस्तकालय के बारे में दूसरे परिवारों और शिक्षकों को भी बताएँ।",
+  "Share the library": "पुस्तकालय शेयर करें",
+  "Tell others about this library": "इस पुस्तकालय के बारे में दूसरों को बताएँ",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "आप पुस्तकालय का पता LINE, WhatsApp, Zalo, Messenger और दूसरे ऐप से भेज सकते हैं।",
+  "When they open it, the library opens in the language you are using now.": "जब वे इसे खोलेंगे, पुस्तकालय उसी भाषा में खुलेगा जो आप अभी इस्तेमाल कर रहे हैं।",
+  "Send with an app": "ऐप से भेजें",
+  "Copy the link": "लिंक कॉपी करें",
+  "Show a QR code": "QR कोड दिखाएँ",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "सिर्फ़ पुस्तकालय का पता और एक छोटा संदेश भेजा जाता है। किताबें या फ़ाइलें न भेजें।",
+  "This button does not send your name or email address to social media companies.": "यह बटन आपका नाम या ईमेल पता सोशल मीडिया कंपनियों को नहीं भेजता।",
+  "Copied. Paste it into LINE or another app to send it.": "कॉपी हो गया। भेजने के लिए LINE या दूसरे ऐप में पेस्ट करें।",
+  "Could not copy the link. Press and hold the address below to copy it.": "लिंक कॉपी नहीं हो सका। कॉपी करने के लिए नीचे दिए पते को दबाकर रखें।",
+  "Could not show the QR code. Please check your internet connection.": "QR कोड नहीं दिख सका। अपना इंटरनेट कनेक्शन जाँचें।",
+  "Ask the other person to scan it with their phone.": "दूसरे व्यक्ति से इसे अपने फ़ोन से स्कैन करने को कहें।",
+  "Thank you for sharing!": "शेयर करने के लिए धन्यवाद!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY विदेशी मूल वाले बच्चों के लिए एक मुफ़्त डिजिटल पुस्तकालय है। बच्चे अपने परिवार की भाषा और जापानी में आवाज़ के साथ चित्र-पुस्तकें पढ़ सकते हैं।"
  }
 }

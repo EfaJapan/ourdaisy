@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "ID kelas ini tidak benar. Tanyakan lagi kepada gurumu.",
   "This class ID has expired. Please ask your teacher.": "ID kelas ini sudah tidak berlaku. Tanyakan kepada gurumu.",
   "Class IDs are not available right now.": "ID kelas belum bisa dipakai sekarang.",
-  "Could not connect. Please try again.": "Tidak bisa tersambung. Coba lagi."
+  "Could not connect. Please try again.": "Tidak bisa tersambung. Coba lagi.",
+  "Please tell other families and teachers about this library.": "Ceritakan perpustakaan ini kepada keluarga lain dan para guru.",
+  "Share the library": "Bagikan perpustakaan",
+  "Tell others about this library": "Ceritakan perpustakaan ini kepada orang lain",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "Anda bisa mengirim alamat perpustakaan lewat LINE, WhatsApp, Zalo, Messenger, dan aplikasi lain.",
+  "When they open it, the library opens in the language you are using now.": "Saat dibuka, perpustakaan akan tampil dalam bahasa yang sedang Anda pakai.",
+  "Send with an app": "Kirim lewat aplikasi",
+  "Copy the link": "Salin tautan",
+  "Show a QR code": "Tampilkan kode QR",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "Yang dikirim hanya alamat perpustakaan dan pesan singkat. Jangan mengirim buku atau file.",
+  "This button does not send your name or email address to social media companies.": "Tombol ini tidak mengirim nama atau alamat email Anda ke perusahaan media sosial.",
+  "Copied. Paste it into LINE or another app to send it.": "Sudah disalin. Tempel di LINE atau aplikasi lain untuk mengirim.",
+  "Could not copy the link. Press and hold the address below to copy it.": "Tautan tidak bisa disalin. Tekan lama alamat di bawah untuk menyalin.",
+  "Could not show the QR code. Please check your internet connection.": "Kode QR tidak bisa ditampilkan. Periksa koneksi internet Anda.",
+  "Ask the other person to scan it with their phone.": "Minta orang lain memindainya dengan ponselnya.",
+  "Thank you for sharing!": "Terima kasih sudah berbagi!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY adalah perpustakaan digital gratis untuk anak-anak yang berakar dari luar negeri. Anak-anak bisa membaca buku bergambar dengan suara dalam bahasa keluarga dan bahasa Jepang."
  }
 }

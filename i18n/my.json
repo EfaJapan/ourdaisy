@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "ဤအတန်း ID မမှန်ပါ။ ဆရာနှင့် စစ်ဆေးပါ။",
   "This class ID has expired. Please ask your teacher.": "ဤအတန်း ID သက်တမ်းကုန်သွားပါပြီ။ ဆရာကို မေးပါ။",
   "Class IDs are not available right now.": "ယခု အတန်း ID များကို မသုံးနိုင်သေးပါ။",
-  "Could not connect. Please try again.": "ချိတ်ဆက်၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။"
+  "Could not connect. Please try again.": "ချိတ်ဆက်၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။",
+  "Please tell other families and teachers about this library.": "ဤစာကြည့်တိုက်အကြောင်းကို အခြားမိသားစုများနှင့် ဆရာများကို ပြောပြပေးပါ။",
+  "Share the library": "စာကြည့်တိုက်ကို မျှဝေရန်",
+  "Tell others about this library": "ဤစာကြည့်တိုက်အကြောင်း အခြားသူများကို ပြောပြရန်",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "စာကြည့်တိုက်၏ လိပ်စာကို LINE၊ WhatsApp၊ Zalo၊ Messenger နှင့် အခြားအက်ပ်များဖြင့် ပို့နိုင်သည်။",
+  "When they open it, the library opens in the language you are using now.": "သူတို့ဖွင့်လိုက်သောအခါ သင်ယခုသုံးနေသော ဘာသာစကားဖြင့် စာကြည့်တိုက် ပွင့်လာမည်။",
+  "Send with an app": "အက်ပ်ဖြင့် ပို့ရန်",
+  "Copy the link": "လင့်ခ်ကို ကူးယူရန်",
+  "Show a QR code": "QR ကုဒ်ကို ပြရန်",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "စာကြည့်တိုက်၏ လိပ်စာနှင့် စာတိုလေးကိုသာ ပို့သည်။ စာအုပ် သို့မဟုတ် ဖိုင်များကို မပို့ပါနှင့်။",
+  "This button does not send your name or email address to social media companies.": "ဤခလုတ်သည် သင့်အမည် သို့မဟုတ် အီးမေးလ်လိပ်စာကို ဆိုရှယ်မီဒီယာ ကုမ္ပဏီများထံ မပို့ပါ။",
+  "Copied. Paste it into LINE or another app to send it.": "ကူးယူပြီးပါပြီ။ LINE သို့မဟုတ် အခြားအက်ပ်တွင် ကပ်ပြီး ပို့ပါ။",
+  "Could not copy the link. Press and hold the address below to copy it.": "လင့်ခ်ကို ကူးယူ၍ မရပါ။ အောက်ပါ လိပ်စာကို ဖိထားပြီး ကူးယူပါ။",
+  "Could not show the QR code. Please check your internet connection.": "QR ကုဒ်ကို ပြ၍ မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ။",
+  "Ask the other person to scan it with their phone.": "တစ်ဖက်လူကို သူ့ဖုန်းဖြင့် စကင်ဖတ်ခိုင်းပါ။",
+  "Thank you for sharing!": "မျှဝေပေးလို့ ကျေးဇူးတင်ပါတယ်!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY သည် နိုင်ငံခြားဇာစ်မြစ်ရှိသော ကလေးများအတွက် အခမဲ့ ဒစ်ဂျစ်တယ် စာကြည့်တိုက် ဖြစ်သည်။ ကလေးများသည် မိသားစုဘာသာစကားနှင့် ဂျပန်ဘာသာဖြင့် အသံပါ ပုံပြင်စာအုပ်များကို ဖတ်နိုင်သည်။"
  }
 }

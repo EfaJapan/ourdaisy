@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "ລະຫັດຫ້ອງຮຽນນີ້ບໍ່ຖືກ. ກະລຸນາກວດກັບຄູ.",
   "This class ID has expired. Please ask your teacher.": "ລະຫັດຫ້ອງຮຽນນີ້ໝົດອາຍຸແລ້ວ. ກະລຸນາຖາມຄູ.",
   "Class IDs are not available right now.": "ຕອນນີ້ຍັງໃຊ້ລະຫັດຫ້ອງຮຽນບໍ່ໄດ້.",
-  "Could not connect. Please try again.": "ເຊື່ອມຕໍ່ບໍ່ໄດ້. ກະລຸນາລອງໃໝ່."
+  "Could not connect. Please try again.": "ເຊື່ອມຕໍ່ບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.",
+  "Please tell other families and teachers about this library.": "ກະລຸນາບອກຄອບຄົວອື່ນ ແລະ ຄູ ກ່ຽວກັບຫ້ອງສະໝຸດນີ້.",
+  "Share the library": "ແບ່ງປັນຫ້ອງສະໝຸດ",
+  "Tell others about this library": "ບອກຄົນອື່ນກ່ຽວກັບຫ້ອງສະໝຸດນີ້",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "ທ່ານສາມາດສົ່ງທີ່ຢູ່ຂອງຫ້ອງສະໝຸດທາງ LINE, WhatsApp, Zalo, Messenger ແລະ ແອັບອື່ນໆ ໄດ້.",
+  "When they open it, the library opens in the language you are using now.": "ເມື່ອເຂົາເຈົ້າເປີດ, ຫ້ອງສະໝຸດຈະເປີດເປັນພາສາທີ່ທ່ານໃຊ້ຢູ່ຕອນນີ້.",
+  "Send with an app": "ສົ່ງທາງແອັບ",
+  "Copy the link": "ສຳເນົາລິ້ງ",
+  "Show a QR code": "ສະແດງ QR code",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "ສົ່ງພຽງແຕ່ທີ່ຢູ່ຂອງຫ້ອງສະໝຸດ ແລະ ຂໍ້ຄວາມສັ້ນໆ. ກະລຸນາຢ່າສົ່ງປຶ້ມ ຫຼື ໄຟລ໌.",
+  "This button does not send your name or email address to social media companies.": "ປຸ່ມນີ້ບໍ່ສົ່ງຊື່ ຫຼື ອີເມວຂອງທ່ານໃຫ້ບໍລິສັດສື່ສັງຄົມ.",
+  "Copied. Paste it into LINE or another app to send it.": "ສຳເນົາແລ້ວ. ວາງໃສ່ LINE ຫຼື ແອັບອື່ນ ແລ້ວສົ່ງ.",
+  "Could not copy the link. Press and hold the address below to copy it.": "ສຳເນົາລິ້ງບໍ່ໄດ້. ກົດຄ້າງທີ່ຢູ່ຂ້າງລຸ່ມເພື່ອສຳເນົາ.",
+  "Could not show the QR code. Please check your internet connection.": "ສະແດງ QR code ບໍ່ໄດ້. ກະລຸນາກວດອິນເຕີເນັດ.",
+  "Ask the other person to scan it with their phone.": "ໃຫ້ອີກຄົນສະແກນດ້ວຍໂທລະສັບຂອງເຂົາ.",
+  "Thank you for sharing!": "ຂອບໃຈທີ່ແບ່ງປັນ!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY ແມ່ນຫ້ອງສະໝຸດດິຈິຕອນຟຣີ ສຳລັບເດັກທີ່ມີຮາກເຫງົ້າຢູ່ຕ່າງປະເທດ. ເດັກໆສາມາດອ່ານປຶ້ມນິທານພາບພ້ອມສຽງ ເປັນພາສາຂອງຄອບຄົວ ແລະ ພາສາຍີ່ປຸ່ນ."
  }
 }

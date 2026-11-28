@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "លេខសម្គាល់ថ្នាក់នេះមិនត្រឹមត្រូវទេ។ សូមពិនិត្យជាមួយគ្រូ។",
   "This class ID has expired. Please ask your teacher.": "លេខសម្គាល់ថ្នាក់នេះផុតកំណត់ហើយ។ សូមសួរគ្រូ។",
   "Class IDs are not available right now.": "ឥឡូវនេះ មិនអាចប្រើលេខសម្គាល់ថ្នាក់បានទេ។",
-  "Could not connect. Please try again.": "មិនអាចភ្ជាប់បានទេ។ សូមព្យាយាមម្ដងទៀត។"
+  "Could not connect. Please try again.": "មិនអាចភ្ជាប់បានទេ។ សូមព្យាយាមម្ដងទៀត។",
+  "Please tell other families and teachers about this library.": "សូមប្រាប់គ្រួសារផ្សេងទៀត និងគ្រូ អំពីបណ្ណាល័យនេះ។",
+  "Share the library": "ចែករំលែកបណ្ណាល័យ",
+  "Tell others about this library": "ប្រាប់អ្នកដទៃអំពីបណ្ណាល័យនេះ",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "អ្នកអាចផ្ញើអាសយដ្ឋានបណ្ណាល័យតាម LINE, WhatsApp, Zalo, Messenger និងកម្មវិធីផ្សេងៗទៀតបាន។",
+  "When they open it, the library opens in the language you are using now.": "ពេលពួកគេបើក បណ្ណាល័យនឹងបើកជាភាសាដែលអ្នកកំពុងប្រើឥឡូវនេះ។",
+  "Send with an app": "ផ្ញើតាមកម្មវិធី",
+  "Copy the link": "ចម្លងតំណ",
+  "Show a QR code": "បង្ហាញកូដ QR",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "ផ្ញើតែអាសយដ្ឋានបណ្ណាល័យ និងសារខ្លីប៉ុណ្ណោះ។ សូមកុំផ្ញើសៀវភៅ ឬឯកសារ។",
+  "This button does not send your name or email address to social media companies.": "ប៊ូតុងនេះមិនផ្ញើឈ្មោះ ឬអ៊ីមែលរបស់អ្នកទៅក្រុមហ៊ុនបណ្ដាញសង្គមទេ។",
+  "Copied. Paste it into LINE or another app to send it.": "បានចម្លងហើយ។ បិទភ្ជាប់ក្នុង LINE ឬកម្មវិធីផ្សេង ហើយផ្ញើ។",
+  "Could not copy the link. Press and hold the address below to copy it.": "មិនអាចចម្លងតំណបានទេ។ ចុចសង្កត់អាសយដ្ឋានខាងក្រោមដើម្បីចម្លង។",
+  "Could not show the QR code. Please check your internet connection.": "មិនអាចបង្ហាញកូដ QR បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត។",
+  "Ask the other person to scan it with their phone.": "សូមឲ្យអ្នកម្ខាងទៀតស្កេនដោយទូរស័ព្ទរបស់គេ។",
+  "Thank you for sharing!": "អរគុណសម្រាប់ការចែករំលែក!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY គឺជាបណ្ណាល័យឌីជីថលឥតគិតថ្លៃ សម្រាប់កុមារដែលមានដើមកំណើតនៅបរទេស។ កុមារអាចអានសៀវភៅរូបភាពដែលមានសំឡេង ជាភាសាគ្រួសារ និងភាសាជប៉ុន។"
  }
 }

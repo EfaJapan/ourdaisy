@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "รหัสห้องเรียนนี้ไม่ถูกต้อง ลองถามคุณครูอีกครั้ง",
   "This class ID has expired. Please ask your teacher.": "รหัสห้องเรียนนี้หมดอายุแล้ว ลองถามคุณครู",
   "Class IDs are not available right now.": "ตอนนี้ยังใช้รหัสห้องเรียนไม่ได้",
-  "Could not connect. Please try again.": "เชื่อมต่อไม่ได้ ลองอีกครั้ง"
+  "Could not connect. Please try again.": "เชื่อมต่อไม่ได้ ลองอีกครั้ง",
+  "Please tell other families and teachers about this library.": "ช่วยบอกครอบครัวอื่นๆ และคุณครูให้รู้จักห้องสมุดนี้ด้วย",
+  "Share the library": "แชร์ห้องสมุด",
+  "Tell others about this library": "บอกคนอื่นให้รู้จักห้องสมุดนี้",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "คุณส่งที่อยู่ของห้องสมุดทาง LINE, WhatsApp, Zalo, Messenger และแอปอื่นๆ ได้",
+  "When they open it, the library opens in the language you are using now.": "เมื่อผู้รับเปิด ห้องสมุดจะแสดงเป็นภาษาที่คุณใช้อยู่ตอนนี้",
+  "Send with an app": "ส่งทางแอป",
+  "Copy the link": "คัดลอกลิงก์",
+  "Show a QR code": "แสดง QR โค้ด",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "ส่งเฉพาะที่อยู่ของห้องสมุดและข้อความสั้นๆ เท่านั้น กรุณาอย่าส่งหนังสือหรือไฟล์",
+  "This button does not send your name or email address to social media companies.": "ปุ่มนี้ไม่ส่งชื่อหรืออีเมลของคุณให้บริษัทโซเชียลมีเดีย",
+  "Copied. Paste it into LINE or another app to send it.": "คัดลอกแล้ว วางใน LINE หรือแอปอื่นเพื่อส่ง",
+  "Could not copy the link. Press and hold the address below to copy it.": "คัดลอกลิงก์ไม่ได้ กดค้างที่อยู่ด้านล่างเพื่อคัดลอก",
+  "Could not show the QR code. Please check your internet connection.": "แสดง QR โค้ดไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต",
+  "Ask the other person to scan it with their phone.": "ให้อีกคนสแกนด้วยโทรศัพท์ของเขา",
+  "Thank you for sharing!": "ขอบคุณที่แชร์!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY คือห้องสมุดดิจิทัลฟรีสำหรับเด็กที่มีรากเหง้าจากต่างประเทศ เด็กๆ อ่านหนังสือภาพพร้อมเสียงได้ทั้งภาษาของครอบครัวและภาษาญี่ปุ่น"
  }
 }

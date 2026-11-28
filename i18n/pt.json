@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "Este código da turma não está certo. Confira com o professor.",
   "This class ID has expired. Please ask your teacher.": "Este código da turma já venceu. Pergunte ao professor.",
   "Class IDs are not available right now.": "Os códigos de turma não estão disponíveis agora.",
-  "Could not connect. Please try again.": "Não foi possível conectar. Tente de novo."
+  "Could not connect. Please try again.": "Não foi possível conectar. Tente de novo.",
+  "Please tell other families and teachers about this library.": "Conte sobre esta biblioteca para outras famílias e professores.",
+  "Share the library": "Compartilhar a biblioteca",
+  "Tell others about this library": "Conte para outras pessoas sobre esta biblioteca",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "Você pode enviar o endereço da biblioteca pelo LINE, WhatsApp, Zalo, Messenger e outros aplicativos.",
+  "When they open it, the library opens in the language you are using now.": "Quando a pessoa abrir, a biblioteca aparece no idioma que você está usando agora.",
+  "Send with an app": "Enviar por aplicativo",
+  "Copy the link": "Copiar o link",
+  "Show a QR code": "Mostrar o código QR",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "Só são enviados o endereço da biblioteca e uma mensagem curta. Não envie livros nem arquivos.",
+  "This button does not send your name or email address to social media companies.": "Este botão não envia seu nome nem seu e-mail para empresas de redes sociais.",
+  "Copied. Paste it into LINE or another app to send it.": "Copiado. Cole no LINE ou em outro aplicativo para enviar.",
+  "Could not copy the link. Press and hold the address below to copy it.": "Não foi possível copiar o link. Toque e segure o endereço abaixo para copiar.",
+  "Could not show the QR code. Please check your internet connection.": "Não foi possível mostrar o código QR. Verifique sua internet.",
+  "Ask the other person to scan it with their phone.": "Peça para a outra pessoa escanear com o celular dela.",
+  "Thank you for sharing!": "Obrigado por compartilhar!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "O OurDAISY é uma biblioteca digital gratuita para crianças com raízes no exterior. As crianças podem ler livros ilustrados com áudio na língua da família e em japonês."
  }
 }

@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "Mã lớp này không đúng. Hãy hỏi lại thầy cô.",
   "This class ID has expired. Please ask your teacher.": "Mã lớp này đã hết hạn. Hãy hỏi thầy cô.",
   "Class IDs are not available right now.": "Hiện chưa dùng được mã lớp.",
-  "Could not connect. Please try again.": "Không kết nối được. Hãy thử lại."
+  "Could not connect. Please try again.": "Không kết nối được. Hãy thử lại.",
+  "Please tell other families and teachers about this library.": "Hãy giới thiệu thư viện này cho các gia đình và thầy cô khác.",
+  "Share the library": "Chia sẻ thư viện",
+  "Tell others about this library": "Giới thiệu thư viện này cho người khác",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "Bạn có thể gửi địa chỉ thư viện qua LINE, WhatsApp, Zalo, Messenger và các ứng dụng khác.",
+  "When they open it, the library opens in the language you are using now.": "Khi người nhận mở ra, thư viện sẽ hiện bằng ngôn ngữ bạn đang dùng.",
+  "Send with an app": "Gửi bằng ứng dụng",
+  "Copy the link": "Sao chép liên kết",
+  "Show a QR code": "Hiện mã QR",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "Chỉ gửi địa chỉ thư viện và một lời nhắn ngắn. Xin đừng gửi sách hay tệp.",
+  "This button does not send your name or email address to social media companies.": "Nút này không gửi tên hay địa chỉ email của bạn cho các công ty mạng xã hội.",
+  "Copied. Paste it into LINE or another app to send it.": "Đã sao chép. Hãy dán vào LINE hoặc ứng dụng khác để gửi.",
+  "Could not copy the link. Press and hold the address below to copy it.": "Không sao chép được liên kết. Hãy nhấn giữ địa chỉ bên dưới để sao chép.",
+  "Could not show the QR code. Please check your internet connection.": "Không hiện được mã QR. Hãy kiểm tra kết nối internet.",
+  "Ask the other person to scan it with their phone.": "Hãy nhờ người kia quét mã bằng điện thoại của họ.",
+  "Thank you for sharing!": "Cảm ơn bạn đã chia sẻ!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY là thư viện số miễn phí dành cho trẻ em có nguồn gốc nước ngoài. Các em có thể đọc sách tranh có giọng đọc bằng tiếng mẹ đẻ và tiếng Nhật."
  }
 }

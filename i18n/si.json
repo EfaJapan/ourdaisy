@@ -380,6 +380,22 @@
   "This class ID is not correct. Please check it with your teacher.": "මෙම පන්ති ID එක නිවැරදි නැත. ගුරුතුමාගෙන් පරීක්ෂා කරන්න.",
   "This class ID has expired. Please ask your teacher.": "මෙම පන්ති ID එක කල් ඉකුත් වී ඇත. ගුරුතුමාගෙන් අසන්න.",
   "Class IDs are not available right now.": "දැනට පන්ති ID භාවිත කළ නොහැක.",
-  "Could not connect. Please try again.": "සම්බන්ධ විය නොහැකි විය. නැවත උත්සාහ කරන්න."
+  "Could not connect. Please try again.": "සම්බන්ධ විය නොහැකි විය. නැවත උත්සාහ කරන්න.",
+  "Please tell other families and teachers about this library.": "මෙම පුස්තකාලය ගැන වෙනත් පවුල්වලට සහ ගුරුවරුන්ට කියන්න.",
+  "Share the library": "පුස්තකාලය බෙදාගන්න",
+  "Tell others about this library": "මෙම පුස්තකාලය ගැන අන් අයට කියන්න",
+  "You can send the library's address by LINE, WhatsApp, Zalo, Messenger and other apps.": "පුස්තකාලයේ ලිපිනය LINE, WhatsApp, Zalo, Messenger සහ වෙනත් යෙදුම් හරහා යැවිය හැක.",
+  "When they open it, the library opens in the language you are using now.": "ඔවුන් එය විවෘත කළ විට, ඔබ දැන් භාවිත කරන භාෂාවෙන් පුස්තකාලය විවෘත වේ.",
+  "Send with an app": "යෙදුමකින් යවන්න",
+  "Copy the link": "සබැඳිය පිටපත් කරන්න",
+  "Show a QR code": "QR කේතය පෙන්වන්න",
+  "Only the library's address and a short message are sent. Please do not send books or files.": "යවන්නේ පුස්තකාලයේ ලිපිනය සහ කෙටි පණිවිඩයක් පමණි. පොත් හෝ ගොනු යවන්න එපා.",
+  "This button does not send your name or email address to social media companies.": "මෙම බොත්තම ඔබේ නම හෝ ඊමේල් ලිපිනය සමාජ මාධ්‍ය සමාගම්වලට යවන්නේ නැත.",
+  "Copied. Paste it into LINE or another app to send it.": "පිටපත් කළා. යැවීමට LINE හෝ වෙනත් යෙදුමක අලවන්න.",
+  "Could not copy the link. Press and hold the address below to copy it.": "සබැඳිය පිටපත් කළ නොහැකි විය. පිටපත් කිරීමට පහත ලිපිනය ඔබාගෙන සිටින්න.",
+  "Could not show the QR code. Please check your internet connection.": "QR කේතය පෙන්විය නොහැකි විය. අන්තර්ජාලය පරීක්ෂා කරන්න.",
+  "Ask the other person to scan it with their phone.": "අනෙක් පුද්ගලයාට ඔවුන්ගේ දුරකථනයෙන් එය ස්කෑන් කරන්න කියන්න.",
+  "Thank you for sharing!": "බෙදාගත්තාට ස්තූතියි!",
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY යනු විදේශ මූලයන් ඇති ළමුන් සඳහා වූ නොමිලේ ඩිජිටල් පුස්තකාලයකි. ළමුන්ට පවුලේ භාෂාවෙන් සහ ජපන් භාෂාවෙන් හඬ සමඟ පින්තූර පොත් කියවිය හැක."
  }
 }
