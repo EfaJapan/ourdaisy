@@ -5445,6 +5445,19 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   if (/(^|[?&])register(=|&|$)/.test(location.search.slice(1)) || location.hash === '#register') setTimeout(() => LR.openRegister(), 300);
 });
+// 2026-12-01：?book=BOOK-070-EJ で、その本をすぐ開く（ボランティアフォームの「読んで、みがく」から来たとき）。
+//   ログインと本の一覧の読み込みを待ってから開く（10分まで）。ログインしていなければ、ログインの画面のあとに開く
+(function () {
+  const m = /[?&]book=(BOOK-\d{3,}-[A-Z]{2})(?:&|$)/i.exec(location.search); if (!m) return;
+  const id = m[1].toUpperCase(); let n = 0;
+  const t = setInterval(() => {
+    if (++n > 1200) { clearInterval(t); return; }
+    if (!_loggedIn || !lrFind(id)) return;
+    clearInterval(t);
+    try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])book=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+    lrOpen(id);
+  }, 500);
+})();
 if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr-beta'; b.textContent = 'β版（ためし）'; document.body.appendChild(b); }
 })();
 </script>
