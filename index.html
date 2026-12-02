@@ -5841,47 +5841,62 @@ function odGoLogin() {
         months += opt(y + '-' + ('0' + mo).slice(-2) + '-01', y + '年' + mo + '月から' + (mo === 4 ? '（新しい年度）' : ''));
       }
       return '<div data-od-skip>' +
-        '<div class="odm-card"><p>OurDAISY は、外国にルーツをもつ子どもと家族、支援者などの<b>個人が無料で使う</b>図書館です。先生や支援者が、個人として会員登録をし、子どもといっしょに読むことは、これまでどおり無料です。</p>' +
-        '<p class="en">OurDAISY is free for individuals: children with roots abroad, their families and supporters. Teachers may register as individuals and read with children at no cost.</p></div>' +
+        '<div class="odm-card"><p>OurDAISY は、外国にルーツをもつ子どもと家族、支援者などの<b>個人が無料で使う</b>図書館です。先生や支援者が、個人として会員登録をし、子どもといっしょに読むことは、これまでどおり無料です。学校や図書館が、保護者や利用者にこの図書館を紹介すること（リンクやチラシ）も無料です。</p>' +
+        '<p class="en">OurDAISY is free for individuals: children with roots abroad, their families and supporters. Teachers may register as individuals and read with children at no cost. Schools and libraries may introduce OurDAISY to families for free.</p></div>' +
         '<h4>団体として使うとき<span class="en">Using OurDAISY as an organization</span></h4>' +
-        '<div class="odm-card"><p>学校・教育委員会・自治体・図書館・日本語教室などが、<b>授業や事業として子どもたちに使ってもらう</b>ときは、団体利用（年間契約）をお申し込みください。</p>' +
-        '<p class="en">Schools, boards of education, local governments, libraries and language classes that offer OurDAISY to children as part of their programs need an annual organizational plan.</p><ul>' +
+        '<div class="odm-card"><p>学校・教育委員会・図書館・自治体などが、<b>授業や事業として子どもたちに使ってもらう</b>ときは、団体利用（年間契約）をお申し込みください。</p>' +
+        '<p class="en">Schools, boards of education, libraries and local governments that offer OurDAISY to children as part of their programs can use an annual organizational plan.</p><ul>' +
         '<li>拠点（学校・教室・図書館）ごとに「クラスID」をお送りします。子どもは<b>名前もメールアドレスも入れずに</b>、クラスIDだけで読めます<span class="en">A class ID for each site. Children read without entering a name or email.</span></li>' +
         '<li>授業・教室・館内での一斉利用、大きな画面への投影ができます<span class="en">Group reading in class and on a projector</span></li>' +
         '<li>利用レポート（年2回）・オンライン研修（年1回）・新しい本のリクエスト<span class="en">Usage reports twice a year, online training once a year, and book requests</span></li>' +
         '</ul><p class="odm-note">本そのものは無料です。料金は、団体としての利用とそのためのサービスの対価です。著作権の許諾の条件により、クラスIDで読めるのは団体での利用が認められている本です（ダウンロードはできません）。</p></div>' +
         '<h4>料金（年額）<span class="en">Fees (per year)</span></h4>' +
-        '<div class="odm-card"><table class="odo-tbl"><tr><td>1拠点目</td><td id="odo-p1"></td></tr><tr><td>2〜10拠点目（1拠点あたり）</td><td id="odo-p2"></td></tr><tr><td>11拠点目から（1拠点あたり）</td><td id="odo-p3"></td></tr></table>' +
+        '<div class="odm-card"><p class="odo-who">学校・教育委員会<span class="en">Schools and boards of education</span></p><table class="odo-tbl"><tr><td>1拠点目</td><td id="odo-p1"></td></tr><tr><td>2〜10拠点目（1拠点あたり）</td><td id="odo-p2"></td></tr><tr><td>11拠点目から（1拠点あたり）</td><td id="odo-p3"></td></tr></table>' +
         '<div class="odo-calc"><label>使う拠点の数 <input type="number" id="odo-n" min="1" max="999" value="1" inputmode="numeric"></label><b id="odo-sum"></b></div>' +
         '<p class="odm-note">数えるのは、実際に使う拠点だけです（市内の全校ではありません）。年度は4月〜翌年3月。途中から始めるときは月割りです。<span id="odo-tax"></span></p>' +
         '<p class="en odm-note">Only the sites that actually use it are counted. The fiscal year runs April to March; mid-year starts are prorated by month.</p></div>' +
+        '<div class="odm-card"><p class="odo-who">公共図書館<span class="en">Public libraries</span></p>' +
+          '<div id="odo-lib-on" hidden><table class="odo-tbl"><tr><td>図書館が 1〜3館</td><td id="odo-l1"></td></tr><tr><td>4〜10館</td><td id="odo-l2"></td></tr><tr><td>11館以上</td><td id="odo-l3"></td></tr></table>' +
+          '<p class="odm-note">自治体の図書館全体（中央館と分館）で、1つの契約です。館内の端末や、おはなし会などの行事で、登録なしに読めます。</p></div>' +
+          '<p id="odo-lib-off" class="odm-note">図書館向けのプランは、いま準備中です。ご相談はメールでお寄せください。利用者の方へのご紹介（リンクやチラシ）は、無料でいつでもできます。</p></div>' +
+        '<div class="odm-card"><p class="odo-who">ボランティアで運営する日本語教室・母語教室・当事者団体<span class="en">Volunteer-run classes and community groups</span></p>' +
+          '<p><b>無料</b>です（クラスIDは1団体に1つ）。下の「申し込む」で、種別から選んでください。</p><p class="en">Free of charge (one class ID per group).</p>' +
+          '<p class="odm-note">公費や事業収入で運営する機関は、対象になりません。</p></div>' +
+        '<div class="odm-card"><p class="odo-who">自治体・国際交流協会・企業など<span class="en">Local governments, associations and companies</span></p>' +
+          '<p class="odm-note">使い方に合わせてご案内します。メールでご相談ください。</p></div>' +
         '<h4>申し込む<span class="en">Apply</span></h4>' +
         '<div id="odo-off" class="odm-card" hidden><p>団体利用の受付は、いま準備中です。ご相談はメールでお寄せください。</p><p class="en">Applications will open soon. Please contact us by email.</p>' +
         '<a class="odm-btn" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('OurDAISY 団体利用のご相談') + '">✉️ 団体利用について相談する<span class="en">Contact us</span></a></div>' +
         '<form id="odo-form" class="odm-card odo-form" novalidate>' +
+        '<label style="margin-top:0">種別<span class="en">Type</span><select name="type">' + ORG_TYPES.map(function (x) { return opt(x, x); }).join('') + '</select></label>' +
+        '<p class="odm-note" id="odo-type-note"></p>' +
+        '<div id="odo-consult" hidden><p>この種別のお申し込みは、いまメールでご相談を受けています。</p><p class="en">For this type, please contact us by email.</p>' +
+          '<a class="odm-btn" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('OurDAISY 団体利用のご相談') + '">✉️ メールで相談する<span class="en">Contact us</span></a></div>' +
+        '<div id="odo-fields">' +
         '<div class="odo-mode" role="radiogroup">' +
           '<label><input type="radio" name="mode" value="trial" checked><span><b>まず無料で試す</b><small id="odo-trial-t"></small><span class="en">Free trial</span></span></label>' +
           '<label><input type="radio" name="mode" value="quote"><span><b>見積りがほしい</b><small>見積書（PDF）がすぐメールで届きます</small><span class="en">Get a quote</span></span></label></div>' +
         '<label>団体名<span class="en">Organization</span><input name="org" maxlength="100" autocomplete="organization" required></label>' +
-        '<label>種別<span class="en">Type</span><select name="type">' + ['学校', '教育委員会', '自治体', '図書館', '日本語教室・NPO', 'その他'].map(function (x) { return opt(x, x); }).join('') + '</select></label>' +
         '<label>ご担当者のお名前<span class="en">Contact person</span><input name="person" maxlength="60" autocomplete="name" required></label>' +
         '<label>メールアドレス<span class="en">Email</span><input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required></label>' +
         '<label>電話（任意）<span class="en">Phone (optional)</span><input name="tel" type="tel" maxlength="30" autocomplete="tel"></label>' +
-        '<label>使う拠点の名前（1行に1つ）<span class="en">Sites, one per line</span><textarea name="sites" rows="4" placeholder="例：〇〇市立第一小学校&#10;〇〇市立第二小学校"></textarea></label>' +
+        '<label><span id="odo-sites-l">使う拠点の名前（1行に1つ）</span><span class="en" id="odo-sites-e">Sites, one per line</span><textarea name="sites" rows="4" placeholder="例：〇〇市立第一小学校&#10;〇〇市立第二小学校"></textarea></label>' +
         '<label class="odo-q">利用を始める月<span class="en">Start month</span><select name="start">' + months + '</select></label>' +
         '<label>連絡事項（任意）<span class="en">Notes (optional)</span><textarea name="note" rows="2" maxlength="500"></textarea></label>' +
         '<input name="website" tabindex="-1" autocomplete="off" class="odo-hp" aria-hidden="true">' +
         '<label class="odo-agree"><input type="checkbox" name="agree" value="1"> <span>「図書館のルール」と、下の「団体利用の条件」に同意します<span class="en">I agree to the library rules and the terms below.</span></span></label>' +
+        '<label class="odo-agree odo-vol"><input type="checkbox" name="volunteer" value="1"> <span>ボランティアで運営する団体です（公費や事業収入で運営する機関ではありません）<span class="en">We are a volunteer-run group, not funded by public money or business income.</span></span></label>' +
         '<p class="odo-err" id="odo-err"></p>' +
-        '<button type="submit" class="odm-btn orange" id="odo-go">申し込む<span class="en">Submit</span></button></form>' +
+        '<button type="submit" class="odm-btn orange" id="odo-go">申し込む<span class="en">Submit</span></button></div></form>' +
         '<div id="odo-done" class="odm-card" hidden></div>' +
         '<details class="odo-more"><summary>団体利用の条件<span class="en">Terms for organizations</span></summary><ul>' +
           '<li>契約は年度ごと（4月1日〜翌年3月31日）です。年度の途中から始めるときは、月割りの金額です。年度の途中で終えるときの返金はありません。</li>' +
           '<li>クラスIDは、申し込んだ拠点の中だけで使います。ほかの拠点・団体に渡したり、インターネットに公開したりしないでください。</li>' +
           '<li>本の画面・音声・ファイルを複製・再配布・改変しないでください。クラスIDで読めるのは、著作権の許諾の条件により団体での利用が認められている本です。許諾の条件が変わると、読める本が変わることがあります。</li>' +
           '<li>無料体験は、1つの団体につき1回です（' + '<span class="odo-td"></span>日間・<span class="odo-ts"></span>拠点まで）。体験と同じメールアドレスでお申し込みいただくと、体験のクラスIDをそのまま使えます。</li>' +
-          '<li>お支払いは、請求書による振込、またはクレジットカードです。入金（または発注）を確かめたあと、クラスIDをお送りします。</li>' +
-          '<li>サービスの内容は、よりよくするために変わることがあります。大きく変わるときは、前もってお知らせします。</li></ul></details>' +
+          '<li>お支払いは、請求書による振込、またはクレジットカードです。クレジットカードをご希望のときは、メールでお知らせください。カードで払える請求書をお送りします。入金（または発注）を確かめたあと、クラスIDをお送りします。</li>' +
+          '<li>サービスの内容は、よりよくするために変わることがあります。大きく変わるときは、前もってお知らせします。</li>' +
+          '<li>ボランティアで運営する日本語教室・母語教室・当事者団体は、無料で使えます（クラスIDは1団体に1つ）。公費や事業収入で運営する機関は対象になりません。期間は年度の終わりまでで、使われているあいだは自動で次の年度に続きます。</li></ul></details>' +
         '<details class="odo-more"><summary>導入の前に確かめること（学校・教育委員会の方へ）<span class="en">Before you start (for schools)</span></summary><ul>' +
           '<li><b>個人の情報</b>：クラスIDでは、子どもの名前・メールアドレスなどの個人の情報を集めません。記録するのは、クラスID・開いた本・ページ・読んだ時間・端末の種類だけです。</li>' +
           '<li><b>データの置き場</b>：記録は、エファジャパンが管理する Google のサービス（Google スプレッドシート）に保管します。法律にもとづく場合を除き、第三者に渡しません。</li>' +
@@ -6010,7 +6025,31 @@ function odGoLogin() {
   }
 
   // ── 団体利用（2026-11-27）：料金は GAS の CONFIG（ORG_～）の値を出す。申込みは library_org.gs の org_apply ──
-  var ORG_DEF = { ORG_ENABLED: 'FALSE', ORG_PRICE_FIRST: 30000, ORG_PRICE_2_10: 10000, ORG_PRICE_11: 5000, ORG_TRIAL_DAYS: 60, ORG_TRIAL_SITES: 3, ORG_TAX_NOTE: '' };
+  // 2026-12-02：種別ごとのプラン（library_org.gs v1.2.0 の LOR_PLAN_OF_ と同じ並び・同じ名前）。受け付ける種別は CONFIG の ORG_OPEN_TYPES
+  var ORG_DEF = { ORG_ENABLED: 'FALSE', ORG_PRICE_FIRST: 30000, ORG_PRICE_2_10: 10000, ORG_PRICE_11: 5000, ORG_TRIAL_DAYS: 60, ORG_TRIAL_SITES: 3, ORG_TAX_NOTE: '',
+                  ORG_LIB_PRICE_3: 30000, ORG_LIB_PRICE_10: 50000, ORG_LIB_PRICE_11: 80000, ORG_OPEN_TYPES: '学校,教育委員会,ボランティアの教室・当事者団体' };
+  var ORG_PLAN = { '学校': 'school', '教育委員会': 'school', '図書館': 'library', '図書館の運営会社': 'school', '自治体・国際交流協会': 'school', 'ボランティアの教室・当事者団体': 'partner', '企業・その他': 'consult' };
+  var ORG_TYPES = Object.keys(ORG_PLAN);
+  var ORG_TYPE_NOTE = { '図書館': '直営の公共図書館の方へ。自治体の図書館全体（中央館と分館）で、1つの契約です。', '図書館の運営会社': '指定管理などで図書館を運営する会社の方へ。運営する館を、まとめて申し込めます。',
+                        'ボランティアの教室・当事者団体': 'ボランティアで運営する日本語教室・母語教室・当事者団体は、無料です（クラスIDは1団体に1つ）。' };
+  function orgOpen(t) {
+    var p = ORG_PLAN[t]; if (!p || p === 'consult') return false;
+    return String(oc('ORG_OPEN_TYPES')).split(/[,、]/).map(function (x) { return x.trim(); }).indexOf(t) >= 0;
+  }
+  function paintType() {
+    var f = $('odo-form'); if (!f) return;
+    var t = f.elements.type.value, plan = ORG_PLAN[t], open = orgOpen(t);
+    $('odo-consult').hidden = open; $('odo-fields').hidden = !open;
+    f.classList.toggle('partner', plan === 'partner');
+    f.classList.toggle('quote', plan !== 'partner' && f.querySelector('input[name=mode]:checked').value === 'quote');
+    $('odo-sites-l').textContent = plan === 'partner' ? '教室・団体の名前' : plan === 'library' ? '図書館の名前（1行に1つ。中央館・分館など）' : '使う拠点の名前（1行に1つ）';
+    $('odo-sites-e').textContent = plan === 'partner' ? 'Name of your class or group' : plan === 'library' ? 'Libraries, one per line' : 'Sites, one per line';
+    f.elements.sites.rows = plan === 'partner' ? 1 : 4;
+    f.elements.sites.placeholder = plan === 'partner' ? '例：にほんご ひろば' : plan === 'library' ? '例：〇〇市立中央図書館\n〇〇市立北図書館' : '例：〇〇市立第一小学校\n〇〇市立第二小学校';
+    $('odo-type-note').textContent = ORG_TYPE_NOTE[t] || '';
+    $('odo-go').firstChild.textContent = plan === 'partner' ? '無料で申し込む' : '申し込む';
+    $('odo-err').textContent = '';
+  }
   var orgCfg = null;
   function oc(k) { var v = orgCfg && orgCfg[k]; return (v === undefined || v === null || String(v) === '') ? ORG_DEF[k] : v; }
   function yen(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '円'; }
@@ -6032,8 +6071,12 @@ function odGoLogin() {
     document.querySelectorAll('.odo-td').forEach(function (x) { x.textContent = oc('ORG_TRIAL_DAYS'); });
     document.querySelectorAll('.odo-ts').forEach(function (x) { x.textContent = oc('ORG_TRIAL_SITES'); });
     $('odo-tax').textContent = oc('ORG_TAX_NOTE') ? '　' + oc('ORG_TAX_NOTE') : '';
+    $('odo-l1').textContent = '年 ' + yen(oc('ORG_LIB_PRICE_3')); $('odo-l2').textContent = '年 ' + yen(oc('ORG_LIB_PRICE_10')); $('odo-l3').textContent = '年 ' + yen(oc('ORG_LIB_PRICE_11'));
     var on = String(oc('ORG_ENABLED')).toUpperCase() === 'TRUE';
+    var libOn = on && orgOpen('図書館');
+    $('odo-lib-on').hidden = !libOn; $('odo-lib-off').hidden = libOn;
     $('odo-off').hidden = on; $('odo-form').hidden = !on;
+    paintType();
     paintCalc();
   }
   function wireOrg() {
@@ -6041,25 +6084,28 @@ function odGoLogin() {
     fetchJsonWithRetry({ action: 'config' }, 2).then(function (c) { orgCfg = c || {}; paintOrg(); }).catch(function () { if (!orgCfg) { orgCfg = {}; paintOrg(); } });
     $('odo-n').addEventListener('input', paintCalc);
     var f = $('odo-form');
-    f.addEventListener('change', function () { f.classList.toggle('quote', f.querySelector('input[name=mode]:checked').value === 'quote'); });
+    f.addEventListener('change', function (e) { if (e.target && e.target.name === 'type') paintType(); else f.classList.toggle('quote', ORG_PLAN[f.elements.type.value] !== 'partner' && f.querySelector('input[name=mode]:checked').value === 'quote'); });
     f.addEventListener('submit', submitOrg);
   }
   var ORG_ERR = {
     org: '団体名を入れてください。', person: 'ご担当者のお名前を入れてください。', email: 'メールアドレスを確かめてください。',
     sites: '使う拠点の名前を、1つ以上入れてください。', agree: '条件への同意にチェックを入れてください。', type: '種別を選んでください。',
     trial_used: 'この団体（またはメールアドレス）は、すでにお申し込みがあります。続けて使うときは「見積りがほしい」を選んでください。',
-    off: '団体利用の受付は、いま準備中です。', busy: 'いま混みあっています。少し待ってから、もう一度お試しください。'
+    off: '団体利用の受付は、いま準備中です。', busy: 'いま混みあっています。少し待ってから、もう一度お試しください。',
+    consult: 'この種別のお申し込みは、いまメールでご相談を受けています。', declare: 'ボランティアで運営する団体であることのチェックを入れてください。',
+    partner_used: 'この団体（またはメールアドレス）は、すでにお申し込みがあります。クラスIDのメールをご確認ください。'
   };
   async function submitOrg(e) {
     e.preventDefault();
     var f = $('odo-form'), val = function (n) { return String(f.elements[n].value || '').trim(); };
-    var mode = f.querySelector('input[name=mode]:checked').value, err = $('odo-err');
-    var bad = !val('org') ? 'org' : !val('person') ? 'person' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) ? 'email' :
-              !val('sites') ? 'sites' : !f.elements.agree.checked ? 'agree' : '';
+    var plan = ORG_PLAN[val('type')], partner = plan === 'partner';
+    var mode = partner ? 'partner' : f.querySelector('input[name=mode]:checked').value, err = $('odo-err');
+    var bad = !orgOpen(val('type')) ? 'consult' : !val('org') ? 'org' : !val('person') ? 'person' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) ? 'email' :
+              !val('sites') ? 'sites' : !f.elements.agree.checked ? 'agree' : (partner && !f.elements.volunteer.checked) ? 'declare' : '';
     if (bad) { err.textContent = ORG_ERR[bad]; return; }
     err.textContent = '';
     var body = new URLSearchParams({ action: 'org_apply', mode: mode, org: val('org'), type: val('type'), person: val('person'), email: val('email'),
-      tel: val('tel'), sites: val('sites'), start: mode === 'quote' ? val('start') : '', note: val('note'), website: val('website'), agree: '1' });
+      tel: val('tel'), sites: val('sites'), start: mode === 'quote' ? val('start') : '', note: val('note'), website: val('website'), agree: '1', volunteer: partner ? '1' : '' });
     var go = $('odo-go'); go.disabled = true;
     var res = null;
     try { var r = await fetch(SITE_CONFIG.GAS_URL, { method: 'POST', body: body }); res = await r.json(); } catch (e2) { res = null; }
@@ -6067,7 +6113,9 @@ function odGoLogin() {
     if (!res) { err.textContent = 'いま送れませんでした。インターネットを確かめて、もう一度お試しください。'; return; }
     if (res.error) { err.textContent = ORG_ERR[res.error] || 'いま受け付けられませんでした。少し待ってから、もう一度お試しください。'; return; }
     var to = val('email'), done = $('odo-done');
-    done.innerHTML = res.mode === 'trial'
+    done.innerHTML = res.mode === 'partner'
+      ? '<p>✅ お申し込みありがとうございます。クラスIDを <b>' + to.replace(/</g, '&lt;') + '</b> にお送りしました（受付番号 ' + res.no + '）。無料でお使いいただけます。</p><p class="en">Thank you. We have emailed your class ID. It is free of charge.</p>'
+      : res.mode === 'trial'
       ? '<p>✅ お申し込みありがとうございます。クラスIDを <b>' + to.replace(/</g, '&lt;') + '</b> にお送りしました（受付番号 ' + res.no + '）。</p><p class="en">Thank you. We have emailed your class IDs.</p>'
       : (res.big ? '<p>✅ お見積りのご依頼を受け付けました（受付番号 ' + res.no + '）。拠点の数が多いため、担当者から個別にお送りします。</p>'
                  : '<p>✅ お見積り（' + yen(res.amount) + (res.months < 12 ? '・' + res.months + 'か月の月割り' : '') + '）を、PDF で <b>' + to.replace(/</g, '&lt;') + '</b> にお送りしました（受付番号 ' + res.no + '）。</p>') +
@@ -6278,6 +6326,9 @@ html.od-class .odm-item[data-odm-go="leave"], html.od-class .odm-item[data-odm-g
 
 <style>
 /* 2026-11-27：団体利用のページ */
+.odo-who{font-weight:800;font-size:15px;margin:0 0 6px;color:#1A2E45}.odo-who .en{display:block;font-weight:400;font-size:11px;opacity:.75}
+.odo-form .odo-vol{display:none!important}.odo-form.partner .odo-vol{display:flex!important}.odo-form.partner .odo-mode{display:none}
+#odo-type-note:empty{display:none}#odo-consult .odm-btn{margin-top:8px}
 .odo-tbl{width:100%;border-collapse:collapse;font-size:14px}.odo-tbl td{padding:6px 4px;border-bottom:1px solid #E3E9EF}.odo-tbl td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .odo-calc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;background:#F4F8FB;border-radius:10px;padding:8px 10px;font-size:14px}
 .odo-calc input{width:5em;font-size:16px;padding:4px 6px;margin-left:6px;border:1px solid #9FB4C7;border-radius:8px}
