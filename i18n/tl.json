@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "tl",
   "reviewed": false,
-  "strings": 368
+  "strings": 420
  },
  "t": {
   "+ Easy Japanese": "+ Madaling Japanese",
@@ -396,6 +396,34 @@
   "Could not show the QR code. Please check your internet connection.": "Hindi maipakita ang QR code. Pakitingnan ang iyong internet.",
   "Ask the other person to scan it with their phone.": "Ipa-scan ito sa kausap mo gamit ang kanyang phone.",
   "Thank you for sharing!": "Salamat sa pagbabahagi!",
-  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "Ang OurDAISY ay isang libreng digital na aklatan para sa mga batang may pinagmulan sa ibang bansa. Makakabasa ang mga bata ng mga picture book na may audio sa wika ng kanilang pamilya at sa Japanese."
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "Ang OurDAISY ay isang libreng digital na aklatan para sa mga batang may pinagmulan sa ibang bansa. Makakabasa ang mga bata ng mga picture book na may audio sa wika ng kanilang pamilya at sa Japanese.",
+  "Ideas for using the library": "Mga ideya sa paggamit ng aklatan",
+  "You can use OurDAISY at home and in class. Here are four ideas.": "Magagamit ang OurDAISY sa bahay at sa klase. Narito ang apat na ideya.",
+  "Read together as a family": "Magbasa nang sama-sama bilang pamilya",
+  "First, the parent reads the story alone.": "Una, basahin muna ng magulang ang kuwento.",
+  "Tell your child what the story is about, then listen to it together.": "Sabihin sa bata kung tungkol saan ang kuwento, saka sabay ninyong pakinggan.",
+  "Afterwards, talk in your family language: “Which part was fun?”": "Pagkatapos, mag-usap sa wika ng pamilya: “Aling bahagi ang pinakamasaya?”",
+  "Learn about your roots": "Kilalanin ang iyong pinagmulan",
+  "Choose books about culture, such as New Year, festivals and traditional games.": "Pumili ng aklat tungkol sa kultura, gaya ng Bagong Taon, pista at tradisyonal na laro.",
+  "Add your own words, like “When I was a child…”.": "Dagdagan ng sarili mong salita, gaya ng “Noong bata pa ako…”.",
+  "We are adding more books about culture.": "Magdadagdag pa kami ng mga aklat tungkol sa kultura.",
+  "Show it on a big screen in class": "Ipakita sa malaking screen sa klase",
+  "In a heritage language class, show the book on a TV or projector.": "Sa klase ng sariling wika, ipakita ang aklat sa TV o projector.",
+  "Read along with the voice, together with the teacher and friends.": "Magbasa kasabay ng boses, kasama ang guro at mga kaibigan.",
+  "A class ID makes group use easy. It is free for volunteer-run classes.": "Madaling gamitin nang sama-sama gamit ang class ID. Libre ito para sa mga klaseng pinapatakbo ng boluntaryo.",
+  "About class IDs": "Tungkol sa class ID",
+  "Enjoy it together": "Mag-enjoy nang sama-sama",
+  "Choose the “mother tongue + easy Japanese” version.": "Piliin ang bersyong “sariling wika + madaling Japanese”.",
+  "Children from Japan and children with other roots can enjoy the same book together.": "Ang mga batang Hapon at mga batang may ibang pinagmulan ay puwedeng mag-enjoy sa iisang aklat.",
+  "Try saying “hello” in each other’s languages.": "Subukang magsabi ng “hello” sa wika ng isa’t isa.",
+  "Words used on this page": "Mga salitang ginamit sa pahinang ito",
+  "Roots: your family’s home country and culture.": "Pinagmulan: ang bayan at kultura ng iyong pamilya.",
+  "Mother tongue: the language your family has spoken with you since you were small.": "Sariling wika: ang wikang ginagamit ng pamilya mo sa iyo mula pagkabata.",
+  "Heritage language class: a class to learn the family language, often run by volunteers.": "Klase ng sariling wika: klase para matuto ng wika ng pamilya, kadalasang pinapatakbo ng mga boluntaryo.",
+  "Easy Japanese: Japanese made simple enough for children in grades 1–3.": "Madaling Japanese: Japanese na pinasimple para maintindihan ng mga bata sa Grade 1–3.",
+  "If you have other good ideas, please tell us.": "Kung may iba kang magandang ideya, sabihin sa amin.",
+  "Send your idea": "Ipadala ang iyong ideya",
+  "Tell someone at home about this story!": "Ikuwento ang kuwentong ito sa isang kasama mo sa bahay!",
+  "Tell the friend next to you about this story!": "Ikuwento ang kuwentong ito sa katabi mong kaibigan!"
  }
 }

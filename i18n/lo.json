@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "lo",
   "reviewed": false,
-  "strings": 368
+  "strings": 420
  },
  "t": {
   "+ Easy Japanese": "+ ພາສາຍີ່ປຸ່ນແບບງ່າຍ",
@@ -396,6 +396,34 @@
   "Could not show the QR code. Please check your internet connection.": "ສະແດງ QR code ບໍ່ໄດ້. ກະລຸນາກວດອິນເຕີເນັດ.",
   "Ask the other person to scan it with their phone.": "ໃຫ້ອີກຄົນສະແກນດ້ວຍໂທລະສັບຂອງເຂົາ.",
   "Thank you for sharing!": "ຂອບໃຈທີ່ແບ່ງປັນ!",
-  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY ແມ່ນຫ້ອງສະໝຸດດິຈິຕອນຟຣີ ສຳລັບເດັກທີ່ມີຮາກເຫງົ້າຢູ່ຕ່າງປະເທດ. ເດັກໆສາມາດອ່ານປຶ້ມນິທານພາບພ້ອມສຽງ ເປັນພາສາຂອງຄອບຄົວ ແລະ ພາສາຍີ່ປຸ່ນ."
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY ແມ່ນຫ້ອງສະໝຸດດິຈິຕອນຟຣີ ສຳລັບເດັກທີ່ມີຮາກເຫງົ້າຢູ່ຕ່າງປະເທດ. ເດັກໆສາມາດອ່ານປຶ້ມນິທານພາບພ້ອມສຽງ ເປັນພາສາຂອງຄອບຄົວ ແລະ ພາສາຍີ່ປຸ່ນ.",
+  "Ideas for using the library": "ແນວຄິດການໃຊ້ຫ້ອງສະໝຸດ",
+  "You can use OurDAISY at home and in class. Here are four ideas.": "ໃຊ້ OurDAISY ໄດ້ທັງຢູ່ເຮືອນ ແລະ ໃນຫ້ອງຮຽນ. ນີ້ແມ່ນ 4 ແນວຄິດ.",
+  "Read together as a family": "ພໍ່ແມ່ ແລະ ລູກອ່ານນຳກັນ",
+  "First, the parent reads the story alone.": "ກ່ອນອື່ນ, ໃຫ້ພໍ່ແມ່ອ່ານນິທານເອງກ່ອນ.",
+  "Tell your child what the story is about, then listen to it together.": "ເລົ່າໃຫ້ລູກຟັງວ່ານິທານເລື່ອງນີ້ເວົ້າເຖິງຫຍັງ, ແລ້ວຟັງນຳກັນ.",
+  "Afterwards, talk in your family language: “Which part was fun?”": "ອ່ານແລ້ວ, ລອງລົມກັນເປັນພາສາຂອງຄອບຄົວ: “ຕອນໃດມ່ວນທີ່ສຸດ?”",
+  "Learn about your roots": "ຮູ້ຈັກຮາກເຫງົ້າຂອງຕົນເອງ",
+  "Choose books about culture, such as New Year, festivals and traditional games.": "ເລືອກປຶ້ມກ່ຽວກັບວັດທະນະທຳ ເຊັ່ນ: ປີໃໝ່, ບຸນປະເພນີ ແລະ ການຫຼິ້ນພື້ນເມືອງ.",
+  "Add your own words, like “When I was a child…”.": "ເລົ່າຕື່ມດ້ວຍຄຳເວົ້າຂອງຕົນເອງ ເຊັ່ນ: “ຕອນພໍ່/ແມ່ຍັງນ້ອຍ…”.",
+  "We are adding more books about culture.": "ພວກເຮົາຈະເພີ່ມປຶ້ມກ່ຽວກັບວັດທະນະທຳຕື່ມອີກ.",
+  "Show it on a big screen in class": "ສາຍໃສ່ຈໍໃຫຍ່ໃນຫ້ອງຮຽນ",
+  "In a heritage language class, show the book on a TV or projector.": "ໃນຫ້ອງຮຽນພາສາແມ່, ໃຫ້ສາຍປຶ້ມໃສ່ໂທລະທັດ ຫຼື ເຄື່ອງສາຍ.",
+  "Read along with the voice, together with the teacher and friends.": "ອ່ານຕາມສຽງ ພ້ອມກັບຄູ ແລະ ໝູ່ເພື່ອນ.",
+  "A class ID makes group use easy. It is free for volunteer-run classes.": "ມີລະຫັດຫ້ອງຮຽນ ກໍໃຊ້ຮ່ວມກັນໄດ້ງ່າຍ. ຫ້ອງຮຽນທີ່ອາສາສະໝັກເປີດ ໃຊ້ໄດ້ຟຣີ.",
+  "About class IDs": "ກ່ຽວກັບລະຫັດຫ້ອງຮຽນ",
+  "Enjoy it together": "ມ່ວນນຳກັນ",
+  "Choose the “mother tongue + easy Japanese” version.": "ເລືອກສະບັບ “ພາສາແມ່ + ພາສາຍີ່ປຸ່ນແບບງ່າຍ”.",
+  "Children from Japan and children with other roots can enjoy the same book together.": "ເດັກຍີ່ປຸ່ນ ແລະ ເດັກທີ່ມີຮາກເຫງົ້າອື່ນ ສາມາດມ່ວນກັບປຶ້ມຫົວດຽວກັນໄດ້.",
+  "Try saying “hello” in each other’s languages.": "ລອງເວົ້າ “ສະບາຍດີ” ເປັນພາສາຂອງກັນ ແລະ ກັນ.",
+  "Words used on this page": "ຄຳອະທິບາຍຄຳສັບໃນໜ້ານີ້",
+  "Roots: your family’s home country and culture.": "ຮາກເຫງົ້າ: ບ້ານເກີດ ແລະ ວັດທະນະທຳຂອງຄອບຄົວ.",
+  "Mother tongue: the language your family has spoken with you since you were small.": "ພາສາແມ່: ພາສາທີ່ຄອບຄົວເວົ້ານຳເຮົາມາຕັ້ງແຕ່ນ້ອຍ.",
+  "Heritage language class: a class to learn the family language, often run by volunteers.": "ຫ້ອງຮຽນພາສາແມ່: ຫ້ອງຮຽນເພື່ອຮຽນພາສາຂອງຄອບຄົວ, ສ່ວນຫຼາຍອາສາສະໝັກເປັນຜູ້ເປີດ.",
+  "Easy Japanese: Japanese made simple enough for children in grades 1–3.": "ພາສາຍີ່ປຸ່ນແບບງ່າຍ: ພາສາຍີ່ປຸ່ນທີ່ເຮັດໃຫ້ງ່າຍ ໃຫ້ນັກຮຽນປໍ 1–3 ເຂົ້າໃຈໄດ້.",
+  "If you have other good ideas, please tell us.": "ຖ້າມີແນວຄິດດີໆອື່ນອີກ, ບອກພວກເຮົາແດ່.",
+  "Send your idea": "ສົ່ງແນວຄິດ",
+  "Tell someone at home about this story!": "ລອງເລົ່ານິທານເລື່ອງນີ້ໃຫ້ຄົນຢູ່ເຮືອນຟັງເບິ່ງ!",
+  "Tell the friend next to you about this story!": "ລອງເລົ່ານິທານເລື່ອງນີ້ໃຫ້ໝູ່ທີ່ນັ່ງຂ້າງໆຟັງເບິ່ງ!"
  }
 }

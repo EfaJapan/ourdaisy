@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "th",
   "reviewed": false,
-  "strings": 368
+  "strings": 420
  },
  "t": {
   "+ Easy Japanese": "+ ภาษาญี่ปุ่นแบบง่าย",
@@ -396,6 +396,34 @@
   "Could not show the QR code. Please check your internet connection.": "แสดง QR โค้ดไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต",
   "Ask the other person to scan it with their phone.": "ให้อีกคนสแกนด้วยโทรศัพท์ของเขา",
   "Thank you for sharing!": "ขอบคุณที่แชร์!",
-  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY คือห้องสมุดดิจิทัลฟรีสำหรับเด็กที่มีรากเหง้าจากต่างประเทศ เด็กๆ อ่านหนังสือภาพพร้อมเสียงได้ทั้งภาษาของครอบครัวและภาษาญี่ปุ่น"
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY คือห้องสมุดดิจิทัลฟรีสำหรับเด็กที่มีรากเหง้าจากต่างประเทศ เด็กๆ อ่านหนังสือภาพพร้อมเสียงได้ทั้งภาษาของครอบครัวและภาษาญี่ปุ่น",
+  "Ideas for using the library": "ไอเดียการใช้ห้องสมุด",
+  "You can use OurDAISY at home and in class. Here are four ideas.": "ใช้ OurDAISY ได้ทั้งที่บ้านและในห้องเรียน นี่คือ 4 ไอเดีย",
+  "Read together as a family": "พ่อแม่ลูกอ่านด้วยกัน",
+  "First, the parent reads the story alone.": "ก่อนอื่น ให้พ่อแม่อ่านนิทานเองก่อน",
+  "Tell your child what the story is about, then listen to it together.": "เล่าให้ลูกฟังว่านิทานเรื่องนี้เกี่ยวกับอะไร แล้วฟังด้วยกัน",
+  "Afterwards, talk in your family language: “Which part was fun?”": "อ่านจบแล้ว ลองคุยกันด้วยภาษาของครอบครัว: “ตอนไหนสนุกที่สุด?”",
+  "Learn about your roots": "รู้จักรากเหง้าของตัวเอง",
+  "Choose books about culture, such as New Year, festivals and traditional games.": "เลือกหนังสือเกี่ยวกับวัฒนธรรม เช่น ปีใหม่ เทศกาล และการละเล่นพื้นบ้าน",
+  "Add your own words, like “When I was a child…”.": "เล่าเพิ่มด้วยคำพูดของตัวเอง เช่น “ตอนพ่อ/แม่ยังเด็ก…”",
+  "We are adding more books about culture.": "เราจะเพิ่มหนังสือเกี่ยวกับวัฒนธรรมต่อไป",
+  "Show it on a big screen in class": "ฉายบนจอใหญ่ในห้องเรียน",
+  "In a heritage language class, show the book on a TV or projector.": "ในห้องเรียนภาษาแม่ ให้ฉายหนังสือบนทีวีหรือโปรเจกเตอร์",
+  "Read along with the voice, together with the teacher and friends.": "อ่านตามเสียงไปพร้อมกับครูและเพื่อนๆ",
+  "A class ID makes group use easy. It is free for volunteer-run classes.": "ใช้รหัสห้องเรียนแล้วใช้ร่วมกันได้ง่าย ห้องเรียนที่อาสาสมัครดำเนินการใช้ได้ฟรี",
+  "About class IDs": "เกี่ยวกับรหัสห้องเรียน",
+  "Enjoy it together": "สนุกไปด้วยกัน",
+  "Choose the “mother tongue + easy Japanese” version.": "เลือกฉบับ “ภาษาแม่ + ภาษาญี่ปุ่นแบบง่าย”",
+  "Children from Japan and children with other roots can enjoy the same book together.": "เด็กญี่ปุ่นและเด็กที่มีรากเหง้าต่างกันสนุกกับหนังสือเล่มเดียวกันได้",
+  "Try saying “hello” in each other’s languages.": "ลองพูด “สวัสดี” เป็นภาษาของกันและกัน",
+  "Words used on this page": "คำอธิบายคำในหน้านี้",
+  "Roots: your family’s home country and culture.": "รากเหง้า: บ้านเกิดและวัฒนธรรมของครอบครัว",
+  "Mother tongue: the language your family has spoken with you since you were small.": "ภาษาแม่: ภาษาที่ครอบครัวพูดกับเรามาตั้งแต่เล็ก",
+  "Heritage language class: a class to learn the family language, often run by volunteers.": "ห้องเรียนภาษาแม่: ห้องเรียนสำหรับเรียนภาษาของครอบครัว ส่วนใหญ่อาสาสมัครเป็นผู้จัด",
+  "Easy Japanese: Japanese made simple enough for children in grades 1–3.": "ภาษาญี่ปุ่นแบบง่าย: ภาษาญี่ปุ่นที่ทำให้ง่ายพอที่เด็ก ป.1–3 เข้าใจได้",
+  "If you have other good ideas, please tell us.": "ถ้ามีไอเดียดีๆ อื่นอีก บอกเราได้เลย",
+  "Send your idea": "ส่งไอเดีย",
+  "Tell someone at home about this story!": "ลองเล่านิทานเรื่องนี้ให้คนที่บ้านฟังนะ!",
+  "Tell the friend next to you about this story!": "ลองเล่านิทานเรื่องนี้ให้เพื่อนข้างๆ ฟังนะ!"
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "es",
   "reviewed": false,
-  "strings": 368
+  "strings": 420
  },
  "t": {
   "+ Easy Japanese": "+ Japonés fácil",
@@ -396,6 +396,34 @@
   "Could not show the QR code. Please check your internet connection.": "No se pudo mostrar el código QR. Revisa tu conexión a internet.",
   "Ask the other person to scan it with their phone.": "Pide a la otra persona que lo escanee con su teléfono.",
   "Thank you for sharing!": "¡Gracias por compartir!",
-  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY es una biblioteca digital gratuita para niños con raíces en el extranjero. Los niños pueden leer libros ilustrados con audio en el idioma de su familia y en japonés."
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY es una biblioteca digital gratuita para niños con raíces en el extranjero. Los niños pueden leer libros ilustrados con audio en el idioma de su familia y en japonés.",
+  "Ideas for using the library": "Ideas para usar la biblioteca",
+  "You can use OurDAISY at home and in class. Here are four ideas.": "Puedes usar OurDAISY en casa y en clase. Aquí hay cuatro ideas.",
+  "Read together as a family": "Leer juntos en familia",
+  "First, the parent reads the story alone.": "Primero, el papá o la mamá lee el cuento solo.",
+  "Tell your child what the story is about, then listen to it together.": "Cuéntale a tu hijo de qué trata el cuento y luego escúchenlo juntos.",
+  "Afterwards, talk in your family language: “Which part was fun?”": "Después, conversen en el idioma de la familia: “¿Qué parte fue la más divertida?”",
+  "Learn about your roots": "Conocer tus raíces",
+  "Choose books about culture, such as New Year, festivals and traditional games.": "Elige libros sobre la cultura, como el Año Nuevo, las fiestas y los juegos tradicionales.",
+  "Add your own words, like “When I was a child…”.": "Agrega tus propias palabras, como “Cuando yo era pequeño/a…”.",
+  "We are adding more books about culture.": "Vamos a agregar más libros sobre la cultura.",
+  "Show it on a big screen in class": "Mostrarlo en una pantalla grande en clase",
+  "In a heritage language class, show the book on a TV or projector.": "En la clase de lengua materna, muestra el libro en un televisor o proyector.",
+  "Read along with the voice, together with the teacher and friends.": "Lean siguiendo la voz, junto con el maestro y los amigos.",
+  "A class ID makes group use easy. It is free for volunteer-run classes.": "Con el código de la clase es fácil usarlo en grupo. Es gratis para clases de voluntarios.",
+  "About class IDs": "Sobre el código de la clase",
+  "Enjoy it together": "Disfrutar juntos",
+  "Choose the “mother tongue + easy Japanese” version.": "Elige la versión “lengua materna + japonés fácil”.",
+  "Children from Japan and children with other roots can enjoy the same book together.": "Niños de Japón y niños con otras raíces pueden disfrutar juntos el mismo libro.",
+  "Try saying “hello” in each other’s languages.": "Prueben decir “hola” en el idioma del otro.",
+  "Words used on this page": "Palabras de esta página",
+  "Roots: your family’s home country and culture.": "Raíces: el país de origen y la cultura de tu familia.",
+  "Mother tongue: the language your family has spoken with you since you were small.": "Lengua materna: el idioma que tu familia te habla desde la infancia.",
+  "Heritage language class: a class to learn the family language, often run by volunteers.": "Clase de lengua materna: una clase para aprender el idioma de la familia, muchas veces dirigida por voluntarios.",
+  "Easy Japanese: Japanese made simple enough for children in grades 1–3.": "Japonés fácil: japonés tan sencillo que lo entienden niños de 1.º a 3.º de primaria.",
+  "If you have other good ideas, please tell us.": "Si tienes otras buenas ideas, cuéntanos.",
+  "Send your idea": "Enviar tu idea",
+  "Tell someone at home about this story!": "¡Cuéntale este cuento a alguien de tu casa!",
+  "Tell the friend next to you about this story!": "¡Cuéntale este cuento al amigo de al lado!"
  }
 }

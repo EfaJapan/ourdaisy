@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "my",
   "reviewed": false,
-  "strings": 368
+  "strings": 420
  },
  "t": {
   "+ Easy Japanese": "+ လွယ်ကူသော ဂျပန်ဘာသာ",
@@ -396,6 +396,34 @@
   "Could not show the QR code. Please check your internet connection.": "QR ကုဒ်ကို ပြ၍ မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ။",
   "Ask the other person to scan it with their phone.": "တစ်ဖက်လူကို သူ့ဖုန်းဖြင့် စကင်ဖတ်ခိုင်းပါ။",
   "Thank you for sharing!": "မျှဝေပေးလို့ ကျေးဇူးတင်ပါတယ်!",
-  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY သည် နိုင်ငံခြားဇာစ်မြစ်ရှိသော ကလေးများအတွက် အခမဲ့ ဒစ်ဂျစ်တယ် စာကြည့်တိုက် ဖြစ်သည်။ ကလေးများသည် မိသားစုဘာသာစကားနှင့် ဂျပန်ဘာသာဖြင့် အသံပါ ပုံပြင်စာအုပ်များကို ဖတ်နိုင်သည်။"
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY သည် နိုင်ငံခြားဇာစ်မြစ်ရှိသော ကလေးများအတွက် အခမဲ့ ဒစ်ဂျစ်တယ် စာကြည့်တိုက် ဖြစ်သည်။ ကလေးများသည် မိသားစုဘာသာစကားနှင့် ဂျပန်ဘာသာဖြင့် အသံပါ ပုံပြင်စာအုပ်များကို ဖတ်နိုင်သည်။",
+  "Ideas for using the library": "စာကြည့်တိုက်ကို အသုံးပြုနည်း အကြံဉာဏ်များ",
+  "You can use OurDAISY at home and in class. Here are four ideas.": "OurDAISY ကို အိမ်မှာရော စာသင်ခန်းမှာပါ သုံးနိုင်ပါသည်။ အကြံဉာဏ် လေးမျိုး ဖော်ပြပါမည်။",
+  "Read together as a family": "မိသားစုအတူ ဖတ်ရန်",
+  "First, the parent reads the story alone.": "ပထမဦးစွာ မိဘက ပုံပြင်ကို အရင်ဖတ်ထားပါ။",
+  "Tell your child what the story is about, then listen to it together.": "ပုံပြင်က ဘာအကြောင်းလဲဆိုတာ ကလေးကို ပြောပြပြီးမှ အတူတူ နားထောင်ပါ။",
+  "Afterwards, talk in your family language: “Which part was fun?”": "ပြီးရင် “ဘယ်နေရာက စိတ်ဝင်စားဖို့ကောင်းလဲ” လို့ မိသားစုဘာသာစကားနဲ့ မေးကြည့်ပါ။",
+  "Learn about your roots": "မိမိ၏ မူလအရင်းအမြစ်ကို သိရှိရန်",
+  "Choose books about culture, such as New Year, festivals and traditional games.": "နှစ်သစ်ကူး၊ ပွဲတော်များ၊ ရိုးရာကစားနည်းများကဲ့သို့ ယဉ်ကျေးမှုဆိုင်ရာ စာအုပ်များကို ရွေးပါ။",
+  "Add your own words, like “When I was a child…”.": "“မေမေ/ဖေဖေ ငယ်ငယ်တုန်းကလေ…” ဆိုပြီး ကိုယ်ပိုင်စကားနဲ့ ဖြည့်ပြောပေးပါ။",
+  "We are adding more books about culture.": "ယဉ်ကျေးမှုဆိုင်ရာ စာအုပ်များကို ဆက်လက် တိုးချဲ့သွားပါမည်။",
+  "Show it on a big screen in class": "စာသင်ခန်းတွင် မျက်နှာပြင်ကြီးဖြင့် ပြရန်",
+  "In a heritage language class, show the book on a TV or projector.": "မိခင်ဘာသာ သင်တန်းတွင် စာအုပ်ကို တီဗီ သို့မဟုတ် ပရိုဂျက်တာဖြင့် ပြပါ။",
+  "Read along with the voice, together with the teacher and friends.": "ဆရာနှင့် သူငယ်ချင်းများနှင့်အတူ အသံနှင့်အညီ လိုက်ဖတ်ပါ။",
+  "A class ID makes group use easy. It is free for volunteer-run classes.": "အတန်း ID ရှိလျှင် အဖွဲ့လိုက် အသုံးပြုရ လွယ်ကူပါသည်။ စေတနာ့ဝန်ထမ်းများ ဖွင့်သော သင်တန်းများအတွက် အခမဲ့ ဖြစ်ပါသည်။",
+  "About class IDs": "အတန်း ID အကြောင်း",
+  "Enjoy it together": "အတူတူ ပျော်ရွှင်ရန်",
+  "Choose the “mother tongue + easy Japanese” version.": "“မိခင်ဘာသာ + လွယ်ကူသော ဂျပန်ဘာသာ” ပုံစံကို ရွေးပါ။",
+  "Children from Japan and children with other roots can enjoy the same book together.": "ဂျပန်ကလေးများနှင့် အခြားမူလအရင်းအမြစ်ရှိ ကလေးများ စာအုပ်တစ်အုပ်တည်းကို အတူတူ ပျော်ရွှင်စွာ ဖတ်နိုင်ပါသည်။",
+  "Try saying “hello” in each other’s languages.": "တစ်ယောက်ဘာသာစကားနဲ့ တစ်ယောက် “မင်္ဂလာပါ” လို့ နှုတ်ဆက်ကြည့်ပါ။",
+  "Words used on this page": "ဤစာမျက်နှာတွင် သုံးထားသော စကားလုံးများ",
+  "Roots: your family’s home country and culture.": "မူလအရင်းအမြစ် - မိသားစု၏ ဇာတိနှင့် ယဉ်ကျေးမှု။",
+  "Mother tongue: the language your family has spoken with you since you were small.": "မိခင်ဘာသာ - ငယ်စဉ်ကတည်းက မိသားစုနှင့် ပြောလာခဲ့သော ဘာသာစကား။",
+  "Heritage language class: a class to learn the family language, often run by volunteers.": "မိခင်ဘာသာ သင်တန်း - မိသားစု၏ ဘာသာစကားကို သင်ယူသော သင်တန်း။ စေတနာ့ဝန်ထမ်းများ ဖွင့်ထားတာ များပါသည်။",
+  "Easy Japanese: Japanese made simple enough for children in grades 1–3.": "လွယ်ကူသော ဂျပန်ဘာသာ - မူလတန်း ပထမတန်းမှ တတိယတန်း (1–3) ကလေးများ နားလည်နိုင်အောင် လွယ်အောင်လုပ်ထားသော ဂျပန်ဘာသာ။",
+  "If you have other good ideas, please tell us.": "တခြား အသုံးပြုနည်းကောင်းများ ရှိပါက ပြောပြပေးပါ။",
+  "Send your idea": "အကြံဉာဏ် ပို့ရန်",
+  "Tell someone at home about this story!": "ဒီပုံပြင်ကို အိမ်က လူကြီးတွေကို ပြန်ပြောပြကြည့်ရအောင်!",
+  "Tell the friend next to you about this story!": "ဒီပုံပြင်ကို ဘေးက သူငယ်ချင်းကို ပြန်ပြောပြကြည့်ရအောင်!"
  }
 }

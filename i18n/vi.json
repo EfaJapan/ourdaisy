@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "vi",
   "reviewed": false,
-  "strings": 368
+  "strings": 420
  },
  "t": {
   "+ Easy Japanese": "+ Tiếng Nhật dễ",
@@ -396,6 +396,34 @@
   "Could not show the QR code. Please check your internet connection.": "Không hiện được mã QR. Hãy kiểm tra kết nối internet.",
   "Ask the other person to scan it with their phone.": "Hãy nhờ người kia quét mã bằng điện thoại của họ.",
   "Thank you for sharing!": "Cảm ơn bạn đã chia sẻ!",
-  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY là thư viện số miễn phí dành cho trẻ em có nguồn gốc nước ngoài. Các em có thể đọc sách tranh có giọng đọc bằng tiếng mẹ đẻ và tiếng Nhật."
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY là thư viện số miễn phí dành cho trẻ em có nguồn gốc nước ngoài. Các em có thể đọc sách tranh có giọng đọc bằng tiếng mẹ đẻ và tiếng Nhật.",
+  "Ideas for using the library": "Ý tưởng sử dụng thư viện",
+  "You can use OurDAISY at home and in class. Here are four ideas.": "Có thể dùng OurDAISY ở nhà và ở lớp học. Dưới đây là bốn ý tưởng.",
+  "Read together as a family": "Cả nhà cùng đọc",
+  "First, the parent reads the story alone.": "Trước tiên, bố mẹ tự đọc câu chuyện.",
+  "Tell your child what the story is about, then listen to it together.": "Kể cho con nghe câu chuyện nói về điều gì, rồi cùng nhau nghe.",
+  "Afterwards, talk in your family language: “Which part was fun?”": "Sau đó, hãy trò chuyện bằng tiếng của gia đình: “Đoạn nào vui nhất?”",
+  "Learn about your roots": "Tìm hiểu về cội nguồn",
+  "Choose books about culture, such as New Year, festivals and traditional games.": "Chọn sách về văn hóa như Tết, lễ hội và trò chơi dân gian.",
+  "Add your own words, like “When I was a child…”.": "Hãy kể thêm bằng lời của mình, như “Hồi bố/mẹ còn nhỏ…”.",
+  "We are adding more books about culture.": "Chúng tôi sẽ có thêm nhiều sách về văn hóa.",
+  "Show it on a big screen in class": "Chiếu lên màn hình lớn ở lớp học",
+  "In a heritage language class, show the book on a TV or projector.": "Ở lớp học tiếng mẹ đẻ, hãy chiếu sách lên tivi hoặc máy chiếu.",
+  "Read along with the voice, together with the teacher and friends.": "Cùng thầy cô và các bạn đọc theo giọng đọc.",
+  "A class ID makes group use easy. It is free for volunteer-run classes.": "Có mã lớp thì dùng chung cả lớp rất dễ. Các lớp do tình nguyện viên tổ chức được dùng miễn phí.",
+  "About class IDs": "Về mã lớp",
+  "Enjoy it together": "Cùng nhau vui đọc",
+  "Choose the “mother tongue + easy Japanese” version.": "Chọn phiên bản “tiếng mẹ đẻ + tiếng Nhật dễ”.",
+  "Children from Japan and children with other roots can enjoy the same book together.": "Trẻ em Nhật và trẻ em có cội nguồn khác có thể cùng nhau đọc một cuốn sách.",
+  "Try saying “hello” in each other’s languages.": "Hãy thử chào “xin chào” bằng tiếng của nhau.",
+  "Words used on this page": "Giải thích từ ngữ trong trang này",
+  "Roots: your family’s home country and culture.": "Cội nguồn: quê hương và văn hóa của gia đình em.",
+  "Mother tongue: the language your family has spoken with you since you were small.": "Tiếng mẹ đẻ: ngôn ngữ gia đình nói với em từ khi còn nhỏ.",
+  "Heritage language class: a class to learn the family language, often run by volunteers.": "Lớp học tiếng mẹ đẻ: lớp học ngôn ngữ của gia đình, thường do tình nguyện viên mở.",
+  "Easy Japanese: Japanese made simple enough for children in grades 1–3.": "Tiếng Nhật dễ: tiếng Nhật đơn giản để học sinh lớp 1–3 hiểu được.",
+  "If you have other good ideas, please tell us.": "Nếu có cách dùng hay khác, hãy cho chúng tôi biết.",
+  "Send your idea": "Gửi ý tưởng",
+  "Tell someone at home about this story!": "Hãy kể câu chuyện này cho người trong nhà nghe nhé!",
+  "Tell the friend next to you about this story!": "Hãy kể câu chuyện này cho bạn ngồi bên cạnh nghe nhé!"
  }
 }

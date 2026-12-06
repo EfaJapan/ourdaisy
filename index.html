@@ -4447,6 +4447,11 @@ document.addEventListener('keydown', function(e) {
 .lr-chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px}
 .lr-chk input{width:24px;height:24px}
 .lr-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1A2E45;color:#fff;padding:14px 18px;border-radius:16px;font-size:16px;z-index:100300;display:none;max-width:92vw;text-align:center;line-height:1.6;font-family:"Noto Sans JP",sans-serif}
+#lr-toasttip{margin-top:6px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.14);font-weight:700}
+#lr-toasttip rt{color:#FFD166}
+#lr-toasttip .lr-en{display:block;font-size:13px;font-weight:400;opacity:.9}
+#lr-fb .fb-tip{margin:10px 4px 0;padding:10px 12px;border-radius:14px;background:#FFF4E0;font-size:16px;font-weight:700;line-height:1.8}
+#lr-fb .fb-tip .lr-en{display:block;font-size:13px;font-weight:400}
 .lr-toast button{margin-top:8px;min-height:48px;padding:0 18px;border-radius:12px;background:#F39800;color:#fff;font-weight:700;border:0;font:inherit}
 .lr-busy{position:fixed;inset:0;background:rgba(255,255,255,.9);display:none;z-index:100200;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-size:18px;font-weight:700;color:#1A2E45;font-family:"Noto Sans JP",sans-serif;text-align:center;padding:0 16px}
 .lr-busy.on{display:flex}
@@ -4711,6 +4716,7 @@ document.addEventListener('keydown', function(e) {
   <h3 style="margin-top:4px">💬 つかってみた かんそう <span class="lr-en">Tell us what you think</span></h3>
   <p class="fb-lead">みんなの こえで、<ruby>図書館<rt>としょかん</rt></ruby>を もっと よくします。どの ことばで <ruby>書<rt>か</rt></ruby>いても だいじょうぶ！<br>
     <span class="lr-en">Your voice makes the library better. Write in any language.</span></p>
+  <div class="fb-tip" id="fb-tip" hidden></div>
   <div class="fb-book" id="fb-book" hidden>📖 <b id="fb-book-t"></b><button type="button" id="fb-book-x" aria-label="本を はずす">✕</button></div>
 
   <div id="fb-k-box"><p class="fb-q">① なにを おしえてくれる？<span class="fb-req">ひつよう</span></p>
@@ -4762,7 +4768,7 @@ document.addEventListener('keydown', function(e) {
 </div></div>
 
 <div class="lr-busy" id="lr-busy"><div class="lr-spin"></div><div id="lr-busytx"></div></div>
-<div class="lr-toast" id="lr-toast" role="status"><div id="lr-toasttx"></div><button id="lr-toastbtn" hidden>もういちど</button></div>
+<div class="lr-toast" id="lr-toast" role="status"><div id="lr-toasttx"></div><div id="lr-toasttip" hidden></div><button id="lr-toastbtn" hidden>もういちど</button></div>
 <audio id="lr-au" preload="auto"></audio>
 
 <script>
@@ -4801,7 +4807,7 @@ const LR = window.LR = {
 };
 
 function toast(msg, retry) {
-  $('lr-toasttx').textContent = msg; $('lr-toastbtn').hidden = !retry; $('lr-toastbtn').textContent = 'もういちど'; $('lr-toast').style.display = 'block';
+  $('lr-toasttx').textContent = msg; $('lr-toasttip').hidden = true; $('lr-toastbtn').hidden = !retry; $('lr-toastbtn').textContent = 'もういちど'; $('lr-toast').style.display = 'block';
   $('lr-toastbtn').onclick = () => { $('lr-toast').style.display = 'none'; retry && retry(); };
   clearTimeout(toast.t); if (!retry) toast.t = setTimeout(() => $('lr-toast').style.display = 'none', 3500);
 }
@@ -5026,8 +5032,9 @@ function tick() {
     if (qi + 1 < pars.length) playFrom(qi + 1);
     else if (pi + 1 < bk.pages.length) showPage(pi + 1, true);
     else { pause(); mark(-1); if (sess) sess.finished = true;
-      toast('🎉 さいごまで よみました！ かんそうを おしえてね', () => LR.openFeedback({ kind: 'よかった', book: LR.lastBook }));
-      $('lr-toastbtn').textContent = '💬 かんそうを おくる'; }
+      toast('🎉 さいごまで よみました！ かんそうを おしえてね', () => LR.openFeedback({ kind: 'よかった', book: LR.lastBook, done: true }));
+      $('lr-toastbtn').textContent = '💬 かんそうを おくる';
+      $('lr-toasttip').innerHTML = LR.afterReadTip(); $('lr-toasttip').hidden = false; }
   }
 }
 setInterval(tick, 40); au.addEventListener('timeupdate', tick);
@@ -5399,8 +5406,15 @@ function fbBuild() {
   $('lr-fb').onclick = e => { if (e.target === $('lr-fb')) $('lr-fb').classList.remove('open'); };
   $('fb-send').onclick = fbSend;
 }
+// 2026-12-06：読みおわったときの 子ども向けの 声かけ（1つだけ）。クラスIDのときは 教室向けの 言い方
+LR.afterReadTip = function () {
+  const cls = document.documentElement.classList.contains('od-class');
+  return cls ? '🗣️ となりの ともだちに、この お<ruby>話<rt>はなし</rt></ruby>を して みよう！<span class="lr-en">Tell the friend next to you about this story!</span>'
+             : '🗣️ おうちの <ruby>人<rt>ひと</rt></ruby>に、この お<ruby>話<rt>はなし</rt></ruby>を して みよう！<span class="lr-en">Tell someone at home about this story!</span>';
+};
 LR.openFeedback = function (opt) {
   fbBuild(); opt = opt || {};
+  $('fb-tip').hidden = !opt.done; if (opt.done) $('fb-tip').innerHTML = LR.afterReadTip();
   $('fb-form').hidden = false; $('fb-done').hidden = true;
   ['fb-kind', 'fb-face', 'fb-who', 'fb-age'].forEach(id => $(id).querySelectorAll('.lr-tile').forEach(x => x.setAttribute('aria-pressed', 'false')));
   $('fb-text').value = ''; $('fb-email').value = ''; $('fb-reply').setAttribute('aria-pressed', 'false'); $('fb-mail-box').hidden = true;
@@ -5559,6 +5573,17 @@ function odGoLogin() {
 </script>
 <!-- =====================================================  MENU（2026-11-27：ドロワーメニュー・退会） -->
 <style id="odm-css">
+/* 2026-12-06：つかいかたのアイデア */
+.odi-card{padding:10px 12px 12px}
+.odi-pic{margin:0 0 4px}.odi-pic svg{display:block;width:100%;height:auto;max-height:130px}
+.odi-card h4{margin:8px 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.odi-card h4 .en{flex-basis:100%}
+.odi-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#004070;color:#fff;font-size:14px;flex:none}
+.odi-tip{margin-top:8px;background:#FFF8E1;border-radius:12px;padding:8px 10px}
+.odi-tip p{font-size:15px}.odi-tip p.en{margin-bottom:2px}
+.odi-tip .odm-btn{min-height:48px;font-size:15px;margin:6px 0 2px}
+.odi-words p{font-size:15px}
+html.od-class .odi-org{display:none!important}
 .odm-open{display:inline-flex;align-items:center;gap:6px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 14px 6px 10px;min-height:44px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;line-height:1.1}
 .odm-open:hover,.odm-open:focus-visible{background:rgba(255,255,255,.24);outline:none}
 .odm-open .odm-burger{font-size:22px;line-height:1}
@@ -5688,6 +5713,7 @@ function odGoLogin() {
     ] },
     { c: 's2', t: '👪 おうちの ' + R('方', 'かた') + '・' + R('先生', 'せんせい') + '・' + R('支援者', 'しえんしゃ') + 'の ' + R('方', 'かた') + 'へ', en: 'For parents, teachers and supporters', items: [
       ['about', '🏠', 'OurDAISY とは', 'About OurDAISY'],
+      ['ideas', '💡', 'つかいかたの アイデア', 'Ideas for using the library'],   // 2026-12-06
       ['share', '📣', 'この ' + R('図書館', 'としょかん') + 'を おしえる', 'Tell others about this library'],   // 2026-11-28
       ['rules', '📜', R('図書館', 'としょかん') + 'の ルール', 'Library rules'],
       ['privacy', '🔒', R('個人情報', 'こじんじょうほう') + 'の ' + R('取', 'と') + 'り' + R('扱', 'あつか') + 'い', 'Privacy'],
@@ -5752,6 +5778,42 @@ function odGoLogin() {
         ja('🏫 ' + R('学校', 'がっこう') + 'や ことばの ' + R('教室', 'きょうしつ') + 'で：' + R('先生', 'せんせい') + 'や ' + R('支援者', 'しえんしゃ') + 'が、' + R('子', 'こ') + 'どもと いっしょに よめます。', 'At school or in a language class: teachers and supporters can read together with children.') +
         ja('✋ ' + R('本', 'ほん') + 'は、ボランティアの みなさんが ' + R('翻訳', 'ほんやく') + 'と ' + R('音声', 'おんせい') + 'の ' + R('確認', 'かくにん') + 'を して つくっています。', 'Volunteers translate the books and check the audio.') +
         '</div>';
+    },
+    ideas: function () {   // 2026-12-06：つかいかたのアイデア（ミャンマー系当事者のヒアリングから。12/12 の母語教室で試して直す）
+      var card = function (n, pic, t, en, body, tip) {
+        return '<div class="odm-card odi-card"><div class="odi-pic" aria-hidden="true">' + pic + '</div>' +
+          '<h4><span class="odi-n" aria-hidden="true">' + n + '</span>' + t + '<span class="en">' + en + '</span></h4>' + body +
+          (tip ? '<div class="odi-tip">' + tip + '</div>' : '') + '</div>';
+      };
+      return '<div class="odm-card">' +
+        ja('OurDAISY は、おうちでも ' + R('教室', 'きょうしつ') + 'でも つかえます。4つの つかいかたを しょうかいします。', 'You can use OurDAISY at home and in class. Here are four ideas.') +
+        '</div>' +
+        card(1, '<svg viewBox="0 0 240 110" role="presentation"><rect width="240" height="110" rx="14" fill="#FFF4E0"/><circle cx="40" cy="22" r="10" fill="#FFD166"/><path d="M196 18c6-8 18-8 22 0 6-2 12 4 8 10h-34c-4-4 0-10 4-10z" fill="#fff"/><rect x="70" y="72" width="100" height="22" rx="11" fill="#F4B183"/><circle cx="92" cy="40" r="16" fill="#C68B59"/><path d="M76 38c0-12 8-18 16-18s16 6 16 18c-4-6-10-8-16-8s-12 2-16 8z" fill="#3B2A20"/><rect x="78" y="56" width="28" height="30" rx="12" fill="#0065A4"/><circle cx="150" cy="52" r="12" fill="#E8B58C"/><path d="M138 50c0-9 6-14 12-14s12 5 12 14c-3-4-7-6-12-6s-9 2-12 6z" fill="#2B2B2B"/><rect x="139" y="64" width="22" height="24" rx="10" fill="#F39800"/><rect x="112" y="58" width="22" height="34" rx="4" fill="#1A2E45"/><rect x="115" y="62" width="16" height="22" rx="2" fill="#E6F2FA"/><path d="M120 68l7 4-7 4z" fill="#0065A4"/><path d="M100 8h56a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-26l-8 7v-7h-22a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="#fff" stroke="#B8D9F0" stroke-width="2"/><rect x="108" y="16" width="14" height="12" rx="2" fill="#2E9D5B"/><rect x="126" y="17" width="28" height="3" rx="1.5" fill="#B8C4CE"/><rect x="126" y="24" width="20" height="3" rx="1.5" fill="#B8C4CE"/></svg>', '👪 おやこで よむ', 'Read together as a family',
+          ja('おうちの ' + R('人', 'ひと') + 'が、さきに お' + R('話', 'はなし') + 'を よんで おきます。', 'First, the parent reads the story alone.') +
+          ja('「きょうは こんな お' + R('話', 'はなし') + 'だよ」と はなしてから、' + R('子', 'こ') + 'どもと いっしょに ききます。', 'Tell your child what the story is about, then listen to it together.'),
+          ja('💬 よんだ あとで「どこが おもしろかった？」と、おうちの ことばで はなして みましょう。', 'Afterwards, talk in your family language: “Which part was fun?”')) +
+        card(2, '<svg viewBox="0 0 240 110" role="presentation"><rect width="240" height="110" rx="14" fill="#FDECEA"/><path d="M24 14h30l-15 34z" fill="#E53935"/><path d="M39 48c-4 10 4 16-2 26" stroke="#8D6E63" stroke-width="2" fill="none"/><rect x="196" y="16" width="22" height="30" rx="10" fill="#F39800"/><rect x="200" y="12" width="14" height="5" rx="2" fill="#5D4037"/><rect x="200" y="45" width="14" height="5" rx="2" fill="#5D4037"/><path d="M200 24h14M200 31h14M200 38h14" stroke="#FFD166" stroke-width="2"/><circle cx="88" cy="44" r="16" fill="#A86B3C"/><path d="M72 42c0-12 8-18 16-18s16 6 16 18c-4-6-10-8-16-8s-12 2-16 8z" fill="#1B1B1B"/><rect x="74" y="60" width="28" height="34" rx="12" fill="#2E9D5B"/><circle cx="150" cy="58" r="12" fill="#C68B59"/><path d="M138 56c0-9 6-14 12-14s12 5 12 14c-3-4-7-6-12-6s-9 2-12 6z" fill="#3B2A20"/><rect x="139" y="70" width="22" height="24" rx="10" fill="#0065A4"/><path d="M104 14h44a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-24l-8 7v-7h-12a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#fff" stroke="#F4B183" stroke-width="2"/><path d="M118 34l8-14 8 14z" fill="#8D6E63"/><ellipse cx="126" cy="34" rx="10" ry="3" fill="#E53935"/><path d="M126 20v-4" stroke="#5D4037" stroke-width="2"/><rect x="72" y="96" width="96" height="6" rx="3" fill="#F4B183"/></svg>', '🏮 ルーツを しる', 'Learn about your roots',
+          ja('お' + R('正月', 'しょうがつ') + '・おまつり・むかしの あそびなど、' + R('文化', 'ぶんか') + 'の ' + R('本', 'ほん') + 'を えらびます。', 'Choose books about culture, such as New Year, festivals and traditional games.') +
+          ja('おうちの ' + R('人', 'ひと') + 'が「わたしが ' + R('子', 'こ') + 'どもの ころはね」と、じぶんの ことばで はなして あげて ください。', 'Add your own words, like “When I was a child…”.'),
+          ja('📚 ' + R('文化', 'ぶんか') + 'の ' + R('本', 'ほん') + 'は、これから ふやして いきます。', 'We are adding more books about culture.')) +
+        card(3, '<svg viewBox="0 0 240 110" role="presentation"><rect width="240" height="110" rx="14" fill="#E6F2FA"/><rect x="56" y="8" width="128" height="62" rx="6" fill="#1A2E45"/><rect x="62" y="14" width="116" height="50" rx="3" fill="#fff"/><rect x="68" y="20" width="44" height="38" rx="3" fill="#BFE3CD"/><circle cx="82" cy="34" r="7" fill="#FFD166"/><path d="M68 58l16-14 12 10 8-6 8 10z" fill="#2E9D5B"/><rect x="118" y="24" width="52" height="5" rx="2.5" fill="#F39800"/><rect x="118" y="35" width="44" height="4" rx="2" fill="#B8C4CE"/><rect x="118" y="44" width="48" height="4" rx="2" fill="#B8C4CE"/><rect x="112" y="70" width="16" height="6" fill="#546E7A"/><circle cx="206" cy="46" r="11" fill="#E8B58C"/><path d="M195 44c0-8 5-13 11-13s11 5 11 13c-3-4-7-5-11-5s-8 1-11 5z" fill="#6D4C41"/><rect x="196" y="57" width="20" height="30" rx="9" fill="#F39800"/><path d="M198 64l-14-12" stroke="#E8B58C" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="92" r="11" fill="#2B2B2B"/><rect x="65" y="98" width="22" height="12" rx="6" fill="#0065A4"/><circle cx="120" cy="94" r="11" fill="#5D4037"/><rect x="109" y="100" width="22" height="10" rx="6" fill="#E53935"/><circle cx="164" cy="92" r="11" fill="#1B1B1B"/><rect x="153" y="98" width="22" height="12" rx="6" fill="#2E9D5B"/><circle cx="30" cy="94" r="11" fill="#8D6E63"/><rect x="19" y="100" width="22" height="10" rx="6" fill="#7E57C2"/></svg>', '📺 きょうしつで うつす', 'Show it on a big screen in class',
+          ja(R('母語', 'ぼご') + R('教室', 'きょうしつ') + 'などで、テレビや プロジェクターの ' + R('大', 'おお') + 'きな ' + R('画面', 'がめん') + 'に うつします。', 'In a heritage language class, show the book on a TV or projector.') +
+          ja(R('先生', 'せんせい') + 'や ともだちと いっしょに、' + R('声', 'こえ') + 'に あわせて よみます。', 'Read along with the voice, together with the teacher and friends.'),
+          '<div class="odi-org">' + ja('🏫 みんなで つかうときは、クラスIDが べんりです。ボランティアの ' + R('教室', 'きょうしつ') + 'は ' + R('無料', 'むりょう') + 'です。', 'A class ID makes group use easy. It is free for volunteer-run classes.') +
+          btn('gray', 'data-odm-go="org"', 'クラスIDに ついて', 'About class IDs') + '</div>') +
+        card(4, '<svg viewBox="0 0 240 110" role="presentation"><rect width="240" height="110" rx="14" fill="#EAF6EC"/><path d="M36 26c0-6 8-8 10-2 2-6 10-4 10 2 0 7-10 12-10 12s-10-5-10-12z" fill="#F48FB1"/><path d="M186 22c0-6 8-8 10-2 2-6 10-4 10 2 0 7-10 12-10 12s-10-5-10-12z" fill="#F48FB1"/><circle cx="200" cy="72" r="4" fill="#FFD166"/><circle cx="40" cy="74" r="4" fill="#FFD166"/><circle cx="88" cy="40" r="15" fill="#F1C9A5"/><path d="M73 38c0-11 7-17 15-17s15 6 15 17c-4-5-9-7-15-7s-11 2-15 7z" fill="#C0864F"/><rect x="74" y="56" width="28" height="34" rx="12" fill="#7E57C2"/><circle cx="152" cy="40" r="15" fill="#8D5A36"/><path d="M137 38c0-11 7-17 15-17s15 6 15 17c-4-5-9-7-15-7s-11 2-15 7z" fill="#1B1B1B"/><rect x="138" y="56" width="28" height="34" rx="12" fill="#F39800"/><path d="M98 66h44v26H98z" fill="#fff" stroke="#0065A4" stroke-width="2"/><path d="M120 66v26" stroke="#0065A4" stroke-width="2"/><rect x="103" y="72" width="13" height="3" rx="1.5" fill="#F39800"/><rect x="103" y="79" width="11" height="3" rx="1.5" fill="#B8C4CE"/><rect x="124" y="72" width="13" height="3" rx="1.5" fill="#2E9D5B"/><rect x="124" y="79" width="11" height="3" rx="1.5" fill="#B8C4CE"/><rect x="60" y="94" width="120" height="6" rx="3" fill="#A5D6A7"/></svg>', '🤝 いっしょに たのしむ', 'Enjoy it together',
+          ja('「' + R('母語', 'ぼご') + '＋やさしい ' + R('日本語', 'にほんご') + '」の ' + R('本', 'ほん') + 'を えらびます。', 'Choose the “mother tongue + easy Japanese” version.') +
+          ja(R('日本', 'にほん') + 'の ' + R('子', 'こ') + 'どもや、ちがう ルーツの ' + R('子', 'こ') + 'どもとも、' + R('同', 'おな') + 'じ ' + R('本', 'ほん') + 'を いっしょに たのしめます。', 'Children from Japan and children with other roots can enjoy the same book together.'),
+          ja('🌏 おたがいの ことばで「こんにちは」を いいあって みましょう。', 'Try saying “hello” in each other’s languages.')) +
+        h4('ことばの せつめい', 'Words used on this page') +
+        '<div class="odm-card odi-words">' +
+        ja('<b>ルーツ</b>：' + R('家族', 'かぞく') + 'の ふるさとや ' + R('文化', 'ぶんか') + 'の こと。', 'Roots: your family’s home country and culture.') +
+        ja('<b>' + R('母語', 'ぼご') + '</b>：' + R('小', 'ちい') + 'さい ころから ' + R('家族', 'かぞく') + 'と はなして きた ことば。', 'Mother tongue: the language your family has spoken with you since you were small.') +
+        ja('<b>' + R('母語', 'ぼご') + R('教室', 'きょうしつ') + '</b>：' + R('家族', 'かぞく') + 'の ことばを まなぶ ' + R('教室', 'きょうしつ') + '。ボランティアが ひらいて いることが ' + R('多', 'おお') + 'いです。', 'Heritage language class: a class to learn the family language, often run by volunteers.') +
+        ja('<b>やさしい ' + R('日本語', 'にほんご') + '</b>：' + R('小学', 'しょうがく') + '1〜3' + R('年生', 'ねんせい') + 'が わかるように した ' + R('日本語', 'にほんご') + '。', 'Easy Japanese: Japanese made simple enough for children in grades 1–3.') +
+        '</div><div class="odm-card">' +
+        ja('ほかにも いい つかいかたが あったら、おしえて ください。', 'If you have other good ideas, please tell us.') +
+        '</div>' + btn('orange', 'data-odm-act="ideas-fb"', '💌 アイデアを おくる', 'Send your idea');
     },
     share: function () {   // 2026-11-28：「おしえる」（しくみは下の ODS。送るのは図書館の入口のアドレスと短い案内だけ）
       return '<div class="odm-card">' +
@@ -6189,6 +6251,7 @@ function odGoLogin() {
       if (act === 'close') close();
       else if (act === 'guide') { close(); if (typeof openGuide === 'function') openGuide({ preventDefault: function () {} }); else location.href = GUIDE(); }
       else if (act === 'fb') renderPage('fb');
+      else if (act === 'ideas-fb') { close(); if (window.LR && LR.openFeedback) LR.openFeedback({ kind: 'こうしてほしい' }); }   // 2026-12-06
       else if (act === 'a2hs' && window.odA2hs) { close(); window.odA2hs.prompt(); }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('odm').classList.contains('open')) close(); });

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "hi",
   "reviewed": false,
-  "strings": 368
+  "strings": 420
  },
  "t": {
   "+ Easy Japanese": "+ आसान जापानी",
@@ -396,6 +396,34 @@
   "Could not show the QR code. Please check your internet connection.": "QR कोड नहीं दिख सका। अपना इंटरनेट कनेक्शन जाँचें।",
   "Ask the other person to scan it with their phone.": "दूसरे व्यक्ति से इसे अपने फ़ोन से स्कैन करने को कहें।",
   "Thank you for sharing!": "शेयर करने के लिए धन्यवाद!",
-  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY विदेशी मूल वाले बच्चों के लिए एक मुफ़्त डिजिटल पुस्तकालय है। बच्चे अपने परिवार की भाषा और जापानी में आवाज़ के साथ चित्र-पुस्तकें पढ़ सकते हैं।"
+  "OurDAISY is a free digital library for children with roots abroad. Children can read picture books with audio in their family language and Japanese.": "OurDAISY विदेशी मूल वाले बच्चों के लिए एक मुफ़्त डिजिटल पुस्तकालय है। बच्चे अपने परिवार की भाषा और जापानी में आवाज़ के साथ चित्र-पुस्तकें पढ़ सकते हैं।",
+  "Ideas for using the library": "पुस्तकालय इस्तेमाल करने के तरीके",
+  "You can use OurDAISY at home and in class. Here are four ideas.": "OurDAISY को घर पर भी और कक्षा में भी इस्तेमाल कर सकते हैं। यहाँ चार तरीके हैं।",
+  "Read together as a family": "परिवार के साथ मिलकर पढ़ें",
+  "First, the parent reads the story alone.": "पहले, माता-पिता खुद कहानी पढ़ लें।",
+  "Tell your child what the story is about, then listen to it together.": "बच्चे को बताइए कि कहानी किस बारे में है, फिर साथ मिलकर सुनिए।",
+  "Afterwards, talk in your family language: “Which part was fun?”": "उसके बाद परिवार की भाषा में बात कीजिए: “कौन-सा हिस्सा सबसे मज़ेदार लगा?”",
+  "Learn about your roots": "अपनी जड़ों को जानें",
+  "Choose books about culture, such as New Year, festivals and traditional games.": "नया साल, त्योहार और पारंपरिक खेल जैसी संस्कृति की किताबें चुनिए।",
+  "Add your own words, like “When I was a child…”.": "अपने शब्दों में जोड़कर बताइए, जैसे “मेरे बचपन में…”।",
+  "We are adding more books about culture.": "हम संस्कृति की और किताबें जोड़ते रहेंगे।",
+  "Show it on a big screen in class": "कक्षा में बड़ी स्क्रीन पर दिखाएँ",
+  "In a heritage language class, show the book on a TV or projector.": "मातृभाषा की कक्षा में किताब को टीवी या प्रोजेक्टर पर दिखाइए।",
+  "Read along with the voice, together with the teacher and friends.": "शिक्षक और दोस्तों के साथ आवाज़ के साथ-साथ पढ़िए।",
+  "A class ID makes group use easy. It is free for volunteer-run classes.": "कक्षा ID से समूह में इस्तेमाल करना आसान है। स्वयंसेवकों की चलाई कक्षाओं के लिए यह मुफ़्त है।",
+  "About class IDs": "कक्षा ID के बारे में",
+  "Enjoy it together": "साथ मिलकर आनंद लें",
+  "Choose the “mother tongue + easy Japanese” version.": "“मातृभाषा + आसान जापानी” संस्करण चुनिए।",
+  "Children from Japan and children with other roots can enjoy the same book together.": "जापान के बच्चे और दूसरी जड़ों वाले बच्चे एक ही किताब का साथ मिलकर आनंद ले सकते हैं।",
+  "Try saying “hello” in each other’s languages.": "एक-दूसरे की भाषा में “नमस्ते” कहकर देखिए।",
+  "Words used on this page": "इस पेज के शब्दों का अर्थ",
+  "Roots: your family’s home country and culture.": "जड़ें: आपके परिवार का मूल देश और संस्कृति।",
+  "Mother tongue: the language your family has spoken with you since you were small.": "मातृभाषा: वह भाषा जो आपका परिवार बचपन से आपसे बोलता आया है।",
+  "Heritage language class: a class to learn the family language, often run by volunteers.": "मातृभाषा की कक्षा: परिवार की भाषा सीखने की कक्षा, जिसे अक्सर स्वयंसेवक चलाते हैं।",
+  "Easy Japanese: Japanese made simple enough for children in grades 1–3.": "आसान जापानी: इतनी सरल जापानी कि कक्षा 1–3 के बच्चे समझ सकें।",
+  "If you have other good ideas, please tell us.": "अगर आपके पास और अच्छे तरीके हैं, तो हमें बताइए।",
+  "Send your idea": "अपना सुझाव भेजें",
+  "Tell someone at home about this story!": "यह कहानी घर में किसी को सुनाओ!",
+  "Tell the friend next to you about this story!": "यह कहानी बगल वाले दोस्त को सुनाओ!"
  }
 }
