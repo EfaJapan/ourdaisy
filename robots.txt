@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /beta.html
+
+Sitemap: https://ourdaisy.efa-japan.org/sitemap.xml
