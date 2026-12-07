@@ -2431,6 +2431,22 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
 .od-a2hs-how{margin:6px 0 0;font-size:13.5px}
 .od-a2hs-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:18px;border:0;background:#CFE4F5;font-size:16px;cursor:pointer}
 @media (min-width:900px){.od-a2hs{max-width:var(--pc-w,980px);margin:16px auto 0}}
+
+/* ── 12の ことばで（2026-12-07） ── */
+.od-langs{background:#F7FBFF;padding:40px 18px}
+.od-langs-in{max-width:var(--pc-w,980px);margin:0 auto}
+.od-langs-lead{text-align:center;font-size:14px;color:var(--text-lt,#546E7A);margin:0 0 12px;line-height:1.6}
+.od-langs-lead .en{display:block;font-size:12.5px}
+.od-langs-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.od-langs-chip{display:inline-block;padding:9px 14px;min-height:44px;line-height:1.6;border-radius:22px;background:#fff;border:2px solid #B8D9F0;color:#004070;font-weight:700;font-size:15px;text-decoration:none}
+.od-langs-chip:hover,.od-langs-chip:focus-visible{background:#EAF4FC}
+.od-langs-more{margin:16px auto 0;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,64,112,.08)}
+.od-langs-more summary{cursor:pointer;font-weight:700;color:#004070;font-size:14.5px;min-height:32px}
+.od-langs-more summary .en{font-size:12.5px;font-weight:600;color:#546E7A;margin-left:8px}
+.od-langs-list{list-style:none;margin:8px 0 0;padding:0}
+.od-langs-list li{padding:9px 0;border-top:1px solid #E3F0FA;font-size:14px;line-height:1.7;color:#1A2E45;overflow-wrap:anywhere}
+.od-langs-list li b{display:block;color:#0065A4;font-size:13px}
+.od-langs [lang],.od-langs [lang] *{letter-spacing:0!important;word-spacing:normal;word-break:normal;font-feature-settings:normal}   /* つなげて書く文字（クメール語・ミャンマー語など）は字の間をあけない */
 </style>
 <!-- =====================================================  HEADER -->
 <header class="site-header">
@@ -2650,6 +2666,35 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
           <span class="en">Learn Japanese through stories with picture books.</span>
         </p>
       </div>
+    </div>
+  </section>
+
+  <!-- 12の ことばで（2026-12-07：母語で検索した人にも見つかるように、各言語の文を置く。訳は 2026-11-28 の案内文の初版＝母語話者の確認前。i18n では訳さない） -->
+  <section class="od-langs" id="od-langs" data-od-skip aria-label="12の ことば / 12 languages">
+    <div class="section-title">
+      <span class="ja-title">🌍 12の ことばで <ruby>読<rt>よ</rt></ruby>める</span>
+      <span class="en-title">Read in 12 languages</span>
+    </div>
+    <div class="od-langs-in">
+      <p class="od-langs-lead">ことばを えらぶと、その ことばの <ruby>画面<rt>がめん</rt></ruby>で ひらきます。<span class="en">Tap a language to open the library in that language.</span></p>
+      <div class="od-langs-chips"><a class="od-langs-chip" href="?lang=lo" lang="lo">ພາສາລາວ</a><a class="od-langs-chip" href="?lang=km" lang="km">ភាសាខ្មែរ</a><a class="od-langs-chip" href="?lang=my" lang="my">မြန်မာဘာသာ</a><a class="od-langs-chip" href="?lang=ne" lang="ne">नेपाली</a><a class="od-langs-chip" href="?lang=tl" lang="tl">Tagalog</a><a class="od-langs-chip" href="?lang=vi" lang="vi">Tiếng Việt</a><a class="od-langs-chip" href="?lang=pt" lang="pt">Português</a><a class="od-langs-chip" href="?lang=id" lang="id">Bahasa Indonesia</a><a class="od-langs-chip" href="?lang=th" lang="th">ภาษาไทย</a><a class="od-langs-chip" href="?lang=si" lang="si">සිංහල</a><a class="od-langs-chip" href="?lang=es" lang="es">Español</a><a class="od-langs-chip" href="?lang=hi" lang="hi">हिन्दी</a></div>
+      <details class="od-langs-more">
+        <summary>それぞれの ことばで せつめい<span class="en">About OurDAISY in each language</span></summary>
+        <ul class="od-langs-list">
+        <li lang="lo"><b>ພາສາລາວ</b>OurDAISY ແມ່ນຫ້ອງສະໝຸດດິຈິຕອນຟຣີ ສຳລັບເດັກທີ່ມີຮາກເຫງົ້າຢູ່ຕ່າງປະເທດ. ເດັກໆສາມາດອ່ານປຶ້ມນິທານພາບພ້ອມສຽງ ເປັນພາສາຂອງຄອບຄົວ ແລະ ພາສາຍີ່ປຸ່ນ.</li>
+        <li lang="km"><b>ភាសាខ្មែរ</b>OurDAISY គឺជាបណ្ណាល័យឌីជីថលឥតគិតថ្លៃ សម្រាប់កុមារដែលមានដើមកំណើតនៅបរទេស។ កុមារអាចអានសៀវភៅរូបភាពដែលមានសំឡេង ជាភាសាគ្រួសារ និងភាសាជប៉ុន។</li>
+        <li lang="my"><b>မြန်မာဘာသာ</b>OurDAISY သည် နိုင်ငံခြားဇာစ်မြစ်ရှိသော ကလေးများအတွက် အခမဲ့ ဒစ်ဂျစ်တယ် စာကြည့်တိုက် ဖြစ်သည်။ ကလေးများသည် မိသားစုဘာသာစကားနှင့် ဂျပန်ဘာသာဖြင့် အသံပါ ပုံပြင်စာအုပ်များကို ဖတ်နိုင်သည်။</li>
+        <li lang="ne"><b>नेपाली</b>OurDAISY विदेशी मूल भएका बालबालिकाका लागि निःशुल्क डिजिटल पुस्तकालय हो। बालबालिकाले परिवारको भाषा र जापानी भाषामा आवाजसहित चित्रकथा पढ्न सक्छन्।</li>
+        <li lang="tl"><b>Tagalog</b>Ang OurDAISY ay isang libreng digital na aklatan para sa mga batang may pinagmulan sa ibang bansa. Makakabasa ang mga bata ng mga picture book na may audio sa wika ng kanilang pamilya at sa Japanese.</li>
+        <li lang="vi"><b>Tiếng Việt</b>OurDAISY là thư viện số miễn phí dành cho trẻ em có nguồn gốc nước ngoài. Các em có thể đọc sách tranh có giọng đọc bằng tiếng mẹ đẻ và tiếng Nhật.</li>
+        <li lang="pt"><b>Português</b>O OurDAISY é uma biblioteca digital gratuita para crianças com raízes no exterior. As crianças podem ler livros ilustrados com áudio na língua da família e em japonês.</li>
+        <li lang="id"><b>Bahasa Indonesia</b>OurDAISY adalah perpustakaan digital gratis untuk anak-anak yang berakar dari luar negeri. Anak-anak bisa membaca buku bergambar dengan suara dalam bahasa keluarga dan bahasa Jepang.</li>
+        <li lang="th"><b>ภาษาไทย</b>OurDAISY คือห้องสมุดดิจิทัลฟรีสำหรับเด็กที่มีรากเหง้าจากต่างประเทศ เด็กๆ อ่านหนังสือภาพพร้อมเสียงได้ทั้งภาษาของครอบครัวและภาษาญี่ปุ่น</li>
+        <li lang="si"><b>සිංහල</b>OurDAISY යනු විදේශ මූලයන් ඇති ළමුන් සඳහා වූ නොමිලේ ඩිජිටල් පුස්තකාලයකි. ළමුන්ට පවුලේ භාෂාවෙන් සහ ජපන් භාෂාවෙන් හඬ සමඟ පින්තූර පොත් කියවිය හැක.</li>
+        <li lang="es"><b>Español</b>OurDAISY es una biblioteca digital gratuita para niños con raíces en el extranjero. Los niños pueden leer libros ilustrados con audio en el idioma de su familia y en japonés.</li>
+        <li lang="hi"><b>हिन्दी</b>OurDAISY विदेशी मूल वाले बच्चों के लिए एक मुफ़्त डिजिटल पुस्तकालय है। बच्चे अपने परिवार की भाषा और जापानी में आवाज़ के साथ चित्र-पुस्तकें पढ़ सकते हैं।</li>
+        </ul>
+      </details>
     </div>
   </section>
 
