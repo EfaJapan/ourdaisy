@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "es",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ Japonés fácil",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "Cuando lees: qué libros y páginas lees y el tipo de dispositivo, con un código de socio (nunca tu nombre ni tu correo).",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "Al registrarte: tu nombre, correo electrónico, sobre ti, países, prefectura, género, año de nacimiento e idioma elegido.",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "Al enviar tu opinión: lo que escribes y tu correo solo si pides respuesta.",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "Puedes darte de baja cuando quieras desde este menú. Entonces se borrará tu información de socio.",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "Tu información se guarda en servicios de Google. Solo el personal encargado de EFA Japan puede verla.",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "Tu acceso, los libros de tu estante y tus ajustes se guardan en este dispositivo. Se borran cuando te das de baja de la biblioteca.",
   "If a book won’t open, connect to the internet and tap it again.": "Si un libro no se abre, conéctate a internet y tócalo otra vez.",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "Si tienes otras buenas ideas, cuéntanos.",
   "Send your idea": "Enviar tu idea",
   "Tell someone at home about this story!": "¡Cuéntale este cuento a alguien de tu casa!",
-  "Tell the friend next to you about this story!": "¡Cuéntale este cuento al amigo de al lado!"
+  "Tell the friend next to you about this story!": "¡Cuéntale este cuento al amigo de al lado!",
+  "Google services may store your information on servers outside Japan.": "Los servicios de Google pueden guardar tu información en servidores fuera de Japón.",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "Podemos encargar el mantenimiento del sistema de la biblioteca a una empresa externa. En ese caso, haremos un acuerdo para que use tu información solo dentro de los límites que fije EFA Japan.",
+  "If the library is handed over": "Si la biblioteca pasa a otra organización",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Si EFA Japan entrega esta biblioteca a otra organización por una fusión o un traspaso del programa, tu información de socio puede pasar a esa organización para los mismos fines. Te avisaremos antes.",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Puedes darte de baja cuando quieras desde este menú. Entonces se borrarán tu nombre, tu correo electrónico y el resto de tu información de socio.",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Solo guardamos registros anónimos, como la prefectura, la edad aproximada y el número de libros leídos, para mejorar la biblioteca."
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "lo",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ ພາສາຍີ່ປຸ່ນແບບງ່າຍ",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "ເມື່ອອ່ານ: ປຶ້ມ ແລະ ໜ້າທີ່ອ່ານ ແລະ ປະເພດອຸປະກອນ ໂດຍໃຊ້ລະຫັດສະມາຊິກ (ບໍ່ບັນທຶກຊື່ ຫຼື ອີເມວ).",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "ເມື່ອລົງທະບຽນ: ຊື່, ອີເມວ, ກ່ຽວກັບທ່ານ, ປະເທດ, ແຂວງ, ເພດ, ປີເກີດ ແລະ ພາສາທີ່ເລືອກ.",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "ເມື່ອສົ່ງຄຳຄິດເຫັນ: ສິ່ງທີ່ທ່ານຂຽນ ແລະ ອີເມວ ສະເພາະເມື່ອທ່ານຕ້ອງການຄຳຕອບ.",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "ທ່ານສາມາດອອກຈາກຫ້ອງສະໝຸດໄດ້ທຸກເວລາ ຈາກເມນູນີ້. ຂໍ້ມູນສະມາຊິກຂອງທ່ານຈະຖືກລຶບ.",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "ຂໍ້ມູນຂອງທ່ານຖືກເກັບໄວ້ໃນບໍລິການຂອງ Google. ມີແຕ່ພະນັກງານທີ່ຮັບຜິດຊອບຂອງ EFA Japan ເທົ່ານັ້ນທີ່ເບິ່ງໄດ້.",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "ຂໍ້ມູນເຂົ້າສູ່ລະບົບ, ປຶ້ມໃນຊັ້ນປຶ້ມ ແລະ ການຕັ້ງຄ່າ ຖືກເກັບໄວ້ໃນອຸປະກອນນີ້. ຈະຖືກລຶບເມື່ອທ່ານອອກຈາກຫ້ອງສະໝຸດ.",
   "If a book won’t open, connect to the internet and tap it again.": "ຖ້າປຶ້ມເປີດບໍ່ໄດ້ ໃຫ້ເຊື່ອມຕໍ່ອິນເຕີເນັດ ແລ້ວກົດອີກຄັ້ງ.",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "ຖ້າມີແນວຄິດດີໆອື່ນອີກ, ບອກພວກເຮົາແດ່.",
   "Send your idea": "ສົ່ງແນວຄິດ",
   "Tell someone at home about this story!": "ລອງເລົ່ານິທານເລື່ອງນີ້ໃຫ້ຄົນຢູ່ເຮືອນຟັງເບິ່ງ!",
-  "Tell the friend next to you about this story!": "ລອງເລົ່ານິທານເລື່ອງນີ້ໃຫ້ໝູ່ທີ່ນັ່ງຂ້າງໆຟັງເບິ່ງ!"
+  "Tell the friend next to you about this story!": "ລອງເລົ່ານິທານເລື່ອງນີ້ໃຫ້ໝູ່ທີ່ນັ່ງຂ້າງໆຟັງເບິ່ງ!",
+  "Google services may store your information on servers outside Japan.": "ບໍລິການຂອງ Google ອາດເກັບຂໍ້ມູນຂອງທ່ານໄວ້ໃນເຊີບເວີຢູ່ນອກປະເທດຍີ່ປຸ່ນ.",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "ພວກເຮົາອາດມອບໃຫ້ບໍລິສັດພາຍນອກດູແລລະບົບຂອງຫ້ອງສະໝຸດ. ໃນກໍລະນີນັ້ນ ພວກເຮົາຈະເຮັດຂໍ້ຕົກລົງ ໃຫ້ບໍລິສັດນັ້ນໃຊ້ຂໍ້ມູນຂອງທ່ານສະເພາະໃນຂອບເຂດທີ່ EFA Japan ກຳນົດເທົ່ານັ້ນ.",
+  "If the library is handed over": "ຖ້າຫ້ອງສະໝຸດຖືກໂອນໃຫ້ອົງການອື່ນ",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "ຖ້າ EFA Japan ໂອນຫ້ອງສະໝຸດນີ້ໃຫ້ອົງການອື່ນ ຍ້ອນການລວມກັນ ຫຼື ການໂອນໂຄງການ ຂໍ້ມູນສະມາຊິກຂອງທ່ານອາດຖືກໂອນໄປນຳ ເພື່ອຈຸດປະສົງດຽວກັນ. ພວກເຮົາຈະແຈ້ງໃຫ້ທ່ານຮູ້ລ່ວງໜ້າ.",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "ທ່ານສາມາດອອກຈາກຫ້ອງສະໝຸດໄດ້ທຸກເວລາ ຈາກເມນູນີ້. ຊື່, ທີ່ຢູ່ອີເມວ ແລະ ຂໍ້ມູນສະມາຊິກອື່ນໆຂອງທ່ານຈະຖືກລຶບ.",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "ພວກເຮົາເກັບໄວ້ພຽງບັນທຶກທີ່ບໍ່ລະບຸຕົວຕົນ ເຊັ່ນ ແຂວງ, ກຸ່ມອາຍຸ ແລະ ຈຳນວນປຶ້ມທີ່ອ່ານ ເພື່ອປັບປຸງຫ້ອງສະໝຸດ."
  }
 }

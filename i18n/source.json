@@ -268,7 +268,6 @@
   "You can also download a book and read it in a reader app.",
   "You can also download books to read in an app",
   "You can find the rights and license of each book on its book information page.",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.",
   "You can register again at any time.",
   "You have left the library. Thank you for using OurDAISY.",
   "Your account is for you only. Do not share your email address with others.",
@@ -337,7 +336,13 @@
   "If you have other good ideas, please tell us.",
   "Send your idea",
   "Tell someone at home about this story!",
-  "Tell the friend next to you about this story!"
+  "Tell the friend next to you about this story!",
+  "Google services may store your information on servers outside Japan.",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.",
+  "If the library is handed over",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library."
  ],
  "j": {
   "⏮まえの ページ": "Previous page",

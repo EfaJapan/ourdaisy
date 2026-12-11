@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "si",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ පහසු ජපන් භාෂාව",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "කියවන විට: ඔබ කියවූ පොත් සහ පිටු, සහ උපාංග වර්ගය, සාමාජික කේතයක් සමඟ (නම හෝ විද්‍යුත් තැපෑල කිසිදා නොවේ).",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "ලියාපදිංචියේදී: ඔබගේ නම, විද්‍යුත් තැපැල් ලිපිනය, ඔබ ගැන, රටවල්, ප්‍රාන්තය, ස්ත්‍රී පුරුෂ භාවය, උපන් වර්ෂය සහ තෝරාගත් භාෂාව.",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "අදහස් යවන විට: ඔබ ලියූ දේ, සහ පිළිතුරක් ඉල්ලුවහොත් පමණක් විද්‍යුත් තැපෑල.",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "මෙම මෙනුවෙන් ඕනෑම වේලාවක පුස්තකාලයෙන් ඉවත් විය හැකිය. එවිට ඔබගේ සාමාජික තොරතුරු මකා දමනු ලැබේ.",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "ඔබගේ තොරතුරු Google සේවාවල ගබඩා කෙරේ. එය බැලිය හැක්කේ වගකිව යුතු EFA Japan කාර්ය මණ්ඩලයට පමණි.",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "ඔබගේ පිවිසුම් තොරතුරු, පොත් රාක්කයේ පොත් සහ සැකසුම් මෙම උපාංගයේ තබා ඇත. ඔබ පුස්තකාලයෙන් ඉවත් වූ විට ඒවා මැකේ.",
   "If a book won’t open, connect to the internet and tap it again.": "පොත විවෘත නොවන්නේ නම්, අන්තර්ජාලයට සම්බන්ධ වී නැවත තට්ටු කරන්න.",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "වෙනත් හොඳ අදහස් තිබේ නම්, අපට කියන්න.",
   "Send your idea": "ඔබේ අදහස යවන්න",
   "Tell someone at home about this story!": "මේ කතාව ගෙදර කෙනෙකුට කියලා බලමු!",
-  "Tell the friend next to you about this story!": "මේ කතාව ළඟ ඉන්න යාළුවාට කියලා බලමු!"
+  "Tell the friend next to you about this story!": "මේ කතාව ළඟ ඉන්න යාළුවාට කියලා බලමු!",
+  "Google services may store your information on servers outside Japan.": "Google සේවා ඔබගේ තොරතුරු ජපානයෙන් පිටත සේවාදායකවල ගබඩා කළ හැකිය.",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "පුස්තකාල පද්ධතියේ නඩත්තුව පිටත සමාගමකට පැවරිය හැකිය. එවිට, EFA Japan නියම කළ සීමාව තුළ පමණක් ඔබගේ තොරතුරු භාවිත කරන ලෙස ගිවිසුමක් ඇති කරගනිමු.",
+  "If the library is handed over": "පුස්තකාලය වෙනත් සංවිධානයකට භාර දෙන්නේ නම්",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "ඒකාබද්ධ වීමක් හෝ වැඩසටහන පැවරීමක් නිසා EFA Japan මෙම පුස්තකාලය වෙනත් සංවිධානයකට භාර දෙන්නේ නම්, ඔබගේ සාමාජික තොරතුරුද එම අරමුණු සඳහාම පැවරිය හැකිය. ඊට පෙර අපි ඔබට දන්වන්නෙමු.",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "මෙම මෙනුවෙන් ඕනෑම වේලාවක පුස්තකාලයෙන් ඉවත් විය හැකිය. එවිට ඔබගේ නම, ඊමේල් ලිපිනය සහ අනෙක් සාමාජික තොරතුරු මකා දමනු ලැබේ.",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "පුස්තකාලය වැඩිදියුණු කිරීමට, කිසිවෙකු හඳුනාගත නොහැකි වාර්තා පමණක් තබා ගනිමු; උදා: ප්‍රාන්තය, වයස් කාණ්ඩය, කියවූ පොත් ගණන."
  }
 }

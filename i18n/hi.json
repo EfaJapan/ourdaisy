@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "hi",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ आसान जापानी",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "पढ़ते समय: आपने कौन-सी किताबें और पृष्ठ पढ़े और डिवाइस का प्रकार, सदस्य कोड के साथ (नाम या ईमेल कभी नहीं)।",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "पंजीकरण के समय: आपका नाम, ईमेल पता, आपके बारे में, देश, प्रीफ़ेक्चर, लिंग, जन्म वर्ष और चुनी गई भाषा।",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "प्रतिक्रिया भेजते समय: आपने जो लिखा, और जवाब माँगने पर ही आपका ईमेल।",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "आप इस मेनू से कभी भी पुस्तकालय छोड़ सकते हैं। तब आपकी सदस्य जानकारी मिटा दी जाएगी।",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "आपकी जानकारी Google की सेवाओं में रखी जाती है। केवल EFA Japan के ज़िम्मेदार कर्मचारी ही इसे देख सकते हैं।",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "आपका लॉगिन, बुकशेल्फ़ की किताबें और सेटिंग इसी डिवाइस पर रहती हैं। पुस्तकालय छोड़ने पर ये मिट जाती हैं।",
   "If a book won’t open, connect to the internet and tap it again.": "अगर किताब न खुले, तो इंटरनेट से जुड़कर फिर से दबाएँ।",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "अगर आपके पास और अच्छे तरीके हैं, तो हमें बताइए।",
   "Send your idea": "अपना सुझाव भेजें",
   "Tell someone at home about this story!": "यह कहानी घर में किसी को सुनाओ!",
-  "Tell the friend next to you about this story!": "यह कहानी बगल वाले दोस्त को सुनाओ!"
+  "Tell the friend next to you about this story!": "यह कहानी बगल वाले दोस्त को सुनाओ!",
+  "Google services may store your information on servers outside Japan.": "Google की सेवाएँ आपकी जानकारी जापान से बाहर के सर्वरों पर रख सकती हैं।",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "हम पुस्तकालय की प्रणाली के रखरखाव का काम किसी बाहरी कंपनी को दे सकते हैं। तब हम समझौता करेंगे कि वह आपकी जानकारी केवल EFA Japan द्वारा तय की गई सीमा के भीतर ही इस्तेमाल करे।",
+  "If the library is handed over": "अगर पुस्तकालय किसी दूसरी संस्था को सौंपा जाए",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "अगर EFA Japan विलय या कार्यक्रम के हस्तांतरण के कारण यह पुस्तकालय किसी दूसरी संस्था को सौंपता है, तो आपकी सदस्य जानकारी भी उन्हीं उद्देश्यों के लिए उसे दी जा सकती है। हम आपको पहले से बताएँगे।",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "आप इस मेनू से कभी भी पुस्तकालय छोड़ सकते हैं। तब आपका नाम, ईमेल पता और सदस्य की बाकी जानकारी मिटा दी जाएगी।",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "पुस्तकालय को बेहतर बनाने के लिए हम केवल ऐसे रिकॉर्ड रखते हैं जिनसे किसी की पहचान न हो, जैसे प्रीफ़ेक्चर, आयु-वर्ग और पढ़ी गई किताबों की संख्या।"
  }
 }

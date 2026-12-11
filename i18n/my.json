@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "my",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ လွယ်ကူသော ဂျပန်ဘာသာ",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "ဖတ်သည့်အခါ- ဖတ်ခဲ့သော စာအုပ်နှင့် စာမျက်နှာများ၊ စက်ပစ္စည်း အမျိုးအစားကို အသင်းဝင်ကုဒ်ဖြင့် မှတ်သည် (အမည် သို့မဟုတ် အီးမေးလ် မမှတ်ပါ)။",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "မှတ်ပုံတင်သည့်အခါ- အမည်၊ အီးမေးလ်လိပ်စာ၊ သင့်အကြောင်း၊ နိုင်ငံများ၊ ခရိုင်၊ ကျား/မ၊ မွေးနှစ်နှင့် ရွေးချယ်ထားသော ဘာသာစကား။",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "အကြံပြုချက် ပို့သည့်အခါ- သင်ရေးသားသည့် အကြောင်းအရာနှင့် အကြောင်းပြန်ချက် လိုချင်မှသာ အီးမေးလ်။",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "ဤမီနူးမှ စာကြည့်တိုက်မှ အချိန်မရွေး နုတ်ထွက်နိုင်သည်။ ထို့နောက် သင့်အသင်းဝင် အချက်အလက်ကို ဖျက်ပါမည်။",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "သင့်အချက်အလက်ကို Google ဝန်ဆောင်မှုတွင် သိမ်းထားသည်။ တာဝန်ရှိသော EFA Japan ဝန်ထမ်းများသာ ကြည့်နိုင်သည်။",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "အကောင့်ဝင်မှု မှတ်တမ်း၊ စာအုပ်စင်ရှိ စာအုပ်များနှင့် ဆက်တင်များကို ဤစက်တွင် သိမ်းထားသည်။ စာကြည့်တိုက်မှ နုတ်ထွက်သည့်အခါ ဖျက်ပစ်မည်။",
   "If a book won’t open, connect to the internet and tap it again.": "စာအုပ် မဖွင့်နိုင်ပါက အင်တာနက်နှင့် ချိတ်ဆက်ပြီး ထပ်နှိပ်ပါ။",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "တခြား အသုံးပြုနည်းကောင်းများ ရှိပါက ပြောပြပေးပါ။",
   "Send your idea": "အကြံဉာဏ် ပို့ရန်",
   "Tell someone at home about this story!": "ဒီပုံပြင်ကို အိမ်က လူကြီးတွေကို ပြန်ပြောပြကြည့်ရအောင်!",
-  "Tell the friend next to you about this story!": "ဒီပုံပြင်ကို ဘေးက သူငယ်ချင်းကို ပြန်ပြောပြကြည့်ရအောင်!"
+  "Tell the friend next to you about this story!": "ဒီပုံပြင်ကို ဘေးက သူငယ်ချင်းကို ပြန်ပြောပြကြည့်ရအောင်!",
+  "Google services may store your information on servers outside Japan.": "Google ဝန်ဆောင်မှုများသည် သင့်အချက်အလက်ကို ဂျပန်နိုင်ငံပြင်ပရှိ ဆာဗာများတွင် သိမ်းနိုင်သည်။",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "စာကြည့်တိုက်စနစ်၏ ပြုပြင်ထိန်းသိမ်းမှုကို ပြင်ပကုမ္ပဏီတစ်ခုသို့ အပ်နှံနိုင်သည်။ ထိုအခါ EFA Japan သတ်မှတ်ထားသော နယ်ပယ်အတွင်းသာ သင့်အချက်အလက်ကို ကိုင်တွယ်ရန် သဘောတူညီချက် ပြုလုပ်ပါမည်။",
+  "If the library is handed over": "စာကြည့်တိုက်ကို အခြားအဖွဲ့အစည်းသို့ လွှဲပြောင်းလျှင်",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "ပေါင်းစည်းခြင်း သို့မဟုတ် လုပ်ငန်းလွှဲပြောင်းခြင်းကြောင့် EFA Japan က ဤစာကြည့်တိုက်ကို အခြားအဖွဲ့အစည်းသို့ လွှဲပြောင်းလျှင် သင့်အသင်းဝင် အချက်အလက်ကိုလည်း တူညီသော ရည်ရွယ်ချက်အတွက် လွှဲပြောင်းနိုင်သည်။ မလွှဲပြောင်းမီ အသိပေးပါမည်။",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "ဤမီနူးမှ စာကြည့်တိုက်မှ အချိန်မရွေး နုတ်ထွက်နိုင်သည်။ ထို့နောက် သင့်အမည်၊ အီးမေးလ်လိပ်စာနှင့် အခြားအသင်းဝင် အချက်အလက်များကို ဖျက်ပါမည်။",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "စာကြည့်တိုက်ကို ပိုကောင်းအောင်လုပ်ရန် မည်သူဖြစ်ကြောင်း မသိနိုင်သော မှတ်တမ်းများကိုသာ သိမ်းထားသည်။ ဥပမာ ခရိုင်၊ အသက်အုပ်စုနှင့် ဖတ်ခဲ့သော စာအုပ်အရေအတွက်။"
  }
 }
