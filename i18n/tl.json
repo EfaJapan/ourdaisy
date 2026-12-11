@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "tl",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ Madaling Japanese",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "Kapag nagbabasa: kung aling mga aklat at pahina ang binasa mo, at ang uri ng device, gamit ang member code (hindi kailanman ang pangalan o email mo).",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "Kapag nagparehistro: pangalan, email address, tungkol sa iyo, mga bansa, prefecture, kasarian, taon ng kapanganakan at piniling wika.",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "Kapag nagpadala ng puna: ang isinulat mo, at ang email mo kung hihingi ka lang ng sagot.",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "Puwede kang umalis sa aklatan anumang oras mula sa menu na ito. Pagkatapos, buburahin ang impormasyon mo bilang miyembro.",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "Nakaimbak ang iyong impormasyon sa mga serbisyo ng Google. Ang mga nakatalagang kawani lamang ng EFA Japan ang makakakita nito.",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "Nasa device na ito ang iyong login pass, ang mga aklat sa iyong bookshelf at ang iyong mga setting. Mabubura ang mga ito kapag umalis ka sa aklatan.",
   "If a book won’t open, connect to the internet and tap it again.": "Kung hindi bumukas ang aklat, kumonekta sa internet at pindutin ulit.",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "Kung may iba kang magandang ideya, sabihin sa amin.",
   "Send your idea": "Ipadala ang iyong ideya",
   "Tell someone at home about this story!": "Ikuwento ang kuwentong ito sa isang kasama mo sa bahay!",
-  "Tell the friend next to you about this story!": "Ikuwento ang kuwentong ito sa katabi mong kaibigan!"
+  "Tell the friend next to you about this story!": "Ikuwento ang kuwentong ito sa katabi mong kaibigan!",
+  "Google services may store your information on servers outside Japan.": "Maaaring itago ng mga serbisyo ng Google ang iyong impormasyon sa mga server sa labas ng Japan.",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "Maaari naming ipagkatiwala sa isang panlabas na kompanya ang pagmementena ng sistema ng aklatan. Kung gayon, gagawa kami ng kasunduan na gagamitin lang nito ang iyong impormasyon sa loob ng mga hangganang itinakda ng EFA Japan.",
+  "If the library is handed over": "Kung ililipat ang aklatan sa ibang organisasyon",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Kung ililipat ng EFA Japan ang aklatang ito sa ibang organisasyon dahil sa pagsasanib o paglilipat ng programa, maaaring ilipat din ang impormasyon mo bilang miyembro para sa parehong layunin. Sasabihan ka namin bago ito mangyari.",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Puwede kang umalis sa aklatan anumang oras mula sa menu na ito. Pagkatapos, buburahin ang iyong pangalan, email address, at iba pang impormasyon mo bilang miyembro.",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Nagtatago lang kami ng mga talaang walang pangalan, gaya ng prefecture, pangkat ng edad, at bilang ng mga librong nabasa, para mapabuti ang aklatan."
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "vi",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ Tiếng Nhật dễ",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "Khi đọc: sách và trang bạn đã đọc, loại thiết bị, kèm mã thành viên (không bao giờ ghi tên hay email).",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "Khi đăng ký: họ tên, địa chỉ email, thông tin về bạn, quốc gia, tỉnh, giới tính, năm sinh và ngôn ngữ đã chọn.",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "Khi gửi góp ý: nội dung bạn viết, và email chỉ khi bạn muốn được trả lời.",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "Bạn có thể rời thư viện bất cứ lúc nào từ menu này. Khi đó, thông tin thành viên của bạn sẽ bị xóa.",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "Thông tin của bạn được lưu trên dịch vụ của Google. Chỉ nhân viên phụ trách của EFA Japan mới xem được.",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "Thông tin đăng nhập, sách trên giá sách và các cài đặt được lưu trên thiết bị này. Chúng sẽ bị xóa khi bạn rời thư viện.",
   "If a book won’t open, connect to the internet and tap it again.": "Nếu sách không mở được, hãy kết nối internet rồi nhấn lại.",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "Nếu có cách dùng hay khác, hãy cho chúng tôi biết.",
   "Send your idea": "Gửi ý tưởng",
   "Tell someone at home about this story!": "Hãy kể câu chuyện này cho người trong nhà nghe nhé!",
-  "Tell the friend next to you about this story!": "Hãy kể câu chuyện này cho bạn ngồi bên cạnh nghe nhé!"
+  "Tell the friend next to you about this story!": "Hãy kể câu chuyện này cho bạn ngồi bên cạnh nghe nhé!",
+  "Google services may store your information on servers outside Japan.": "Dịch vụ của Google có thể lưu thông tin của bạn trên máy chủ ở ngoài Nhật Bản.",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "Chúng tôi có thể giao việc bảo trì hệ thống thư viện cho một công ty bên ngoài. Khi đó, chúng tôi sẽ thỏa thuận để công ty đó chỉ xử lý thông tin của bạn trong phạm vi do EFA Japan quy định.",
+  "If the library is handed over": "Nếu thư viện được chuyển giao",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Nếu EFA Japan chuyển giao thư viện này cho một tổ chức khác do sáp nhập hoặc chuyển nhượng chương trình, thông tin thành viên của bạn có thể được chuyển theo cho cùng mục đích. Chúng tôi sẽ báo cho bạn trước.",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Bạn có thể rời thư viện bất cứ lúc nào từ menu này. Khi đó, tên, địa chỉ email và các thông tin thành viên khác của bạn sẽ bị xóa.",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Chúng tôi chỉ giữ lại các ghi chép ẩn danh, như tỉnh, độ tuổi và số sách đã đọc, để cải thiện thư viện."
  }
 }

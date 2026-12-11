@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "id",
   "reviewed": false,
-  "strings": 420
+  "strings": 425
  },
  "t": {
   "+ Easy Japanese": "+ Bahasa Jepang mudah",
@@ -349,7 +349,6 @@
   "When you read: which books and pages you read, and your device type, with a member code (never your name or email).": "Saat membaca: buku dan halaman yang Anda baca serta jenis perangkat, dengan kode anggota (tidak pernah nama atau email Anda).",
   "When you register: your name, email address, about you, countries, prefecture, gender, year of birth and chosen language.": "Saat mendaftar: nama, alamat email, tentang Anda, negara, prefektur, jenis kelamin, tahun lahir, dan bahasa yang dipilih.",
   "When you send feedback: what you write, and your email only if you ask for a reply.": "Saat mengirim masukan: isi tulisan Anda, dan email hanya jika Anda meminta balasan.",
-  "You can leave the library at any time from this menu. Your member information will then be deleted.": "Anda dapat keluar dari perpustakaan kapan saja dari menu ini. Informasi keanggotaan Anda lalu akan dihapus.",
   "Your information is stored on Google services. Only EFA Japan staff in charge can see it.": "Informasi Anda disimpan di layanan Google. Hanya staf EFA Japan yang bertugas yang dapat melihatnya.",
   "Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.": "Data masuk, buku di rak buku, dan pengaturan Anda disimpan di perangkat ini. Semua itu dihapus saat Anda keluar dari perpustakaan.",
   "If a book won’t open, connect to the internet and tap it again.": "Jika buku tidak terbuka, sambungkan ke internet lalu ketuk lagi.",
@@ -424,6 +423,12 @@
   "If you have other good ideas, please tell us.": "Kalau punya ide bagus lainnya, beri tahu kami.",
   "Send your idea": "Kirim idemu",
   "Tell someone at home about this story!": "Ceritakan kisah ini kepada orang di rumah!",
-  "Tell the friend next to you about this story!": "Ceritakan kisah ini kepada teman di sebelahmu!"
+  "Tell the friend next to you about this story!": "Ceritakan kisah ini kepada teman di sebelahmu!",
+  "Google services may store your information on servers outside Japan.": "Layanan Google dapat menyimpan informasi Anda di server di luar Jepang.",
+  "We may ask an outside company to maintain the library system. If so, we will make an agreement that it handles your information only within the limits EFA Japan sets.": "Kami dapat meminta perusahaan luar untuk merawat sistem perpustakaan. Jika begitu, kami akan membuat perjanjian agar perusahaan itu hanya memakai informasi Anda dalam batas yang ditetapkan EFA Japan.",
+  "If the library is handed over": "Jika perpustakaan diserahkan kepada organisasi lain",
+  "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Jika EFA Japan menyerahkan perpustakaan ini kepada organisasi lain melalui penggabungan atau pengalihan program, informasi keanggotaan Anda dapat ikut diserahkan untuk tujuan yang sama. Kami akan memberi tahu Anda sebelumnya.",
+  "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Anda dapat keluar dari perpustakaan kapan saja dari menu ini. Nama, alamat email, dan informasi keanggotaan Anda lainnya lalu akan dihapus.",
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Kami hanya menyimpan catatan tanpa nama, seperti prefektur, kelompok usia, dan jumlah buku yang dibaca, untuk memperbaiki perpustakaan."
  }
 }
