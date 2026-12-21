@@ -1,6 +1,7 @@
 /* =============================================================================
  * od-i18n.js — OurDAISY 図書館：画面の言葉の切り替え（多言語表示）
- * Version: 1.1.0 — 2026-11-22
+ * Version: 1.3.0 — 2026-12-21
+ *   1.3.0（2026-12-21）：中国語（簡体字、zh）を13番目に足した。漢字の文字なので書体は足さない（画面の日本語の書体と端末の書体で出る）
  *   1.1.0：12言語に対応。つなげて書く文字（クメール語・ミャンマー語など）で、字の間をあけない（あけると字がくずれる）
  *
  * しくみ
@@ -22,7 +23,7 @@
 'use strict';
 if (window.OD_I18N) return;
 
-var VERSION = '1.2.3';
+var VERSION = '1.3.0';
 var LS_LANG = 'od_ui_lang', LS_BETA = 'od_i18n_beta', LS_MAN = 'od_i18n_manifest_v1', LS_DICT = 'od_i18n_dict_v1_';
 var JA_RE = /[぀-ヿ㐀-鿿]/;
 var FONT_CDN = 'https://cdn.jsdelivr.net/npm/@fontsource/';
@@ -41,7 +42,8 @@ var LANGS = [
   { c: 'th', n: 'ภาษาไทย',           ja: 'タイ<ruby>語<rt>ご</rt></ruby>',         tab: 'Thai',       font: 'thai',       range: 'U+0E00-0E7F' },
   { c: 'si', n: 'සිංහල',              ja: 'シンハラ<ruby>語<rt>ご</rt></ruby>',     tab: 'Sinhala',    font: 'sinhala',    range: 'U+0D80-0DFF', tall: 1 },
   { c: 'es', n: 'Español',           ja: 'スペイン<ruby>語<rt>ご</rt></ruby>',     tab: 'Spanish' },
-  { c: 'hi', n: 'हिन्दी',              ja: 'ヒンディー<ruby>語<rt>ご</rt></ruby>',   tab: 'Hindi',      font: 'devanagari', range: 'U+0900-097F,U+A8E0-A8FF,U+1CD0-1CFF' }
+  { c: 'hi', n: 'हिन्दी',              ja: 'ヒンディー<ruby>語<rt>ご</rt></ruby>',   tab: 'Hindi',      font: 'devanagari', range: 'U+0900-097F,U+A8E0-A8FF,U+1CD0-1CFF' },
+  { c: 'zh', n: '中文',              ja: '中国<ruby>語<rt>ご</rt></ruby>',         tab: 'Chinese' }   // 2026-12-21：簡体字
 ];
 var BY = {}; LANGS.forEach(function (l) { BY[l.c] = l; });
 // 図書館の画面で使っている書体の名前（ここに各言語の文字を足す）

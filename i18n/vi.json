@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "vi",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ Tiếng Nhật dễ",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "Ý kiến của bạn giúp thư viện tốt hơn. Bạn có thể viết bằng bất kỳ ngôn ngữ nào.",
   "before 1956": "trước năm 1956",
   "books available": "cuốn sách",
-  "e.g. China, Korea": "ví dụ: Trung Quốc, Hàn Quốc",
+  "e.g. Korea, USA": "ví dụ: Hàn Quốc, Mỹ",
   "family": "gia đình",
   "iOS 13.0 or later": "iOS 13.0 trở lên",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "Người dùng EasyReader trên iPhone/iPad cần tạo một tài khoản Dolphin miễn phí (chỉ cần địa chỉ email). Colibrio Reader và Thorium Reader có thể dùng ngay mà không cần tài khoản.",
@@ -429,6 +429,8 @@
   "If the library is handed over": "Nếu thư viện được chuyển giao",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Nếu EFA Japan chuyển giao thư viện này cho một tổ chức khác do sáp nhập hoặc chuyển nhượng chương trình, thông tin thành viên của bạn có thể được chuyển theo cho cùng mục đích. Chúng tôi sẽ báo cho bạn trước.",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Bạn có thể rời thư viện bất cứ lúc nào từ menu này. Khi đó, tên, địa chỉ email và các thông tin thành viên khác của bạn sẽ bị xóa.",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Chúng tôi chỉ giữ lại các ghi chép ẩn danh, như tỉnh, độ tuổi và số sách đã đọc, để cải thiện thư viện."
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Chúng tôi chỉ giữ lại các ghi chép ẩn danh, như tỉnh, độ tuổi và số sách đã đọc, để cải thiện thư viện.",
+  "Chinese": "Tiếng Trung",
+  "China": "Trung Quốc"
  }
 }

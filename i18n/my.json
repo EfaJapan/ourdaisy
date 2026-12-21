@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "my",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ လွယ်ကူသော ဂျပန်ဘာသာ",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "သင့်အမြင်က စာကြည့်တိုက်ကို ပိုကောင်းစေသည်။ မည်သည့်ဘာသာစကားဖြင့်မဆို ရေးနိုင်သည်။",
   "before 1956": "1956 မတိုင်မီ",
   "books available": "အုပ် ဖတ်နိုင်သည်",
-  "e.g. China, Korea": "ဥပမာ တရုတ်၊ ကိုရီးယား",
+  "e.g. Korea, USA": "ဥပမာ ကိုရီးယား၊ အမေရိကန်",
   "family": "မိသားစု",
   "iOS 13.0 or later": "iOS 13.0 သို့မဟုတ် ထို့ထက်အသစ်",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "iPhone/iPad တွင် EasyReader သုံးသူများသည် အခမဲ့ Dolphin အကောင့်တစ်ခု ဖွင့်ရန် လိုသည် (အီးမေးလ်လိပ်စာ ရှိလျှင် ရပါသည်)။ Colibrio Reader နှင့် Thorium Reader တို့ကို အကောင့်မလိုဘဲ ချက်ချင်း သုံးနိုင်သည်။",
@@ -429,6 +429,8 @@
   "If the library is handed over": "စာကြည့်တိုက်ကို အခြားအဖွဲ့အစည်းသို့ လွှဲပြောင်းလျှင်",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "ပေါင်းစည်းခြင်း သို့မဟုတ် လုပ်ငန်းလွှဲပြောင်းခြင်းကြောင့် EFA Japan က ဤစာကြည့်တိုက်ကို အခြားအဖွဲ့အစည်းသို့ လွှဲပြောင်းလျှင် သင့်အသင်းဝင် အချက်အလက်ကိုလည်း တူညီသော ရည်ရွယ်ချက်အတွက် လွှဲပြောင်းနိုင်သည်။ မလွှဲပြောင်းမီ အသိပေးပါမည်။",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "ဤမီနူးမှ စာကြည့်တိုက်မှ အချိန်မရွေး နုတ်ထွက်နိုင်သည်။ ထို့နောက် သင့်အမည်၊ အီးမေးလ်လိပ်စာနှင့် အခြားအသင်းဝင် အချက်အလက်များကို ဖျက်ပါမည်။",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "စာကြည့်တိုက်ကို ပိုကောင်းအောင်လုပ်ရန် မည်သူဖြစ်ကြောင်း မသိနိုင်သော မှတ်တမ်းများကိုသာ သိမ်းထားသည်။ ဥပမာ ခရိုင်၊ အသက်အုပ်စုနှင့် ဖတ်ခဲ့သော စာအုပ်အရေအတွက်။"
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "စာကြည့်တိုက်ကို ပိုကောင်းအောင်လုပ်ရန် မည်သူဖြစ်ကြောင်း မသိနိုင်သော မှတ်တမ်းများကိုသာ သိမ်းထားသည်။ ဥပမာ ခရိုင်၊ အသက်အုပ်စုနှင့် ဖတ်ခဲ့သော စာအုပ်အရေအတွက်။",
+  "Chinese": "တရုတ်ဘာသာ",
+  "China": "တရုတ်"
  }
 }

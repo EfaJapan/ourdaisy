@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "tl",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ Madaling Japanese",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "Pinagaganda ng iyong opinyon ang aklatan. Sumulat sa anumang wika.",
   "before 1956": "bago ang 1956",
   "books available": "aklat na magagamit",
-  "e.g. China, Korea": "hal. Tsina, Korea",
+  "e.g. Korea, USA": "hal. Korea, Amerika",
   "family": "pamilya",
   "iOS 13.0 or later": "iOS 13.0 o mas bago",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "Ang mga gumagamit ng EasyReader sa iPhone/iPad ay kailangang gumawa ng libreng Dolphin account (sapat na ang email address). Magagamit agad ang Colibrio Reader at Thorium Reader nang walang account.",
@@ -429,6 +429,8 @@
   "If the library is handed over": "Kung ililipat ang aklatan sa ibang organisasyon",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Kung ililipat ng EFA Japan ang aklatang ito sa ibang organisasyon dahil sa pagsasanib o paglilipat ng programa, maaaring ilipat din ang impormasyon mo bilang miyembro para sa parehong layunin. Sasabihan ka namin bago ito mangyari.",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Puwede kang umalis sa aklatan anumang oras mula sa menu na ito. Pagkatapos, buburahin ang iyong pangalan, email address, at iba pang impormasyon mo bilang miyembro.",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Nagtatago lang kami ng mga talaang walang pangalan, gaya ng prefecture, pangkat ng edad, at bilang ng mga librong nabasa, para mapabuti ang aklatan."
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Nagtatago lang kami ng mga talaang walang pangalan, gaya ng prefecture, pangkat ng edad, at bilang ng mga librong nabasa, para mapabuti ang aklatan.",
+  "Chinese": "Chinese",
+  "China": "Tsina"
  }
 }

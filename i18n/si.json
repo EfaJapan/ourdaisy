@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "si",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ පහසු ජපන් භාෂාව",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "ඔබේ අදහස පුස්තකාලය වඩා හොඳ කරයි. ඕනෑම භාෂාවකින් ලියන්න.",
   "before 1956": "1956 ට පෙර",
   "books available": "පොත් තිබේ",
-  "e.g. China, Korea": "උදා: චීනය, කොරියාව",
+  "e.g. Korea, USA": "උදා: කොරියාව, ඇමරිකාව",
   "family": "පවුල",
   "iOS 13.0 or later": "iOS 13.0 හෝ ඊට පසු",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "iPhone/iPad හි EasyReader භාවිත කරන්නන් නොමිලේ Dolphin ගිණුමක් සෑදිය යුතුය (ඊමේල් ලිපිනයක් පමණක් ප්‍රමාණවත්). Colibrio Reader සහ Thorium Reader ගිණුමක් නොමැතිව වහාම භාවිත කළ හැක.",
@@ -429,6 +429,8 @@
   "If the library is handed over": "පුස්තකාලය වෙනත් සංවිධානයකට භාර දෙන්නේ නම්",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "ඒකාබද්ධ වීමක් හෝ වැඩසටහන පැවරීමක් නිසා EFA Japan මෙම පුස්තකාලය වෙනත් සංවිධානයකට භාර දෙන්නේ නම්, ඔබගේ සාමාජික තොරතුරුද එම අරමුණු සඳහාම පැවරිය හැකිය. ඊට පෙර අපි ඔබට දන්වන්නෙමු.",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "මෙම මෙනුවෙන් ඕනෑම වේලාවක පුස්තකාලයෙන් ඉවත් විය හැකිය. එවිට ඔබගේ නම, ඊමේල් ලිපිනය සහ අනෙක් සාමාජික තොරතුරු මකා දමනු ලැබේ.",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "පුස්තකාලය වැඩිදියුණු කිරීමට, කිසිවෙකු හඳුනාගත නොහැකි වාර්තා පමණක් තබා ගනිමු; උදා: ප්‍රාන්තය, වයස් කාණ්ඩය, කියවූ පොත් ගණන."
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "පුස්තකාලය වැඩිදියුණු කිරීමට, කිසිවෙකු හඳුනාගත නොහැකි වාර්තා පමණක් තබා ගනිමු; උදා: ප්‍රාන්තය, වයස් කාණ්ඩය, කියවූ පොත් ගණන.",
+  "Chinese": "චීන",
+  "China": "චීනය"
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "km",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ ភាសាជប៉ុនងាយៗ",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "យោបល់របស់អ្នកធ្វើឱ្យបណ្ណាល័យកាន់តែល្អ។ សូមសរសេរជាភាសាណាក៏បាន។",
   "before 1956": "មុនឆ្នាំ 1956",
   "books available": "ក្បាលដែលអាចអានបាន",
-  "e.g. China, Korea": "ឧ. ចិន កូរ៉េ",
+  "e.g. Korea, USA": "ឧ. កូរ៉េ អាមេរិក",
   "family": "គ្រួសារ",
   "iOS 13.0 or later": "iOS 13.0 ឬថ្មីជាងនេះ",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "អ្នកប្រើ EasyReader លើ iPhone/iPad ត្រូវបង្កើតគណនី Dolphin ឥតគិតថ្លៃ (គ្រាន់តែមានអាសយដ្ឋានអ៊ីមែលគឺគ្រប់គ្រាន់)។ Colibrio Reader និង Thorium Reader អាចប្រើបានភ្លាមដោយមិនចាំបាច់មានគណនី។",
@@ -429,6 +429,8 @@
   "If the library is handed over": "ប្រសិនបើបណ្ណាល័យត្រូវបានផ្ទេរទៅអង្គការផ្សេង",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "ប្រសិនបើ EFA Japan ផ្ទេរបណ្ណាល័យនេះទៅអង្គការផ្សេង ដោយការរួមបញ្ចូលគ្នា ឬការផ្ទេរកម្មវិធី ព័ត៌មានសមាជិករបស់អ្នកអាចត្រូវបានផ្ទេរទៅដែរ សម្រាប់គោលបំណងដដែល។ យើងនឹងជូនដំណឹងអ្នកជាមុន។",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "អ្នកអាចចាកចេញពីបណ្ណាល័យបានគ្រប់ពេល ពីម៉ឺនុយនេះ។ បន្ទាប់មក ឈ្មោះ អាសយដ្ឋានអ៊ីមែល និងព័ត៌មានសមាជិកផ្សេងទៀតរបស់អ្នក នឹងត្រូវលុប។",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "យើងរក្សាទុកតែកំណត់ត្រាដែលមិនបង្ហាញអត្តសញ្ញាណ ដូចជាខេត្ត ក្រុមអាយុ និងចំនួនសៀវភៅដែលបានអាន ដើម្បីកែលម្អបណ្ណាល័យ។"
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "យើងរក្សាទុកតែកំណត់ត្រាដែលមិនបង្ហាញអត្តសញ្ញាណ ដូចជាខេត្ត ក្រុមអាយុ និងចំនួនសៀវភៅដែលបានអាន ដើម្បីកែលម្អបណ្ណាល័យ។",
+  "Chinese": "ភាសាចិន",
+  "China": "ចិន"
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "id",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ Bahasa Jepang mudah",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "Pendapatmu membuat perpustakaan lebih baik. Tulis dalam bahasa apa saja.",
   "before 1956": "sebelum 1956",
   "books available": "buku tersedia",
-  "e.g. China, Korea": "mis. Tiongkok, Korea",
+  "e.g. Korea, USA": "mis. Korea, Amerika Serikat",
   "family": "keluarga",
   "iOS 13.0 or later": "iOS 13.0 atau lebih baru",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "Pengguna EasyReader di iPhone/iPad perlu membuat akun Dolphin gratis (cukup dengan alamat email). Colibrio Reader dan Thorium Reader bisa langsung digunakan tanpa akun.",
@@ -429,6 +429,8 @@
   "If the library is handed over": "Jika perpustakaan diserahkan kepada organisasi lain",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Jika EFA Japan menyerahkan perpustakaan ini kepada organisasi lain melalui penggabungan atau pengalihan program, informasi keanggotaan Anda dapat ikut diserahkan untuk tujuan yang sama. Kami akan memberi tahu Anda sebelumnya.",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Anda dapat keluar dari perpustakaan kapan saja dari menu ini. Nama, alamat email, dan informasi keanggotaan Anda lainnya lalu akan dihapus.",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Kami hanya menyimpan catatan tanpa nama, seperti prefektur, kelompok usia, dan jumlah buku yang dibaca, untuk memperbaiki perpustakaan."
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Kami hanya menyimpan catatan tanpa nama, seperti prefektur, kelompok usia, dan jumlah buku yang dibaca, untuk memperbaiki perpustakaan.",
+  "Chinese": "Bahasa Mandarin",
+  "China": "Tiongkok"
  }
 }
