@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "hi",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ आसान जापानी",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "आपकी राय से पुस्तकालय बेहतर बनता है। किसी भी भाषा में लिखें।",
   "before 1956": "1956 से पहले",
   "books available": "किताबें उपलब्ध",
-  "e.g. China, Korea": "जैसे चीन, कोरिया",
+  "e.g. Korea, USA": "जैसे कोरिया, अमेरिका",
   "family": "परिवार",
   "iOS 13.0 or later": "iOS 13.0 या उससे नया",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "iPhone/iPad पर EasyReader इस्तेमाल करने वालों को एक मुफ़्त Dolphin खाता बनाना होगा (केवल ईमेल पता काफ़ी है)। Colibrio Reader और Thorium Reader बिना खाते के तुरंत इस्तेमाल किए जा सकते हैं।",
@@ -429,6 +429,8 @@
   "If the library is handed over": "अगर पुस्तकालय किसी दूसरी संस्था को सौंपा जाए",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "अगर EFA Japan विलय या कार्यक्रम के हस्तांतरण के कारण यह पुस्तकालय किसी दूसरी संस्था को सौंपता है, तो आपकी सदस्य जानकारी भी उन्हीं उद्देश्यों के लिए उसे दी जा सकती है। हम आपको पहले से बताएँगे।",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "आप इस मेनू से कभी भी पुस्तकालय छोड़ सकते हैं। तब आपका नाम, ईमेल पता और सदस्य की बाकी जानकारी मिटा दी जाएगी।",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "पुस्तकालय को बेहतर बनाने के लिए हम केवल ऐसे रिकॉर्ड रखते हैं जिनसे किसी की पहचान न हो, जैसे प्रीफ़ेक्चर, आयु-वर्ग और पढ़ी गई किताबों की संख्या।"
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "पुस्तकालय को बेहतर बनाने के लिए हम केवल ऐसे रिकॉर्ड रखते हैं जिनसे किसी की पहचान न हो, जैसे प्रीफ़ेक्चर, आयु-वर्ग और पढ़ी गई किताबों की संख्या।",
+  "Chinese": "चीनी",
+  "China": "चीन"
  }
 }

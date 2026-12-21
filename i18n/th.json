@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "th",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ ภาษาญี่ปุ่นแบบง่าย",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "ความคิดเห็นของคุณช่วยให้ห้องสมุดดีขึ้น เขียนเป็นภาษาใดก็ได้",
   "before 1956": "ก่อนปี 1956",
   "books available": "เล่มที่มีให้อ่าน",
-  "e.g. China, Korea": "เช่น จีน เกาหลี",
+  "e.g. Korea, USA": "เช่น เกาหลี อเมริกา",
   "family": "ครอบครัว",
   "iOS 13.0 or later": "iOS 13.0 ขึ้นไป",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "ผู้ใช้ EasyReader บน iPhone/iPad ต้องสร้างบัญชี Dolphin ฟรี (ใช้แค่อีเมล) ส่วน Colibrio Reader และ Thorium Reader ใช้ได้ทันทีโดยไม่ต้องมีบัญชี",
@@ -429,6 +429,8 @@
   "If the library is handed over": "หากมีการโอนห้องสมุดให้องค์กรอื่น",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "หาก EFA Japan โอนห้องสมุดนี้ให้องค์กรอื่นเนื่องจากการควบรวมหรือการโอนโครงการ ข้อมูลสมาชิกของคุณอาจถูกโอนไปด้วยเพื่อวัตถุประสงค์เดิม เราจะแจ้งให้คุณทราบก่อน",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "คุณออกจากห้องสมุดได้ทุกเมื่อจากเมนูนี้ แล้วชื่อ อีเมล และข้อมูลสมาชิกอื่น ๆ ของคุณจะถูกลบ",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "เราเก็บไว้เพียงบันทึกที่ไม่ระบุตัวตน เช่น จังหวัด ช่วงอายุ และจำนวนหนังสือที่อ่าน เพื่อปรับปรุงห้องสมุด"
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "เราเก็บไว้เพียงบันทึกที่ไม่ระบุตัวตน เช่น จังหวัด ช่วงอายุ และจำนวนหนังสือที่อ่าน เพื่อปรับปรุงห้องสมุด",
+  "Chinese": "ภาษาจีน",
+  "China": "จีน"
  }
 }

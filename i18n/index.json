@@ -1,5 +1,5 @@
 {
- "v": "20261211-f36b733e",
+ "v": "20261221-7d4df89a",
  "langs": {
   "es": {
    "public": true,
@@ -46,6 +46,10 @@
    "reviewed": false
   },
   "vi": {
+   "public": true,
+   "reviewed": false
+  },
+  "zh": {
    "public": true,
    "reviewed": false
   }

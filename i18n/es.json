@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "es",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ Japonés fácil",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "Tu opinión mejora la biblioteca. Escribe en cualquier idioma.",
   "before 1956": "antes de 1956",
   "books available": "libros disponibles",
-  "e.g. China, Korea": "p. ej.: China, Corea",
+  "e.g. Korea, USA": "p. ej.: Corea, EE. UU.",
   "family": "familia",
   "iOS 13.0 or later": "iOS 13.0 o posterior",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "Quienes usan EasyReader en iPhone/iPad deben crear una cuenta gratuita de Dolphin (basta un correo electrónico). Colibrio Reader y Thorium Reader se pueden usar de inmediato, sin cuenta.",
@@ -429,6 +429,8 @@
   "If the library is handed over": "Si la biblioteca pasa a otra organización",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "Si EFA Japan entrega esta biblioteca a otra organización por una fusión o un traspaso del programa, tu información de socio puede pasar a esa organización para los mismos fines. Te avisaremos antes.",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Puedes darte de baja cuando quieras desde este menú. Entonces se borrarán tu nombre, tu correo electrónico y el resto de tu información de socio.",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Solo guardamos registros anónimos, como la prefectura, la edad aproximada y el número de libros leídos, para mejorar la biblioteca."
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Solo guardamos registros anónimos, como la prefectura, la edad aproximada y el número de libros leídos, para mejorar la biblioteca.",
+  "Chinese": "Chino",
+  "China": "China"
  }
 }

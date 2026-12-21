@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "lo",
   "reviewed": false,
-  "strings": 425
+  "strings": 427
  },
  "t": {
   "+ Easy Japanese": "+ ພາສາຍີ່ປຸ່ນແບບງ່າຍ",
@@ -206,7 +206,7 @@
   "Your voice makes the library better. Write in any language.": "ຄວາມຄິດເຫັນຂອງເຈົ້າຊ່ວຍໃຫ້ຫ້ອງສະໝຸດດີຂຶ້ນ. ຂຽນເປັນພາສາໃດກໍໄດ້.",
   "before 1956": "ກ່ອນປີ 1956",
   "books available": "ຫົວທີ່ມີໃຫ້ອ່ານ",
-  "e.g. China, Korea": "ຕົວຢ່າງ: ຈີນ, ເກົາຫຼີ",
+  "e.g. Korea, USA": "ຕົວຢ່າງ: ເກົາຫຼີ, ອາເມລິກາ",
   "family": "ຄອບຄົວ",
   "iOS 13.0 or later": "iOS 13.0 ຂຶ້ນໄປ",
   "iPhone/iPad users of EasyReader need to create a free Dolphin account (an email address is enough). Colibrio Reader and Thorium Reader can be used right away without any account.": "ຜູ້ໃຊ້ EasyReader ໃນ iPhone/iPad ຕ້ອງສ້າງບັນຊີ Dolphin ຟຣີ (ໃຊ້ພຽງອີເມວ). ສ່ວນ Colibrio Reader ແລະ Thorium Reader ໃຊ້ໄດ້ທັນທີໂດຍບໍ່ຕ້ອງມີບັນຊີ.",
@@ -429,6 +429,8 @@
   "If the library is handed over": "ຖ້າຫ້ອງສະໝຸດຖືກໂອນໃຫ້ອົງການອື່ນ",
   "If EFA Japan hands this library over to another organization through a merger or transfer of the program, your member information may be passed on for the same purposes. We will tell you before that happens.": "ຖ້າ EFA Japan ໂອນຫ້ອງສະໝຸດນີ້ໃຫ້ອົງການອື່ນ ຍ້ອນການລວມກັນ ຫຼື ການໂອນໂຄງການ ຂໍ້ມູນສະມາຊິກຂອງທ່ານອາດຖືກໂອນໄປນຳ ເພື່ອຈຸດປະສົງດຽວກັນ. ພວກເຮົາຈະແຈ້ງໃຫ້ທ່ານຮູ້ລ່ວງໜ້າ.",
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "ທ່ານສາມາດອອກຈາກຫ້ອງສະໝຸດໄດ້ທຸກເວລາ ຈາກເມນູນີ້. ຊື່, ທີ່ຢູ່ອີເມວ ແລະ ຂໍ້ມູນສະມາຊິກອື່ນໆຂອງທ່ານຈະຖືກລຶບ.",
-  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "ພວກເຮົາເກັບໄວ້ພຽງບັນທຶກທີ່ບໍ່ລະບຸຕົວຕົນ ເຊັ່ນ ແຂວງ, ກຸ່ມອາຍຸ ແລະ ຈຳນວນປຶ້ມທີ່ອ່ານ ເພື່ອປັບປຸງຫ້ອງສະໝຸດ."
+  "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "ພວກເຮົາເກັບໄວ້ພຽງບັນທຶກທີ່ບໍ່ລະບຸຕົວຕົນ ເຊັ່ນ ແຂວງ, ກຸ່ມອາຍຸ ແລະ ຈຳນວນປຶ້ມທີ່ອ່ານ ເພື່ອປັບປຸງຫ້ອງສະໝຸດ.",
+  "Chinese": "ພາສາຈີນ",
+  "China": "ຈີນ"
  }
 }
