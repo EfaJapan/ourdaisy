@@ -4608,6 +4608,34 @@ document.addEventListener('keydown', function(e) {
 #lrv.vc.reading #vc-fab{display:flex;align-items:center;gap:6px;position:fixed;right:12px;bottom:calc(122px + env(safe-area-inset-bottom));z-index:100050;min-height:52px;padding:0 16px;border-radius:26px;background:#0065A4;color:#fff!important;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #lrv.vc .lr-head h2::before{content:"🔊 確認中：";color:#0065A4;font-size:13px}
 #lrv.vc #lr-setbtn{display:none}
+/* 気づきの欄（2026-12-21 改：本の下にひらき、聞きながら書ける） */
+#vc-dock{display:none}
+#lrv.vc.vcdock #vc-dock{display:block}
+#lrv.vc.vcdock .lr-bar,#lrv.vc.vcdock #vc-fab{display:none}
+#vc-dock{max-width:780px;width:100%;margin:0 auto;box-sizing:border-box;background:#fff;color:#1A2E45;border-top:3px solid #0065A4;padding:6px 10px calc(8px + env(safe-area-inset-bottom));font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;max-height:62dvh;overflow:auto}
+#vc-dock .vd-hd{display:flex;align-items:center;gap:8px;font-size:13px;color:#546E7A;line-height:1.4}
+#vc-dock .vd-hd b{color:#0065A4;font-size:15px;white-space:nowrap}
+#vc-dock .vd-hd span{flex:1;min-width:0;word-break:normal;overflow-wrap:anywhere}
+#vc-dock .vd-x{min-width:44px;min-height:40px;border:0;border-radius:12px;background:#E6F2FA;font:inherit;font-size:13px;font-weight:700;color:#1A2E45;cursor:pointer}
+#vc-dock .vd-t{display:flex;gap:6px;align-items:stretch;margin-top:4px}
+#vc-dock .vd-t textarea{flex:1;min-width:0;height:44px;font:inherit;font-size:15px;line-height:1.4;padding:4px 10px;border:2px solid #B8D9F0;border-radius:12px;background:#F3F8FC;color:#1A2E45;resize:none;box-sizing:border-box}
+#vc-dock .vd-t textarea.pin{background:#FFF8E6;border-color:#F3C36B}
+#vc-dock .vd-now{flex:0 0 60px;border:0;border-radius:12px;background:#E6F2FA;font:inherit;font-size:12px;font-weight:700;line-height:1.3;color:#0065A4;cursor:pointer}
+#vc-dock .vd-follow{font-size:12px;color:#546E7A;margin:3px 2px 0;line-height:1.4}
+#vc-dock .vd-follow.pin{color:#8A5A00}
+#vc-dock .vd-k{display:flex;gap:5px;margin-top:6px;overflow-x:auto}
+#vc-dock .vd-k button{flex:1 0 auto;min-height:36px;padding:0 8px;border-radius:20px;border:2px solid #B8D9F0;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#1A2E45;white-space:nowrap;cursor:pointer}
+#vc-dock .vd-k button[aria-pressed=true]{background:#0065A4;border-color:#0065A4;color:#fff}
+#vc-dock .vd-f{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+#vc-dock label{display:block;font-size:12px;font-weight:700;color:#546E7A;margin:0 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vc-dock input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:6px 10px;border:2px solid #B8D9F0;border-radius:12px;color:#1A2E45;background:#fff}
+#vc-dock .vd-m{margin-top:6px}
+#vc-dock .vd-ctl{display:grid;grid-template-columns:52px 52px 52px 1fr;gap:6px;margin-top:6px}
+#vc-dock .vd-ctl button{min-height:48px;border:0;border-radius:14px;background:#E6F2FA;font:inherit;font-size:18px;font-weight:800;color:#1A2E45;cursor:pointer}
+#vc-dock .vd-ctl .vd-play{background:#F39800;color:#fff}
+#vc-dock .vd-ctl .vd-send{background:#0065A4;color:#fff;font-size:16px}
+#vc-dock .vd-ctl button:disabled{opacity:.5}
+body.vc-docked .lr-toast{bottom:auto;top:calc(70px + env(safe-area-inset-top))}
 .vc-sheet p,.vc-sheet .vc-box,.vc-sheet .vc-err,.vc-sheet .vc-item{word-break:normal;overflow-wrap:anywhere;line-break:strict}
 .vc-sheet .vc-book{font-size:18px;font-weight:800;margin:6px 4px 2px;line-height:1.5}
 .vc-sheet .vc-meta{font-size:13px;color:#546E7A;margin:0 4px 8px;line-height:1.7}
@@ -4622,8 +4650,6 @@ document.addEventListener('keydown', function(e) {
 .vc-sheet label.vc-l small{font-weight:400;color:#546E7A;margin-left:6px}
 .vc-sheet textarea,.vc-sheet input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #B8D9F0;border-radius:12px;color:#1A2E45;background:#fff}
 .vc-sheet textarea{min-height:64px;resize:vertical}
-.vc-kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.vc-kinds .lr-tile{min-height:60px;font-size:14px}
 .vc-item{border:2px solid #E0EAF2;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.7}
 .vc-item.off{opacity:.5}
 .vc-item button{margin-top:6px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#E6F2FA;font:inherit;font-weight:700;cursor:pointer}
@@ -4645,6 +4671,28 @@ document.addEventListener('keydown', function(e) {
     <div class="lr-bookbar"><i id="lr-bookbar"></i></div>
     <div class="lr-page" id="lr-page"></div>
     <div class="lr-pg" id="lr-pg"></div>
+    <div id="vc-dock" role="region" aria-label="気づいたことを書く">
+      <div class="vd-hd"><b>📝 気づき</b><span id="vc-where"></span><button type="button" class="vd-x" id="vc-note-cancel" aria-label="気づきの欄をとじる">とじる</button></div>
+      <div class="vd-t"><textarea id="vc-target" maxlength="1000" rows="2" aria-label="どの文"></textarea><button type="button" class="vd-now" id="vc-now">🔄<br>いまの文</button></div>
+      <p class="vd-follow" id="vc-follow"></p>
+      <div class="vd-k" id="vc-kind">
+        <button type="button" data-v="read" aria-pressed="true">🔤 読み</button>
+        <button type="button" data-v="seg" aria-pressed="false">✨ 光る所</button>
+        <button type="button" data-v="text" aria-pressed="false">📝 文・ことば</button>
+        <button type="button" data-v="other" aria-pressed="false">💬 そのほか</button>
+      </div>
+      <div class="vd-f">
+        <div><label for="vc-heard" id="vc-heard-l">どう聞こえた？</label><input type="text" id="vc-heard" maxlength="500" autocomplete="off" enterkeyhint="next"></div>
+        <div><label for="vc-prop" id="vc-prop-l">正しくは？</label><input type="text" id="vc-prop" maxlength="2000" autocomplete="off" enterkeyhint="send"></div>
+      </div>
+      <div class="vd-m"><input type="text" id="vc-memo" maxlength="1000" autocomplete="off" placeholder="メモ（なくても大丈夫です）" aria-label="メモ" enterkeyhint="send"></div>
+      <div class="vd-ctl">
+        <button type="button" id="vc-sprev" aria-label="まえの文">◀</button>
+        <button type="button" class="vd-play" id="vc-play" aria-label="よむ">▶</button>
+        <button type="button" id="vc-snext" aria-label="つぎの文">▶|</button>
+        <button type="button" class="vd-send" id="vc-note-send">📨 送る</button>
+      </div>
+    </div>
     <div class="lr-bar">
       <button id="lr-prev" aria-label="まえのページ"><span class="ic">⏮</span>まえの<br>ページ</button>
       <button id="lr-sprev" aria-label="まえの文"><span class="ic">◀</span>まえの<ruby>文<rt>ぶん</rt></ruby></button>
@@ -4656,28 +4704,8 @@ document.addEventListener('keydown', function(e) {
   </div>
 </div>
 
-<!-- 音声の確認（ボランティア。#vcheck=通行証。2026-12-21）：はじめの画面・気づいたことを送る・送ったもの -->
+<!-- 音声の確認（ボランティア。#vcheck=通行証。2026-12-21）：はじめの画面・送ったもの（気づきの欄は読む画面の中 #vc-dock） -->
 <div class="lr-sheet-bg" id="vc-home" role="dialog" aria-label="音声の確認"><div class="lr-sheet vc-sheet" id="vc-home-in"></div></div>
-<div class="lr-sheet-bg" id="vc-note" role="dialog" aria-label="気づいたことを送る"><div class="lr-sheet vc-sheet">
-  <h3>📝 気づいたことを送る</h3>
-  <p class="vc-meta" id="vc-where"></p>
-  <label class="vc-l">どんなこと？</label>
-  <div class="vc-kinds" id="vc-kind">
-    <button type="button" class="lr-tile" data-v="read" aria-pressed="true"><span class="ic">🔤</span>読みがちがう</button>
-    <button type="button" class="lr-tile" data-v="seg" aria-pressed="false"><span class="ic">✨</span>光る所がずれる</button>
-    <button type="button" class="lr-tile" data-v="text" aria-pressed="false"><span class="ic">📝</span>文・ことば</button>
-    <button type="button" class="lr-tile" data-v="other" aria-pressed="false"><span class="ic">💬</span>そのほか</button>
-  </div>
-  <label class="vc-l" for="vc-target">どの文？ <small>いま読んでいる文が入っています。ことばだけに直しても大丈夫です</small></label>
-  <textarea id="vc-target" maxlength="1000"></textarea>
-  <label class="vc-l" for="vc-heard" id="vc-heard-l">どう聞こえた？ <small>例：やぎがい</small></label>
-  <input type="text" id="vc-heard" maxlength="500" autocomplete="off">
-  <label class="vc-l" for="vc-prop" id="vc-prop-l">正しくは？ <small>例：やぎかい</small></label>
-  <input type="text" id="vc-prop" maxlength="2000" autocomplete="off">
-  <label class="vc-l" for="vc-memo">メモ <small>なくても大丈夫です</small></label>
-  <textarea id="vc-memo" maxlength="1000" style="min-height:48px"></textarea>
-  <div class="lr-row2"><button type="button" class="lr-sub" id="vc-note-cancel">とじる</button><button type="button" class="lr-main" id="vc-note-send">📨 送る</button></div>
-</div></div>
 <div class="lr-sheet-bg" id="vc-list" role="dialog" aria-label="送ったもの"><div class="lr-sheet vc-sheet">
   <h3>📋 送ったもの</h3>
   <div id="vc-list-in"></div>
@@ -5093,6 +5121,7 @@ function showPage(i, autoplay) {
   $('lr-pg').textContent = (pi + 1) + ' / ' + bk.pages.length;
   $('lr-bookbar').style.width = ((pi + 1) / bk.pages.length * 100) + '%';
   $('lr-prev').disabled = pi === 0; $('lr-next').disabled = pi === bk.pages.length - 1;
+  if (LR.vcSync) LR.vcSync(true);
   if (sess) sess.pages.add(pi);
   pg.pars.forEach(p => url(p.src).catch(() => {}));   // 音を さきに よみこむ（▶ を おした しゅんかんに 再生できるように）
   saveSpot();
@@ -5104,6 +5133,7 @@ function mark(k) {
   V.querySelectorAll('.mo-active').forEach(e => e.classList.remove('mo-active'));
   const el = V.querySelector('[data-par="' + k + '"]');
   if (el) { el.classList.add('mo-active'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  if (LR.vcSync) LR.vcSync();
 }
 // Safari（Mac・iPhone）は、ボタンを おした あと すぐに play() しないと 再生を ことわる。
 // そのため、音が よみこみずみなら 待たずに その場で play() し、位置あわせは あとから する。
@@ -5137,6 +5167,7 @@ function setPlaying(on) {
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
   if (on && 'wakeLock' in navigator && !wake) navigator.wakeLock.request('screen').then(w => { wake = w; w.onrelease = () => wake = null; }).catch(() => {});
   if (!on && wake) { wake.release().catch(() => {}); wake = null; }
+  if (LR.vcSync) LR.vcSync();
 }
 function tick() {
   if (!playing || !bk || loading) return;
@@ -5222,7 +5253,7 @@ async function openRec(r) {
     toast('この本は ひらけませんでした。もういちど おしてね。');
   } finally { busy(false); }
 }
-function closeBook() { const wasVc = rec && rec.vc; pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading', 'vc');
+function closeBook() { const wasVc = rec && rec.vc; pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading', 'vc', 'vcdock'); document.body.classList.remove('vc-docked'); V.style.top = V.style.height = V.style.bottom = '';
   $('lr-hd').innerHTML = '📚 <ruby>本<rt>ほん</rt></ruby>だな <span class="lr-en">My bookshelf</span>'; renderShelf();
   if (wasVc && LR.vcHome) setTimeout(LR.vcHome, 60); }   // 音声の確認：本を閉じたら、確認のはじめの画面へ
 window.addEventListener('popstate', () => {
@@ -5627,7 +5658,7 @@ if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr
       '<h3>🔊 音声の確認 <span class="lr-en">Audio check</span></h3>' +
       '<p class="vc-book">' + H(r.book_id) + '「' + H(r.title) + '」</p>' +
       '<p class="vc-meta">' + (r.name ? H(r.name) + ' さん　' : '') + (r.deadline ? '期限：' + H(String(r.deadline).slice(0, 10)) + 'の終わりまで' : '') + '</p>' +
-      '<p class="vc-lead">聞きたい版を選んでください。図書館で子どもたちが聞くのと同じ画面です。気になった所があれば、画面の「📝 気づいたことを送る」から1件ずつ送れます（ページと、いま読んでいる文は自動で入ります）。</p>' +
+      '<p class="vc-lead">聞きたい版を選んでください。図書館で子どもたちが聞くのと同じ画面です。気になった所があれば「📝 気づいたことを送る」をおすと、本の下に書く欄がひらきます。声は止まらず、光っている文が自動で入るので、聞きながら1件ずつ送れます。</p>' +
       (eds.length ? eds.map((e, i) => '<button type="button" class="vc-ed' + (i === 0 ? ' main' : '') + '" data-i="' + i + '"><span class="ic">▶</span><span>' + H(e.label) +
           '<small>' + mbs(e.size || 0) + (VC.recs[e.fid] && VC.recs[e.fid].last ? '・つづきから ' + (VC.recs[e.fid].last + 1) + 'ページ' : '') + '</small></span></button>').join('')
         : '<div class="vc-err">作業フォルダに EPUB が見つかりません。事務局に「こまったとき」から知らせてください。</div>') +
@@ -5656,41 +5687,74 @@ if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr
     VC.cur = rc;
     await openRec(rc);
   }
-  // 気づいたことを送る
+  // 気づいたことを書く欄（2026-12-21 改）：本の下にひらく。音は止めない。どの文は、光っている文に自動でついていく
+  //   （自分で書き直したら止まる。「🔄 いまの文」でまた光っている文に戻す）。送ったあとも欄はひらいたまま
   function setKind(k) {
     VC.kind = k;
-    $('vc-kind').querySelectorAll('.lr-tile').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
-    const L = { read: ['どう聞こえた？', '例：やぎがい', '正しくは？', '例：やぎかい'],
-                seg: ['どう光った？', '例：2つの文が いっしょに光る', 'どう光ればよい？', '例：「そして」で区切る'],
-                text: ['気になったこと', '例：「すいとう」が出てこない', 'こうしたら？', '例：「水とう」にする'],
+    $('vc-kind').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
+    const L = { read: ['どう聞こえた？', 'やぎがい', '正しくは？', 'やぎかい'],
+                seg: ['どう光った？', '2つの文がいっしょに光る', 'どう光ればよい？', '「そして」で区切る'],
+                text: ['気になったこと', '「すいとう」が出てこない', 'こうしたら？', '「水とう」にする'],
                 other: ['気になったこと', '', 'こうしたら？', ''] }[k];
-    $('vc-heard-l').innerHTML = H(L[0]) + ' <small>' + H(L[1]) + '</small>'; $('vc-prop-l').innerHTML = H(L[2]) + ' <small>' + H(L[3]) + '</small>';
+    $('vc-heard-l').textContent = L[0]; $('vc-heard').placeholder = L[1] ? '例：' + L[1] : '';
+    $('vc-prop-l').textContent = L[2]; $('vc-prop').placeholder = L[3] ? '例：' + L[3] : '';
   }
-  $('vc-kind').querySelectorAll('.lr-tile').forEach(b => b.onclick = () => setKind(b.dataset.v));
-  $('vc-fab').onclick = () => {
-    if (!bk || !rec || !rec.vc) return;
-    if (playing) pause();
-    const act = V.querySelector('.lr-page .mo-active');
-    $('vc-target').value = act ? act.textContent.replace(/\s+/g, ' ').trim() : '';
-    $('vc-heard').value = ''; $('vc-prop').value = ''; $('vc-memo').value = '';
-    $('vc-where').textContent = (pi + 1) + 'ページ（全' + bk.pages.length + 'ページ）・' + rec.label;
-    setKind(VC.kind || 'read');
-    $('vc-note').classList.add('open');
-    setTimeout(() => $(act ? 'vc-heard' : 'vc-target').focus(), 120);
+  const dockOpen = () => V.classList.contains('vcdock');
+  function actText() { const a = V.querySelector('.lr-page .mo-active'); return a ? a.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function follow(on) {
+    VC.pin = !on; $('vc-target').classList.toggle('pin', !on); $('vc-follow').classList.toggle('pin', !on);
+    $('vc-follow').textContent = on ? '光っている文が入ります（文をタップしても選べます）' : '書き直したので固定しています。「🔄 いまの文」で光っている文に戻ります';
+  }
+  LR.vcSync = function (pageChanged) {
+    if (!rec || !rec.vc || !bk) return;
+    $('vc-play').textContent = playing ? '❚❚' : '▶'; $('vc-play').setAttribute('aria-label', playing ? 'とめる' : 'よむ');
+    if (!dockOpen()) return;
+    if (pageChanged && VC.pin && !$('vc-heard').value.trim() && !$('vc-prop').value.trim() && !$('vc-memo').value.trim()) follow(true);
+    if (VC.pin) return;
+    $('vc-where').textContent = (pi + 1) + '/' + bk.pages.length + 'ページ・' + rec.label;
+    VC.page = pi; $('vc-target').value = actText();
   };
-  $('vc-note-cancel').onclick = () => $('vc-note').classList.remove('open');
-  $('vc-note').onclick = e => { if (e.target === $('vc-note')) $('vc-note').classList.remove('open'); };
+  function openDock() {
+    if (!bk || !rec || !rec.vc) return;
+    V.classList.add('vcdock'); document.body.classList.add('vc-docked'); follow(true); setKind(VC.kind || 'read'); LR.vcSync();
+    const act = V.querySelector('.lr-page .mo-active'); if (act) act.scrollIntoView({ block: 'nearest' });
+  }
+  function closeDock() { V.classList.remove('vcdock'); document.body.classList.remove('vc-docked'); fitVV(); }
+  // iPhone はキーボードが出ても画面の高さが変わらず、欄と本文が隠れる。見えている高さに読む画面を合わせる
+  function fitVV() {
+    const vv = window.visualViewport;
+    if (!vv || !V.classList.contains('vcdock') || vv.height > innerHeight - 80) { V.style.top = ''; V.style.height = ''; V.style.bottom = ''; return; }
+    V.style.top = vv.offsetTop + 'px'; V.style.height = vv.height + 'px'; V.style.bottom = 'auto';
+    const a = V.querySelector('.lr-page .mo-active'); if (a) a.scrollIntoView({ block: 'nearest' });
+  }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', fitVV); visualViewport.addEventListener('scroll', fitVV); }
+  LR.vcCloseDock = closeDock;
+  $('vc-kind').querySelectorAll('button').forEach(b => b.onclick = () => setKind(b.dataset.v));
+  $('vc-fab').onclick = openDock;
+  $('vc-note-cancel').onclick = closeDock;
+  $('vc-target').addEventListener('input', () => { if (!VC.pin) { follow(false); $('vc-where').textContent = (pi + 1) + '/' + bk.pages.length + 'ページ・' + rec.label; VC.page = pi; } });
+  $('vc-now').onclick = () => { follow(true); LR.vcSync(); };
+  $('vc-sprev').onclick = () => $('lr-sprev').click();
+  $('vc-snext').onclick = () => $('lr-snext').click();
+  $('vc-play').onclick = () => $('lr-play').click();
+  ['vc-heard', 'vc-prop', 'vc-memo'].forEach(id => $(id).addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+    e.preventDefault(); if (id === 'vc-heard') $('vc-prop').focus(); else $('vc-note-send').click();
+  }));
   $('vc-note-send').onclick = async () => {
     const heard = $('vc-heard').value.trim(), prop = $('vc-prop').value.trim(), memo = $('vc-memo').value.trim();
-    if (!heard && !prop && !memo) { toast('「' + $('vc-heard-l').firstChild.textContent.trim() + '」か「' + $('vc-prop-l').firstChild.textContent.trim() + '」を書いてください'); return; }
+    if (!heard && !prop && !memo) { toast('「' + $('vc-heard-l').textContent + '」か「' + $('vc-prop-l').textContent + '」を書いてください'); return; }
     const btn = $('vc-note-send'); btn.disabled = true;
+    const page = (VC.page != null ? VC.page : pi) + 1;
     let r = null;
-    try { r = await call({ action_type: 'vchk_note', fid: rec.fid, ver: rec.ver, page: String(pi + 1), target: $('vc-target').value.trim(),
+    try { r = await call({ action_type: 'vchk_note', fid: rec.fid, ver: rec.ver, page: String(page), target: $('vc-target').value.trim(),
                            heard, proposal: prop, note: memo, kind: VC.kind }); } catch (e) { r = null; } finally { btn.disabled = false; }
     if (!r) { toast('いま 送れませんでした。電波を確かめて、もう一度おしてください。'); return; }
     if (!r.ok) { toast(r.message || '送れませんでした。'); return; }
-    VC.info.sent = r.sent; $('vc-note').classList.remove('open');
-    toast('📨 送りました（これまでに ' + r.sent + '件）。ありがとうございます！');
+    VC.info.sent = r.sent;
+    $('vc-heard').value = ''; $('vc-prop').value = ''; $('vc-memo').value = ''; document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    follow(true); LR.vcSync();
+    toast('📨 送りました（これまでに ' + r.sent + '件）。つづけて聞いて、気づいたらまた書いてください');
   };
   // 送ったもの
   async function showList() {
