@@ -5624,7 +5624,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr-beta'; b.textContent = 'β版（ためし）'; document.body.appendChild(b); }
 // ── 音声の確認（ボランティア。2026-12-21）──────────────────────────
-//   ボランティアフォーム・予約確認メールの「スマホで聞いて確かめる」から、#vcheck=通行証 で開く。
+//   ボランティアフォームの「聞いて確かめる」・予約確認メールの専用リンクから（パソコンでもスマホでも）、#vcheck=通行証 で開く。
 //   公開前の本（作業フォルダの EPUB）を作業管理GAS（v69）から受け取り、この読む画面で聞く。
 //   「気づいたことを送る」は作業管理GAS の「修正案の採否」に1件ずつ入る。会員の通行証・読書ログ・本だなは使わない
 (function () {
@@ -5646,8 +5646,8 @@ if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr
     return '<a href="' + H(u) + '">' + (t || 'ボランティアフォーム') + '</a>'; }
   function fail(msg, retry) {
     homeIn().innerHTML = '<h3>🔊 音声の確認</h3><div class="vc-err">' + H(msg) + '</div>' +
-      '<div class="vc-box">' + formLink('ボランティアフォーム') + 'の「マイ作業」→「📱 スマホで聞いて確かめる」から、もう一度ひらいてください。<br>' +
-      'パソコンで EPUB をダウンロードして聞く方法も、これまでどおり使えます。</div>' +
+      '<div class="vc-box">' + formLink('ボランティアフォーム') + 'の「マイ作業」→「🔊 聞いて確かめる」から、もう一度ひらいてください。<br>' +
+      'EPUB をダウンロードしてアプリで聞く方法（これまでの方法）も使えます。</div>' +
       (retry ? '<div class="lr-row2" style="grid-template-columns:1fr"><button type="button" class="lr-main" id="vc-retry">🔄 もう一度</button></div>' : '');
     home().classList.add('open');
     if (retry) $('vc-retry').onclick = () => { home().classList.remove('open'); start(); };
@@ -5664,7 +5664,7 @@ if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr
         : '<div class="vc-err">作業フォルダに EPUB が見つかりません。事務局に「こまったとき」から知らせてください。</div>') +
       '<div class="vc-box">📋 送った気づき：<b id="vc-sent">' + (r.sent || 0) + '件</b>　<a href="#" id="vc-show">見る・取り消す</a><br>' +
       '✅ 聞き終わったら、' + formLink('ボランティアフォーム') + 'の「作業完了を報告する」から完了報告をしてください。ここで送ったものは、完了報告に書き直さなくて大丈夫です。気づいたことがなければ「なし」で送れます。</div>' +
-      '<p class="vc-meta">💡 1ページずつ、文字が光る所と声が合っているか、読みがちがう所がないかを聞いてください。パソコンで EPUB をダウンロードして聞く方法も、これまでどおり使えます。</p>';
+      '<p class="vc-meta">💡 1ページずつ、文字が光る所と声が合っているか、読みがちがう所がないかを聞いてください。EPUB をダウンロードしてアプリで聞く方法（これまでの方法）も使えます。</p>';
     homeIn().querySelectorAll('.vc-ed').forEach(b => b.onclick = () => openEd(eds[+b.dataset.i]));
     $('vc-show').onclick = e => { e.preventDefault(); showList(); };
     home().classList.add('open');
