@@ -3085,6 +3085,8 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
 const SITE_CONFIG = {
   // 2026-11-06：画面は GitHub Pages に置き、データだけをGAS（library_api.gs）から受け取る
   GAS_URL:          'https://script.google.com/macros/s/AKfycbwSrqY5f7XnzFZ-dWJ0qrvGW_DCkLaKP-bqa4nTAVCYFBqqv6rTP5kQKnpGohOH05k3/exec',
+  // 2026-12-21：音声の確認（ボランティア）で、公開前の本を受け取り、気づいたことを送る先（作業管理GAS v69。ボランティアフォームと同じ）
+  WF_GAS_URL:       'https://script.google.com/macros/s/AKfycbyAKQeY8CP3MZN6MJllvSYUjO3FbwCrRLtQJBmhUFFM0UlLfKjhNXKc8zjn8Owdvra6/exec',
 
   // メンバー登録フォーム（現行URLをそのまま維持）
   FORM_URL:         'https://docs.google.com/forms/d/e/1FAIpQLSe_M6W9eP_13O7y5DPyc_DCQiHNQpqHtGph3Hd6exl96UtbNw/viewform',
@@ -4601,6 +4603,30 @@ document.addEventListener('keydown', function(e) {
 .lr-btn-dl{display:block;width:calc(100% - 24px);margin:2px 12px 12px;padding:8px 4px;min-height:44px;background:none;border:0;color:#0065A4;font:inherit;font-size:13px;line-height:1.4;text-decoration:underline;cursor:pointer}
 @media (max-width:560px){.lr-btn-dl .lr-dl-sub{display:none}}
 .lr-shelf-btn{margin-right:6px}
+/* 音声の確認（ボランティア。#vcheck=通行証）2026-12-21 */
+#vc-fab{display:none}
+#lrv.vc.reading #vc-fab{display:flex;align-items:center;gap:6px;position:fixed;right:12px;bottom:calc(122px + env(safe-area-inset-bottom));z-index:100050;min-height:52px;padding:0 16px;border-radius:26px;background:#0065A4;color:#fff!important;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#lrv.vc .lr-head h2::before{content:"🔊 確認中：";color:#0065A4;font-size:13px}
+#lrv.vc #lr-setbtn{display:none}
+.vc-sheet p,.vc-sheet .vc-box,.vc-sheet .vc-err,.vc-sheet .vc-item{word-break:normal;overflow-wrap:anywhere;line-break:strict}
+.vc-sheet .vc-book{font-size:18px;font-weight:800;margin:6px 4px 2px;line-height:1.5}
+.vc-sheet .vc-meta{font-size:13px;color:#546E7A;margin:0 4px 8px;line-height:1.7}
+.vc-sheet .vc-lead{font-size:15px;line-height:1.8;margin:6px 4px 10px}
+.vc-ed{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;margin:8px 0;padding:10px 14px;border-radius:16px;border:2px solid #B8D9F0;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#1A2E45;text-align:left;cursor:pointer}
+.vc-ed .ic{font-size:26px}.vc-ed small{display:block;font-size:12px;font-weight:400;color:#546E7A}
+.vc-ed.main{background:#F39800;border-color:#F39800;color:#fff}.vc-ed.main small{color:#fff}
+.vc-box{background:#F3F8FC;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.8}
+.vc-box a{color:#0065A4;font-weight:700}
+.vc-err{background:#FFF1F0;color:#8A1F11;border-radius:14px;padding:12px;margin:10px 0;font-size:15px;line-height:1.8}
+.vc-sheet label.vc-l{display:block;font-size:15px;font-weight:800;margin:14px 4px 6px}
+.vc-sheet label.vc-l small{font-weight:400;color:#546E7A;margin-left:6px}
+.vc-sheet textarea,.vc-sheet input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #B8D9F0;border-radius:12px;color:#1A2E45;background:#fff}
+.vc-sheet textarea{min-height:64px;resize:vertical}
+.vc-kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vc-kinds .lr-tile{min-height:60px;font-size:14px}
+.vc-item{border:2px solid #E0EAF2;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.7}
+.vc-item.off{opacity:.5}
+.vc-item button{margin-top:6px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#E6F2FA;font:inherit;font-weight:700;cursor:pointer}
 .lr-beta{position:fixed;left:8px;bottom:8px;z-index:1500;background:#F39800;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;font-family:sans-serif}
 </style>
 
@@ -4626,8 +4652,37 @@ document.addEventListener('keydown', function(e) {
       <button id="lr-snext" aria-label="つぎの文"><span class="ic">▶</span>つぎの<ruby>文<rt>ぶん</rt></ruby></button>
       <button id="lr-next" aria-label="つぎのページ"><span class="ic">⏭</span>つぎの<br>ページ</button>
     </div>
+    <button id="vc-fab" type="button" aria-label="気づいたことを送る">📝 気づいたことを送る</button>
   </div>
 </div>
+
+<!-- 音声の確認（ボランティア。#vcheck=通行証。2026-12-21）：はじめの画面・気づいたことを送る・送ったもの -->
+<div class="lr-sheet-bg" id="vc-home" role="dialog" aria-label="音声の確認"><div class="lr-sheet vc-sheet" id="vc-home-in"></div></div>
+<div class="lr-sheet-bg" id="vc-note" role="dialog" aria-label="気づいたことを送る"><div class="lr-sheet vc-sheet">
+  <h3>📝 気づいたことを送る</h3>
+  <p class="vc-meta" id="vc-where"></p>
+  <label class="vc-l">どんなこと？</label>
+  <div class="vc-kinds" id="vc-kind">
+    <button type="button" class="lr-tile" data-v="read" aria-pressed="true"><span class="ic">🔤</span>読みがちがう</button>
+    <button type="button" class="lr-tile" data-v="seg" aria-pressed="false"><span class="ic">✨</span>光る所がずれる</button>
+    <button type="button" class="lr-tile" data-v="text" aria-pressed="false"><span class="ic">📝</span>文・ことば</button>
+    <button type="button" class="lr-tile" data-v="other" aria-pressed="false"><span class="ic">💬</span>そのほか</button>
+  </div>
+  <label class="vc-l" for="vc-target">どの文？ <small>いま読んでいる文が入っています。ことばだけに直しても大丈夫です</small></label>
+  <textarea id="vc-target" maxlength="1000"></textarea>
+  <label class="vc-l" for="vc-heard" id="vc-heard-l">どう聞こえた？ <small>例：やぎがい</small></label>
+  <input type="text" id="vc-heard" maxlength="500" autocomplete="off">
+  <label class="vc-l" for="vc-prop" id="vc-prop-l">正しくは？ <small>例：やぎかい</small></label>
+  <input type="text" id="vc-prop" maxlength="2000" autocomplete="off">
+  <label class="vc-l" for="vc-memo">メモ <small>なくても大丈夫です</small></label>
+  <textarea id="vc-memo" maxlength="1000" style="min-height:48px"></textarea>
+  <div class="lr-row2"><button type="button" class="lr-sub" id="vc-note-cancel">とじる</button><button type="button" class="lr-main" id="vc-note-send">📨 送る</button></div>
+</div></div>
+<div class="lr-sheet-bg" id="vc-list" role="dialog" aria-label="送ったもの"><div class="lr-sheet vc-sheet">
+  <h3>📋 送ったもの</h3>
+  <div id="vc-list-in"></div>
+  <div class="lr-row2" style="grid-template-columns:1fr"><button type="button" class="lr-main" id="vc-list-ok">OK</button></div>
+</div></div>
 
 <!-- みやすく -->
 <div class="lr-sheet-bg" id="lr-set" role="dialog" aria-label="みやすく"><div class="lr-sheet">
@@ -5090,6 +5145,7 @@ function tick() {
   if (now >= p.e - 0.03 || au.ended) {
     if (qi + 1 < pars.length) playFrom(qi + 1);
     else if (pi + 1 < bk.pages.length) showPage(pi + 1, true);
+    else if (rec && rec.vc) { pause(); mark(-1); toast('🎉 さいごまで 聞きました。気づいたことは「📝 気づいたことを送る」から。完了報告はボランティアフォームから。'); }
     else { pause(); mark(-1); if (sess) sess.finished = true;
       toast('🎉 さいごまで よみました！ かんそうを おしえてね', () => LR.openFeedback({ kind: 'よかった', book: LR.lastBook, done: true }));
       $('lr-toastbtn').textContent = '💬 かんそうを おくる';
@@ -5129,7 +5185,8 @@ if ('mediaSession' in navigator) safe(() => { const ms = navigator.mediaSession;
   ms.setActionHandler('nexttrack', () => showPage(pi + 1, playing)); ms.setActionHandler('previoustrack', () => showPage(pi - 1, playing)); });
 
 let spotT;
-function saveSpot() { if (!rec || !bk) return; clearTimeout(spotT);
+function saveSpot() { if (!rec || !bk) return; if (rec.vc) { rec.last = pi; return; }   // 音声の確認の本は本だなに入れない
+  clearTimeout(spotT);
   const r = rec, at = pi, total = bk.pages.length;
   spotT = setTimeout(() => { r.last = at; r.maxPage = Math.max(r.maxPage || 0, at); r.total = total; r.readAt = Date.now(); DB.put(r).catch(() => {}); }, 300); }
 
@@ -5141,17 +5198,19 @@ function openOverlay() { if (!V.classList.contains('open')) { V.classList.add('o
 function closeAll() { if (bk) closeBook(); V.classList.remove('open', 'reading'); V.setAttribute('aria-hidden', 'true');
   document.documentElement.style.overflow = ''; }
 async function openRec(r) {
-  if (!LR.token()) { LR.authLost(); return; }   // 通行証（90日）が切れていたら、もう一度ログインしてもらう
+  if (!r.vc && !LR.token()) { LR.authLost(); return; }   // 通行証（90日）が切れていたら、もう一度ログインしてもらう（音声の確認の本は除く）
   busy(true, '📖 <ruby>本<rt>ほん</rt></ruby>を ひらいています');
   try {
     await needZip();
     Object.values(urls).forEach(pr => pr.then(URL.revokeObjectURL).catch(() => {})); urls = {}; ready = {}; au.removeAttribute('src'); delete au.dataset.src;
     if (sess) sessEnd();   // 前の本の記録を先に閉じる
     bk = await parseEpub(r.blob); rec = r;
-    sess = { bookId: r.id, pages: new Set(), listened: 0, finished: false };
-    LR.lastBook = { id: r.id, title: r.title };
-    logPush({ book: r.id, ev: 'open', mode: 'reader' }); logFlush(false);
-    $('lr-hd').textContent = bk.title || r.title;
+    // 2026-12-21：音声の確認（ボランティア）の本は、読書ログ（利用の数）に入れない
+    sess = r.vc ? null : { bookId: r.id, pages: new Set(), listened: 0, finished: false };
+    if (!r.vc) { LR.lastBook = { id: r.id, title: r.title };
+      logPush({ book: r.id, ev: 'open', mode: 'reader' }); logFlush(false); }
+    V.classList.toggle('vc', !!r.vc);
+    $('lr-hd').textContent = r.vc ? r.title : (bk.title || r.title);   // 音声の確認：どの版かを題に出す
     if ('mediaSession' in navigator) safe(() => navigator.mediaSession.metadata = new MediaMetadata({ title: bk.title, artist: 'OurDAISY' }));
     fromShelf = V.classList.contains('open');
     openOverlay();
@@ -5163,8 +5222,9 @@ async function openRec(r) {
     toast('この本は ひらけませんでした。もういちど おしてね。');
   } finally { busy(false); }
 }
-function closeBook() { pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading');
-  $('lr-hd').innerHTML = '📚 <ruby>本<rt>ほん</rt></ruby>だな <span class="lr-en">My bookshelf</span>'; renderShelf(); }
+function closeBook() { const wasVc = rec && rec.vc; pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading', 'vc');
+  $('lr-hd').innerHTML = '📚 <ruby>本<rt>ほん</rt></ruby>だな <span class="lr-en">My bookshelf</span>'; renderShelf();
+  if (wasVc && LR.vcHome) setTimeout(LR.vcHome, 60); }   // 音声の確認：本を閉じたら、確認のはじめの画面へ
 window.addEventListener('popstate', () => {
   if ($('lr-set').classList.contains('open')) { $('lr-set').classList.remove('open'); }
   if (V.classList.contains('reading')) { const back = fromShelf; closeBook(); if (!back) closeAll(); return; }
@@ -5532,6 +5592,138 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 500);
 })();
 if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr-beta'; b.textContent = 'β版（ためし）'; document.body.appendChild(b); }
+// ── 音声の確認（ボランティア。2026-12-21）──────────────────────────
+//   ボランティアフォーム・予約確認メールの「スマホで聞いて確かめる」から、#vcheck=通行証 で開く。
+//   公開前の本（作業フォルダの EPUB）を作業管理GAS（v69）から受け取り、この読む画面で聞く。
+//   「気づいたことを送る」は作業管理GAS の「修正案の採否」に1件ずつ入る。会員の通行証・読書ログ・本だなは使わない
+(function () {
+  const m = /(?:^#|&)vcheck=([\w-]+\.[\w-]+)/.exec(location.hash || ''); if (!m) return;
+  const VC = LR.vc = { ticket: m[1], info: null, blobs: {}, recs: {}, kind: 'read' };
+  const H = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const mbs = n => (n / 1048576).toFixed(1) + 'MB';
+  async function call(data, tries) {
+    const url = SITE_CONFIG.WF_GAS_URL + '?data=' + encodeURIComponent(JSON.stringify(Object.assign({ ticket: VC.ticket }, data)));
+    let last;
+    for (let i = 0; i < (tries || 3); i++) {
+      try { const r = await fetch(url); return await r.json(); }
+      catch (e) { last = e; await new Promise(ok => setTimeout(ok, 900 * (i + 1))); }
+    }
+    throw last || new Error('net');
+  }
+  const home = () => $('vc-home'), homeIn = () => $('vc-home-in');
+  function formLink(t) { const u = (VC.info && VC.info.form_url) || 'https://efajapan.github.io/ourdaisy-studio/volunteer-form.html';
+    return '<a href="' + H(u) + '">' + (t || 'ボランティアフォーム') + '</a>'; }
+  function fail(msg, retry) {
+    homeIn().innerHTML = '<h3>🔊 音声の確認</h3><div class="vc-err">' + H(msg) + '</div>' +
+      '<div class="vc-box">' + formLink('ボランティアフォーム') + 'の「マイ作業」→「📱 スマホで聞いて確かめる」から、もう一度ひらいてください。<br>' +
+      'パソコンで EPUB をダウンロードして聞く方法も、これまでどおり使えます。</div>' +
+      (retry ? '<div class="lr-row2" style="grid-template-columns:1fr"><button type="button" class="lr-main" id="vc-retry">🔄 もう一度</button></div>' : '');
+    home().classList.add('open');
+    if (retry) $('vc-retry').onclick = () => { home().classList.remove('open'); start(); };
+  }
+  function render() {
+    const r = VC.info, eds = r.editions || [];
+    homeIn().innerHTML =
+      '<h3>🔊 音声の確認 <span class="lr-en">Audio check</span></h3>' +
+      '<p class="vc-book">' + H(r.book_id) + '「' + H(r.title) + '」</p>' +
+      '<p class="vc-meta">' + (r.name ? H(r.name) + ' さん　' : '') + (r.deadline ? '期限：' + H(String(r.deadline).slice(0, 10)) + 'の終わりまで' : '') + '</p>' +
+      '<p class="vc-lead">聞きたい版を選んでください。図書館で子どもたちが聞くのと同じ画面です。気になった所があれば、画面の「📝 気づいたことを送る」から1件ずつ送れます（ページと、いま読んでいる文は自動で入ります）。</p>' +
+      (eds.length ? eds.map((e, i) => '<button type="button" class="vc-ed' + (i === 0 ? ' main' : '') + '" data-i="' + i + '"><span class="ic">▶</span><span>' + H(e.label) +
+          '<small>' + mbs(e.size || 0) + (VC.recs[e.fid] && VC.recs[e.fid].last ? '・つづきから ' + (VC.recs[e.fid].last + 1) + 'ページ' : '') + '</small></span></button>').join('')
+        : '<div class="vc-err">作業フォルダに EPUB が見つかりません。事務局に「こまったとき」から知らせてください。</div>') +
+      '<div class="vc-box">📋 送った気づき：<b id="vc-sent">' + (r.sent || 0) + '件</b>　<a href="#" id="vc-show">見る・取り消す</a><br>' +
+      '✅ 聞き終わったら、' + formLink('ボランティアフォーム') + 'の「作業完了を報告する」から完了報告をしてください。ここで送ったものは、完了報告に書き直さなくて大丈夫です。気づいたことがなければ「なし」で送れます。</div>' +
+      '<p class="vc-meta">💡 1ページずつ、文字が光る所と声が合っているか、読みがちがう所がないかを聞いてください。パソコンで EPUB をダウンロードして聞く方法も、これまでどおり使えます。</p>';
+    homeIn().querySelectorAll('.vc-ed').forEach(b => b.onclick = () => openEd(eds[+b.dataset.i]));
+    $('vc-show').onclick = e => { e.preventDefault(); showList(); };
+    home().classList.add('open');
+  }
+  LR.vcHome = () => { if (VC.info) render(); };
+  async function openEd(e) {
+    home().classList.remove('open');
+    let rc = VC.recs[e.fid];
+    if (!rc) {
+      busy(true, '📖 本を じゅんびしています<br><span style="font-size:14px;font-weight:400">はじめは すこし 時間がかかります</span>');
+      let j = null;
+      try { j = await call({ action_type: 'vchk_book', fid: e.fid }); } catch (x) { j = null; } finally { busy(false); }
+      if (!j) { toast('いま 本を受け取れませんでした。電波を確かめて、もう一度おしてください。', () => openEd(e)); return; }
+      if (!j.ok) { fail(j.message || '本をひらけませんでした。', !!(j.error !== 'ticket')); return; }
+      const bin = atob(j.b64), u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      rc = VC.recs[e.fid] = { id: 'vc:' + e.fid, vc: true, fid: e.fid, ver: e.ver, label: e.label,
+        title: VC.info.title + '（' + e.label + '）', blob: new Blob([u8], { type: 'application/epub+zip' }), last: 0 };
+    }
+    VC.cur = rc;
+    await openRec(rc);
+  }
+  // 気づいたことを送る
+  function setKind(k) {
+    VC.kind = k;
+    $('vc-kind').querySelectorAll('.lr-tile').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
+    const L = { read: ['どう聞こえた？', '例：やぎがい', '正しくは？', '例：やぎかい'],
+                seg: ['どう光った？', '例：2つの文が いっしょに光る', 'どう光ればよい？', '例：「そして」で区切る'],
+                text: ['気になったこと', '例：「すいとう」が出てこない', 'こうしたら？', '例：「水とう」にする'],
+                other: ['気になったこと', '', 'こうしたら？', ''] }[k];
+    $('vc-heard-l').innerHTML = H(L[0]) + ' <small>' + H(L[1]) + '</small>'; $('vc-prop-l').innerHTML = H(L[2]) + ' <small>' + H(L[3]) + '</small>';
+  }
+  $('vc-kind').querySelectorAll('.lr-tile').forEach(b => b.onclick = () => setKind(b.dataset.v));
+  $('vc-fab').onclick = () => {
+    if (!bk || !rec || !rec.vc) return;
+    if (playing) pause();
+    const act = V.querySelector('.lr-page .mo-active');
+    $('vc-target').value = act ? act.textContent.replace(/\s+/g, ' ').trim() : '';
+    $('vc-heard').value = ''; $('vc-prop').value = ''; $('vc-memo').value = '';
+    $('vc-where').textContent = (pi + 1) + 'ページ（全' + bk.pages.length + 'ページ）・' + rec.label;
+    setKind(VC.kind || 'read');
+    $('vc-note').classList.add('open');
+    setTimeout(() => $(act ? 'vc-heard' : 'vc-target').focus(), 120);
+  };
+  $('vc-note-cancel').onclick = () => $('vc-note').classList.remove('open');
+  $('vc-note').onclick = e => { if (e.target === $('vc-note')) $('vc-note').classList.remove('open'); };
+  $('vc-note-send').onclick = async () => {
+    const heard = $('vc-heard').value.trim(), prop = $('vc-prop').value.trim(), memo = $('vc-memo').value.trim();
+    if (!heard && !prop && !memo) { toast('「' + $('vc-heard-l').firstChild.textContent.trim() + '」か「' + $('vc-prop-l').firstChild.textContent.trim() + '」を書いてください'); return; }
+    const btn = $('vc-note-send'); btn.disabled = true;
+    let r = null;
+    try { r = await call({ action_type: 'vchk_note', fid: rec.fid, ver: rec.ver, page: String(pi + 1), target: $('vc-target').value.trim(),
+                           heard, proposal: prop, note: memo, kind: VC.kind }); } catch (e) { r = null; } finally { btn.disabled = false; }
+    if (!r) { toast('いま 送れませんでした。電波を確かめて、もう一度おしてください。'); return; }
+    if (!r.ok) { toast(r.message || '送れませんでした。'); return; }
+    VC.info.sent = r.sent; $('vc-note').classList.remove('open');
+    toast('📨 送りました（これまでに ' + r.sent + '件）。ありがとうございます！');
+  };
+  // 送ったもの
+  async function showList() {
+    busy(true, '📋 読みこんでいます');
+    let r = null; try { r = await call({ action_type: 'vchk_list' }); } catch (e) { r = null; } finally { busy(false); }
+    if (!r || !r.ok) { toast((r && r.message) || 'いま 読みこめませんでした。'); return; }
+    const items = r.items || [];
+    $('vc-list-in').innerHTML = items.length ? items.map(it =>
+      '<div class="vc-item' + (it.undone ? ' off' : '') + '"><b>' + H(it.page ? it.page + 'ページ' : '') + (it.ver ? '（' + H(it.ver) + '）' : '') + '・' + H(it.type) + '</b>' +
+      (it.undone ? '　取り消しました' : it.open ? '' : '　事務局で確かめました') + '<br>' +
+      (it.target ? '「' + H(it.target.slice(0, 80)) + '」<br>' : '') + (it.heard ? H(it.heard) + ' → ' : '') + H(it.proposal) + (it.note ? '<br>メモ：' + H(it.note) : '') +
+      (it.open && !it.undone ? '<br><button type="button" data-id="' + H(it.id) + '">取り消す</button>' : '') + '</div>').join('')
+      : '<p class="vc-lead">まだ送ったものはありません。</p>';
+    $('vc-list-in').querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
+      if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = '本当に取り消す？'; return; }
+      b.disabled = true;
+      let u = null; try { u = await call({ action_type: 'vchk_undo', id: b.dataset.id }); } catch (e) { u = null; }
+      if (!u || !u.ok) { b.disabled = false; toast((u && u.message) || '取り消せませんでした。'); return; }
+      VC.info.sent = u.sent; showList();
+    });
+    home().classList.remove('open'); $('vc-list').classList.add('open');
+  }
+  $('vc-list-ok').onclick = () => { $('vc-list').classList.remove('open'); if (!bk) render(); };
+  async function start() {
+    busy(true, '🔊 音声の確認の本を じゅんびしています');
+    let r = null; try { r = await call({ action_type: 'vchk_open' }); } catch (e) { r = null; } finally { busy(false); }
+    if (!r) { fail('いま つながりませんでした。電波のよい所で、もう一度ためしてください。', true); return; }
+    if (!r.ok) { fail(r.message || 'ひらけませんでした。', r.error !== 'ticket'); return; }
+    VC.info = r; render();
+  }
+  document.documentElement.classList.add('vc-mode');
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 })();
 </script>
 <!-- /ここで読む -->
