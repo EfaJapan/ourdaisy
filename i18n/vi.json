@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "vi",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ Tiếng Nhật dễ",
@@ -439,6 +439,7 @@
   "See all books": "Xem tất cả sách",
   "Which language do you want to read?": "Bạn muốn đọc bằng tiếng nào?",
   "Read without registering": "Đọc không cần đăng ký",
-  "Register for free to read more books": "Đăng ký miễn phí để đọc thêm sách"
+  "Register for free to read more books": "Đăng ký miễn phí để đọc thêm sách",
+  "Schools and other organizations pay a yearly fee.": "Trường học và các tổ chức khác trả phí hằng năm."
  }
 }

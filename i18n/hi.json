@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "hi",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ आसान जापानी",
@@ -439,6 +439,7 @@
   "See all books": "सभी किताबें देखें",
   "Which language do you want to read?": "आप किस भाषा में पढ़ना चाहते हैं?",
   "Read without registering": "बिना रजिस्ट्रेशन पढ़ें",
-  "Register for free to read more books": "और किताबें पढ़ने के लिए मुफ़्त रजिस्टर करें"
+  "Register for free to read more books": "और किताबें पढ़ने के लिए मुफ़्त रजिस्टर करें",
+  "Schools and other organizations pay a yearly fee.": "स्कूलों और दूसरी संस्थाओं के लिए सालाना शुल्क है।"
  }
 }
