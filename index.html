@@ -6693,6 +6693,8 @@ html.od-class .odi-org{display:none!important}
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('odm').classList.contains('open')) close(); });
     window.addEventListener('popstate', function () { if ($('odm').classList.contains('open')) close(true); });
+    // ?org：先生・支援者向けのページ（books/guide/）から、団体利用のページをすぐ開く
+    if (/(^|[?&])org(=|&|$)/.test(location.search.slice(1))) setTimeout(function () { open('org'); }, 300);
     // スマホで「PC版サイト」になっていそうなとき、1行で知らせる
     try {
       var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;

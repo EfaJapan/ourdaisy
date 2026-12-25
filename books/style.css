@@ -76,6 +76,21 @@ h2 .en{font-size:.58em}
 .adult dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px}.adult dt{color:var(--text-lt)}
 .more{text-align:center;margin-top:22px;font-weight:700}
 footer{background:var(--efa-dark);color:#fff;padding:26px 18px 30px;font-size:14px;text-align:center}footer a{color:#fff;display:inline-block;padding:6px 8px}footer rt{color:#CFE8F8}
+.doc{max-width:760px;margin:0 auto;font-size:17px;line-height:2;word-break:normal;line-break:strict}
+.doc h2{text-align:left;margin:46px 0 14px;padding-left:14px;border-left:7px solid var(--efa-accent);font-size:clamp(20px,4.8vw,25px)}
+.doc h3{font-size:18px;color:var(--efa-dark);margin:22px 0 4px}.doc p{margin-bottom:14px}
+.doc ul:not(.list):not(.tiles){padding-left:1.4em;margin-bottom:14px}.doc li{margin-bottom:6px}
+.doc .short{background:#FFF9EC;border:3px solid #FFD98E;border-radius:20px;padding:14px 20px;font-weight:700}.doc .short b{color:#8A4B00}
+.doc .steps{list-style:none;counter-reset:s;padding:0}.doc .steps>li{counter-increment:s;position:relative;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:14px 18px 14px 66px;margin-bottom:12px}
+.doc .steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--efa-blue);color:#fff;font:800 19px/36px "Nunito",sans-serif;text-align:center}
+.doc .steps b{display:block;color:var(--efa-dark);font-size:18px}
+.doc table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;font-size:16px;line-height:1.8}
+.doc th,.doc td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--border)}.doc tr:first-child>*{border-top:0}
+.doc th{background:var(--efa-light);color:var(--efa-dark);width:32%}
+.doc .say{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 18px 12px 34px!important}
+.doc .src{font-size:14px;color:var(--text-lt)}.doc .list,.doc .tiles{margin:14px 0}
+.doc .next{display:grid;gap:14px;margin:18px 0}.doc .next a{display:block;background:#fff;border:3px solid var(--border);border-radius:20px;padding:14px 20px;text-decoration:none;color:var(--text)}.doc .next a:hover{border-color:var(--efa-accent)}.doc .next b{display:block;color:var(--efa-blue);font-size:19px}
+.hero.plain{padding-top:24px}.hero.plain h1{font-size:clamp(26px,6.4vw,42px);text-wrap:balance}.hero.plain .illust{max-width:560px}.hero.plain .lead{font-weight:400;word-break:normal}
 @media(min-width:680px){
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .points,.vers{grid-template-columns:repeat(2,minmax(0,1fr))}.vers.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
