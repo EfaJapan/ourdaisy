@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "my",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ လွယ်ကူသော ဂျပန်ဘာသာ",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "ဤမီနူးမှ စာကြည့်တိုက်မှ အချိန်မရွေး နုတ်ထွက်နိုင်သည်။ ထို့နောက် သင့်အမည်၊ အီးမေးလ်လိပ်စာနှင့် အခြားအသင်းဝင် အချက်အလက်များကို ဖျက်ပါမည်။",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "စာကြည့်တိုက်ကို ပိုကောင်းအောင်လုပ်ရန် မည်သူဖြစ်ကြောင်း မသိနိုင်သော မှတ်တမ်းများကိုသာ သိမ်းထားသည်။ ဥပမာ ခရိုင်၊ အသက်အုပ်စုနှင့် ဖတ်ခဲ့သော စာအုပ်အရေအတွက်။",
   "Chinese": "တရုတ်ဘာသာ",
-  "China": "တရုတ်"
+  "China": "တရုတ်",
+  "About this book": "ဒီစာအုပ်အကြောင်း",
+  "How the story begins": "ပုံပြင်အစ",
+  "Listen on YouTube": "YouTube မှာ နားထောင်ရန်",
+  "More books": "တခြားစာအုပ်များ",
+  "See all books": "စာအုပ်အားလုံး ကြည့်ရန်",
+  "Which language do you want to read?": "ဘယ်ဘာသာစကားနဲ့ ဖတ်ချင်ပါသလဲ။"
  }
 }

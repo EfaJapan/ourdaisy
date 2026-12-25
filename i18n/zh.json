@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "zh",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ 简单日语",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "你可以随时从这个菜单退出图书馆。届时你的名字、电子邮箱和其他会员信息会被删除。",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "为了改进图书馆，我们只保留无法识别个人的记录，例如都道府县、年龄段和读书数量。",
   "Chinese": "中文",
-  "China": "中国"
+  "China": "中国",
+  "About this book": "关于这本书",
+  "How the story begins": "故事的开头",
+  "Listen on YouTube": "在 YouTube 上听",
+  "More books": "更多图书",
+  "See all books": "查看全部图书",
+  "Which language do you want to read?": "你想读哪种语言的书？"
  }
 }

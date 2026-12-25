@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "hi",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ आसान जापानी",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "आप इस मेनू से कभी भी पुस्तकालय छोड़ सकते हैं। तब आपका नाम, ईमेल पता और सदस्य की बाकी जानकारी मिटा दी जाएगी।",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "पुस्तकालय को बेहतर बनाने के लिए हम केवल ऐसे रिकॉर्ड रखते हैं जिनसे किसी की पहचान न हो, जैसे प्रीफ़ेक्चर, आयु-वर्ग और पढ़ी गई किताबों की संख्या।",
   "Chinese": "चीनी",
-  "China": "चीन"
+  "China": "चीन",
+  "About this book": "इस किताब के बारे में",
+  "How the story begins": "कहानी की शुरुआत",
+  "Listen on YouTube": "YouTube पर सुनें",
+  "More books": "और किताबें",
+  "See all books": "सभी किताबें देखें",
+  "Which language do you want to read?": "आप किस भाषा में पढ़ना चाहते हैं?"
  }
 }

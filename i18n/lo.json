@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "lo",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ ພາສາຍີ່ປຸ່ນແບບງ່າຍ",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "ທ່ານສາມາດອອກຈາກຫ້ອງສະໝຸດໄດ້ທຸກເວລາ ຈາກເມນູນີ້. ຊື່, ທີ່ຢູ່ອີເມວ ແລະ ຂໍ້ມູນສະມາຊິກອື່ນໆຂອງທ່ານຈະຖືກລຶບ.",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "ພວກເຮົາເກັບໄວ້ພຽງບັນທຶກທີ່ບໍ່ລະບຸຕົວຕົນ ເຊັ່ນ ແຂວງ, ກຸ່ມອາຍຸ ແລະ ຈຳນວນປຶ້ມທີ່ອ່ານ ເພື່ອປັບປຸງຫ້ອງສະໝຸດ.",
   "Chinese": "ພາສາຈີນ",
-  "China": "ຈີນ"
+  "China": "ຈີນ",
+  "About this book": "ກ່ຽວກັບປຶ້ມຫົວນີ້",
+  "How the story begins": "ຕອນເລີ່ມເລື່ອງ",
+  "Listen on YouTube": "ຟັງໃນ YouTube",
+  "More books": "ປຶ້ມອື່ນໆ",
+  "See all books": "ເບິ່ງປຶ້ມທັງໝົດ",
+  "Which language do you want to read?": "ເຈົ້າຢາກອ່ານພາສາໃດ?"
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "es",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ Japonés fácil",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Puedes darte de baja cuando quieras desde este menú. Entonces se borrarán tu nombre, tu correo electrónico y el resto de tu información de socio.",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Solo guardamos registros anónimos, como la prefectura, la edad aproximada y el número de libros leídos, para mejorar la biblioteca.",
   "Chinese": "Chino",
-  "China": "China"
+  "China": "China",
+  "About this book": "Sobre este libro",
+  "How the story begins": "Así empieza el cuento",
+  "Listen on YouTube": "Escuchar en YouTube",
+  "More books": "Más libros",
+  "See all books": "Ver todos los libros",
+  "Which language do you want to read?": "¿En qué idioma quieres leer?"
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "id",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ Bahasa Jepang mudah",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Anda dapat keluar dari perpustakaan kapan saja dari menu ini. Nama, alamat email, dan informasi keanggotaan Anda lainnya lalu akan dihapus.",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Kami hanya menyimpan catatan tanpa nama, seperti prefektur, kelompok usia, dan jumlah buku yang dibaca, untuk memperbaiki perpustakaan.",
   "Chinese": "Bahasa Mandarin",
-  "China": "Tiongkok"
+  "China": "Tiongkok",
+  "About this book": "Tentang buku ini",
+  "How the story begins": "Awal cerita",
+  "Listen on YouTube": "Dengarkan di YouTube",
+  "More books": "Buku lainnya",
+  "See all books": "Lihat semua buku",
+  "Which language do you want to read?": "Mau membaca dalam bahasa apa?"
  }
 }

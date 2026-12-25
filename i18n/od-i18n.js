@@ -23,7 +23,7 @@
 'use strict';
 if (window.OD_I18N) return;
 
-var VERSION = '1.3.0';
+var VERSION = '1.3.1';
 var LS_LANG = 'od_ui_lang', LS_BETA = 'od_i18n_beta', LS_MAN = 'od_i18n_manifest_v1', LS_DICT = 'od_i18n_dict_v1_';
 var JA_RE = /[぀-ヿ㐀-鿿]/;
 var FONT_CDN = 'https://cdn.jsdelivr.net/npm/@fontsource/';
@@ -575,6 +575,9 @@ function firstLang() {
     if (d === 'none') break;                        // 日本語・英語の端末は、今までどおり
     if (d && available(d)) return { c: d, save: false };
   }
+  // 本のページ（books/）：日本語の端末では、その本のことばを ならべて出す（<html data-od-page="ne">）。記録はしない
+  var pg = toCode(document.documentElement.getAttribute('data-od-page'));
+  if (pg && pg !== 'none' && available(pg) && !/^en/i.test(nl[0] || '')) return { c: pg, save: false };
   return { c: '', save: false };
 }
 function start() {

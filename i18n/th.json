@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "th",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ ภาษาญี่ปุ่นแบบง่าย",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "คุณออกจากห้องสมุดได้ทุกเมื่อจากเมนูนี้ แล้วชื่อ อีเมล และข้อมูลสมาชิกอื่น ๆ ของคุณจะถูกลบ",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "เราเก็บไว้เพียงบันทึกที่ไม่ระบุตัวตน เช่น จังหวัด ช่วงอายุ และจำนวนหนังสือที่อ่าน เพื่อปรับปรุงห้องสมุด",
   "Chinese": "ภาษาจีน",
-  "China": "จีน"
+  "China": "จีน",
+  "About this book": "เกี่ยวกับหนังสือเล่มนี้",
+  "How the story begins": "ตอนต้นของเรื่อง",
+  "Listen on YouTube": "ฟังทาง YouTube",
+  "More books": "หนังสือเล่มอื่น",
+  "See all books": "ดูหนังสือทั้งหมด",
+  "Which language do you want to read?": "อยากอ่านภาษาอะไร"
  }
 }
