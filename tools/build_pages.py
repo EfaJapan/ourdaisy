@@ -15,6 +15,8 @@
   tools/book_easy.tsv         題（ふりがなつき）と、やさしい日本語の紹介。「漢字(かんじ)」と書く。
                               本が増えたら1行足す（番号・題・紹介をタブで区切る）。無い本は、一覧の題と紹介をそのまま出す
   tools/book_videos.json      動画（YouTube）のある本
+  tools/trial_books.json      登録なしで読める「おためし」の本（番号）。図書館GAS の library_share.gs の一覧（LTR_BOOKS_ か CONFIG の TRY_BOOKS）とそろえる
+                              books/try.json にして、図書館のトップと本のページで使う
 
 画面の決まり（図書館のトップと同じ）：やさしい日本語（ふりがなつき）＋英語をならべて書く。英語は i18n/od-i18n.js が、
 えらんだ ことばに入れ替える。だから T() の英語は i18n/*.json にある文と一字一句同じにする（無い文は、そこに13言語ぶん足す）。
@@ -206,6 +208,8 @@ h2 .en{font-size:.58em}
 .list b{display:block;font-size:16px;line-height:1.75;padding:8px 12px 0;color:var(--efa-dark)}
 .list span{display:block;font-size:14px;line-height:1.7;color:var(--text-lt);padding:2px 12px 8px}
 .list i{align-self:flex-start;font-style:normal;font-weight:700;font-size:12px;line-height:1.9;background:var(--efa-light);color:var(--efa-dark);border-radius:12px;padding:3px 10px;margin:auto 12px 12px;max-width:calc(100% - 24px)}
+.list i.try{background:#FFE2A8;color:#5A3200;margin-bottom:6px}.list i.try+i{margin-top:0}
+.trynote{text-align:center;font-weight:800;color:#8A4B00}.vers a{display:block;margin:-12px -18px;padding:12px 18px;text-decoration:none;color:inherit}.vers li:has(a:hover){border-color:var(--efa-accent)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
 .btn{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:68px;border-radius:24px;padding:10px 28px;font-weight:800;font-size:19px;line-height:1.7;text-align:center;text-decoration:none;border:3px solid var(--efa-blue);color:var(--efa-blue);background:#fff;box-shadow:var(--shadow)}
 .btn .en{font-size:.72em;color:inherit}
@@ -233,6 +237,21 @@ h2 .en{font-size:.58em}
 .adult dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px}.adult dt{color:var(--text-lt)}
 .more{text-align:center;margin-top:22px;font-weight:700}
 footer{background:var(--efa-dark);color:#fff;padding:26px 18px 30px;font-size:14px;text-align:center}footer a{color:#fff;display:inline-block;padding:6px 8px}footer rt{color:#CFE8F8}
+.doc{max-width:760px;margin:0 auto;font-size:17px;line-height:2;word-break:normal;line-break:strict}
+.doc h2{text-align:left;margin:46px 0 14px;padding-left:14px;border-left:7px solid var(--efa-accent);font-size:clamp(20px,4.8vw,25px)}
+.doc h3{font-size:18px;color:var(--efa-dark);margin:22px 0 4px}.doc p{margin-bottom:14px}
+.doc ul:not(.list):not(.tiles){padding-left:1.4em;margin-bottom:14px}.doc li{margin-bottom:6px}
+.doc .short{background:#FFF9EC;border:3px solid #FFD98E;border-radius:20px;padding:14px 20px;font-weight:700}.doc .short b{color:#8A4B00}
+.doc .steps{list-style:none;counter-reset:s;padding:0}.doc .steps>li{counter-increment:s;position:relative;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:14px 18px 14px 66px;margin-bottom:12px}
+.doc .steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--efa-blue);color:#fff;font:800 19px/36px "Nunito",sans-serif;text-align:center}
+.doc .steps b{display:block;color:var(--efa-dark);font-size:18px}
+.doc table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;font-size:16px;line-height:1.8}
+.doc th,.doc td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--border)}.doc tr:first-child>*{border-top:0}
+.doc th{background:var(--efa-light);color:var(--efa-dark);width:32%}
+.doc .say{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 18px 12px 34px!important}
+.doc .src{font-size:14px;color:var(--text-lt)}.doc .list,.doc .tiles{margin:14px 0}
+.doc .next{display:grid;gap:14px;margin:18px 0}.doc .next a{display:block;background:#fff;border:3px solid var(--border);border-radius:20px;padding:14px 20px;text-decoration:none;color:var(--text)}.doc .next a:hover{border-color:var(--efa-accent)}.doc .next b{display:block;color:var(--efa-blue);font-size:19px}
+.hero.plain{padding-top:24px}.hero.plain h1{font-size:clamp(26px,6.4vw,42px);text-wrap:balance}.hero.plain .illust{max-width:560px}.hero.plain .lead{font-weight:400;word-break:normal}
 @media(min-width:680px){
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .points,.vers{grid-template-columns:repeat(2,minmax(0,1fr))}.vers.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -268,8 +287,8 @@ BOTH = 'Reading in both languages helps children keep their family language whil
 VERS = {'MT': ('👂', '%sだけ', 'Mother tongue only'), 'EJ': ('🌱', '%s ＋ やさしい 日本語(にほんご)', '+ Easy Japanese'), 'SJ': ('📖', '%s ＋ 日本語(にほんご)', '+ Japanese')}
 
 
-def page(path, title, desc, body, crumbs, ld, image='', hero='', lang=''):
-    """crumbs: [(名前, 図書館の頭からの道)]。最後が今のページ。lang: その本のことば（日本語の端末では、はじめにこのことばをならべる）"""
+def page(path, title, desc, body, crumbs, ld, image='', hero='', lang='', i18n=True):
+    """crumbs: [(名前, 図書館の頭からの道)]。最後が今のページ。lang: その本のことば（日本語の端末では、はじめにこのことばをならべる）。i18n：ことばの切り替えを出すか（おとな向けの日本語だけのページでは出さない）"""
     up = '../' * path.count('/')
     url = SITE + path
     img = SITE + (image or 'icons/og-image.jpg')
@@ -301,15 +320,15 @@ def page(path, title, desc, body, crumbs, ld, image='', hero='', lang=''):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&amp;family=Nunito:wght@400;700;800&amp;family=Kaisei+Decol:wght@700&amp;display=swap">
 <link rel="stylesheet" href="{up}books/style.css?v={CSS_V}">
 <script type="application/ld+json">{data}</script>
-<script src="{up}i18n/od-i18n.js?v=1_3_1" defer></script>
+{f'<script src="{up}i18n/od-i18n.js?v=1_3_1" defer></script>' if i18n else ''}
 </head>
 <body>
-<header class="site-header"><a class="header-brand" href="{up}"><img src="{up}icons/efa-logo.png" width="40" height="40" alt="エファジャパン"><span data-od-skip><b>EFA OURDAISY</b><span>Multimedia Daisy Library</span></span></a><div class="header-controls"></div></header>
+<header class="site-header"><a class="header-brand" href="{up}"><img src="{up}icons/efa-logo.png" width="40" height="40" alt="エファジャパン"><span data-od-skip><b>EFA OURDAISY</b><span>Multimedia Daisy Library</span></span></a>{'<div class="header-controls"></div>' if i18n else ''}</header>
 {hero}<main>
 <nav class="crumb" aria-label="いまの場所" data-od-skip>{nav}</nav>
 {body}
 </main>
-<footer><p><a href="{up}">{ruby('図書館(としょかん)の トップ')}</a><a href="{up}books/">{ruby('本(ほん)を さがす')}</a><a href="https://efajapan.github.io/ourdaisy-studio/">{ruby('本(ほん)づくりの ボランティア')}</a></p><p data-od-skip>運営：<a href="https://www.efa-japan.org/">認定NPO法人エファジャパン</a></p></footer>
+<footer><p><a href="{up}">{ruby('図書館(としょかん)の トップ')}</a><a href="{up}books/">{ruby('本(ほん)を さがす')}</a><a href="{up}books/guide/">{ruby('先生(せんせい)・支援(しえん)する方(かた)へ')}</a><a href="https://efajapan.github.io/ourdaisy-studio/">{ruby('本(ほん)づくりの ボランティア')}</a></p><p data-od-skip>運営：<a href="https://www.efa-japan.org/">認定NPO法人エファジャパン</a></p></footer>
 </body>
 </html>
 '''
@@ -336,7 +355,8 @@ def pic(b, up, alt=''):
 
 
 def card(b, up, show_lang=False):
-    tag = '<i>%s</i>' % (ruby(lruby(b['lang'])) if show_lang else ruby('%s %s' % (b['age'][3], b['age'][0]))) if show_lang or b['age'] else ''
+    free = '<i class="try">🎁 とうろくなし</i>' if b['trial'] else ''
+    tag = free + '<i>%s</i>' % (ruby(lruby(b['lang'])) if show_lang else ruby('%s %s' % (b['age'][3], b['age'][0]))) if show_lang or b['age'] else free
     return '<li><a href="%sbooks/%s/" data-od-skip>%s<b>%s</b><span lang="%s">%s</span>%s</a></li>' % (
         up, b['id'], pic(b, up), ruby(b['jpr']), b['lang'][2], esc(b['title']), tag)
 
@@ -373,6 +393,19 @@ def book_page(b, same, video):
     credit = ''.join('<dt>%s</dt><dd>%s</dd>' % (k, esc(v)) for k, v in (('文', b['author']), ('絵', b['illust']), ('出版', b['pub'])) if v)
     img = '<img class="cover" src="%s" width="%d" height="%d" alt="%s">' % (up + b['img'], b['w'], b['h'], esc('『%s』の表紙' % b['jp'])) if b['img'] else ''
     vid = '<a class="btn" href="%s" rel="noopener">%s</a>' % (esc(video), T('🎬 動画(どうが)で 聞(き)く', 'Listen on YouTube')) if video else ''
+    need = ('この本は、登録なしで読めます。Free %s–Japanese digital book with audio. No registration needed.' if b['trial'] else
+            '読むには無料の会員登録（約2分）が必要です。Free %s–Japanese digital book with audio. Free registration is required to read.') % esc(l[6])
+    main_btn = '<a class="btn main" href="%s">%%s</a>' % read
+    if b['trial']:      # おためし：登録なしで、すぐ開く
+        cta = main_btn % T('▶ とうろく なしで 読(よ)む', 'Read without registering')
+        cta += '<a class="btn" href="%s?from=page&amp;register">%s</a>' % (up, T('✏️ とうろくして もっと 読(よ)む', 'Register for free to read more books'))
+    else:
+        cta = main_btn % T('▶ この本(ほん)を 読(よ)む', 'Read') + '<a class="btn" href="%s&amp;register">%s</a>' % (read, T('✏️ はじめての人(ひと)は とうろく', 'Register here'))
+    ver = lambda v: T(VERS[v][0] + ' ' + VERS[v][1] % lruby(l), VERS[v][2])
+    if b['trial']:
+        vers = ''.join('<li><a href="%s?book=%s-%s&amp;from=page">%s</a></li>' % (up, b['id'], v, ver(v)) for v in b['vers'])
+    else:
+        vers = ''.join('<li>%s</li>' % ver(v) for v in b['vers'])
     intro = '<p class="intro" data-od-skip>%s</p>' % ruby(b['easy']) if b['easy'] else '<p data-od-skip>%s</p>' % esc(b['desc'])
     body = f'''<article>
 <div class="sheet">
@@ -381,13 +414,13 @@ def book_page(b, same, video):
 <h1 data-od-skip><span class="o" lang="{l[2]}">{esc(b['title'])}</span><span class="j">{ruby(b['jpr'])}</span></h1>
 <ul class="tags">{tags}</ul>
 {intro}
-<div class="cta"><a class="btn main" href="{read}">{T('▶ この本(ほん)を 読(よ)む', 'Read')}</a><a class="btn" href="{read}&amp;register">{T('✏️ はじめての人(ひと)は とうろく', 'Register here')}</a>{vid}</div>
+<div class="cta">{cta}{vid}</div>
 </div>
 </div>
 ''' + (f'''<h2>{T('📖 お話(はなし)の はじまり', 'How the story begins')}</h2>
 <p class="open" lang="{l[2]}" data-od-skip>{esc(b['opening'])}</p>
 ''' if b['opening'] else '') + f'''<h2>{T('👀 読(よ)みかたを えらべます', 'Each book comes in three versions: mother tongue only, mother tongue + easy Japanese, and mother tongue + Japanese.' if len(b['vers']) == 3 else 'Read together as a family')}</h2>
-<ul class="vers v{len(b['vers'])}">{''.join('<li>%s</li>' % T(VERS[v][0] + ' ' + VERS[v][1] % lruby(l), VERS[v][2]) for v in b['vers'])}</ul>
+<ul class="vers v{len(b['vers'])}">{vers}</ul>
 <h2>{T('🎧 この図書館(としょかん)の いいところ', 'About OurDAISY')}</h2>
 {points(P_LIGHT, P_BOTH, P_FREE, P_APP)}
 ''' + (f'''<h2>{T('📚 ' + lruby(l) + 'の ほかの本(ほん)', 'More books')}</h2>
@@ -396,7 +429,7 @@ def book_page(b, same, video):
 <details class="adult"><summary>{T('おとなの方(かた)へ：この本(ほん)について', 'About this book')}</summary>
 <div data-od-skip><p>{esc(b['desc'])}</p>
 <dl><dt>ことば</dt><dd>{esc(lname(l))}・日本語</dd>{credit}<dt>日本語訳・音声</dt><dd>エファジャパン（声は合成音声）</dd></dl>
-<p>読むには無料の会員登録（約2分）が必要です。Free {esc(l[6])}–Japanese digital book with audio. Free registration is required to read.</p></div></details>
+<p>{need}</p></div></details>
 </article>'''
     ld = {'@type': 'Book', '@id': SITE + path, 'url': SITE + path, 'name': b['title'], 'alternateName': b['jp'], 'description': b['desc'],
           'inLanguage': [l[2], 'ja'], 'bookFormat': 'https://schema.org/EBook', 'isAccessibleForFree': True,
@@ -447,7 +480,7 @@ def lang_page(l, books, langs, intro, allbooks):
 <h2>{T('🌏 ほかの ことばの 本(ほん)', 'More books')}</h2>
 {lang_tiles(langs, allbooks, up, l[1])}
 <details class="adult"><summary>{T('おとなの方(かた)へ', 'For parents, teachers and supporters')}</summary>
-<div data-od-skip><p>{esc(lname(l))}と日本語で読める、音声つきの電子絵本が {n}冊あります。どの本も、{esc(l[3])}だけ・やさしい日本語つき（ふりがなあり）・日本語つきから選べます。無料です。家庭、母語教室、日本語教室、学校の読み聞かせに使えます。</p>
+<div data-od-skip><p>{esc(lname(l))}と日本語で読める、音声つきの電子絵本が {n}冊あります。どの本も、{esc(l[3])}だけ・やさしい日本語つき（ふりがなあり）・日本語つきから選べます。無料です。家庭、母語教室、日本語教室、学校の読み聞かせに使えます。<a href="{up}books/guide/yomikikase/">母語の読み聞かせのやり方</a></p>
 <p>{n} free {esc(l[6])}–Japanese picture books with audio for children and families in Japan.</p></div></details>'''
     ld = {'@type': 'CollectionPage', 'url': SITE + path, 'name': title, 'inLanguage': ['ja', l[2]], 'isAccessibleForFree': True,
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
@@ -465,8 +498,11 @@ def index_page(books, langs):
 <div class="lead">{T('%dの ことば、%dさつの 絵本(えほん)。声(こえ)も 聞(き)けます。' % (k, n), 'Books available in many languages with Japanese versions.')}</div>
 <img class="illust" src="{up}icons/hero.jpg" width="1200" height="685" alt="図書館で 本や タブレットを 読む 子どもたち">{WAVE}</section>
 '''
+    trial = ''.join(card(b, up, True) for b in sorted((b for b in books if b['trial']), key=lambda b: (b['n'], b['lang'][1])))
     body = f'''<h2>{T('🌏 どの ことばで 読(よ)む？', 'Which language do you want to read?')}</h2>
 {lang_tiles(langs, books, up)}
+<h2>{T('🎁 とうろく なしで 読(よ)める本(ほん)', 'Read without registering')}</h2>
+<ul class="list">{trial}</ul>
 <h2>{T('✨ あたらしい本(ほん)', 'New books')}</h2>
 <ul class="list">{''.join(card(b, up, True) for b in new)}</ul>
 <h2>{T('🎧 この図書館(としょかん)の いいところ', 'About OurDAISY')}</h2>
@@ -474,9 +510,132 @@ def index_page(books, langs):
 <h2>{T('🚀 さあ、読(よ)もう！', 'Welcome! Please register to read the e-books (about 2 minutes).')}</h2>
 {enter(up, '')}
 <details class="adult" open><summary>{T('先生(せんせい)・支援(しえん)する方(かた)へ', 'For parents, teachers and supporters')}</summary>
-<ul data-od-skip><li>日本でくらす外国ルーツの子ども（外国につながる子ども）と家族のための、音声つきの多言語の電子絵本です。</li><li>日本語指導の教室や母語教室で、画面に映してみんなで読めます。母語の音声があるので、その言語がわからない先生も読み聞かせに使えます。</li><li>子ども一人ひとりのメール登録がいらない「クラスID」があります。ボランティアの教室は無料です。対象や申し込みは、図書館のメニュー「学校・自治体・図書館・企業などの方へ」をご覧ください。</li></ul></details>'''
+<ul data-od-skip><li>日本でくらす外国ルーツの子ども（外国につながる子ども）と家族のための、音声つきの多言語の電子絵本です。</li><li>日本語指導の教室や母語教室で、画面に映してみんなで読めます。母語の音声があるので、その言語がわからない先生も読み聞かせに使えます。</li><li>子ども一人ひとりのメール登録がいらない「クラスID」があります。ボランティアの教室は無料です。対象や申し込みは、図書館のメニュー「学校・自治体・図書館・企業などの方へ」をご覧ください。</li><li><a href="{up}books/guide/">先生・支援する方へのご案内</a>（<a href="{up}books/guide/yomikikase/">母語の読み聞かせのやり方</a>、<a href="{up}books/guide/kyoushitsu/">教室での使い方</a>）</li></ul></details>'''
     ld = {'@type': 'CollectionPage', 'url': SITE + path, 'name': title, 'inLanguage': 'ja', 'isAccessibleForFree': True}
     return path, page(path, title, desc, body, [('図書館(としょかん)', ''), ('本(ほん)を さがす', path)], [ld], hero=hero)
+
+
+GUIDE = [('先生(せんせい)・支援(しえん)する方(かた)へ', 'books/guide/')]
+
+
+def guide_page(path, title, desc, h1, lead, body, name, art, image=''):
+    """先生・支援者向けの読みもの（おとな向けの日本語だけ。ことばの切り替えは出さない）"""
+    hero = '<section class="hero plain"><h1>%s</h1><p class="lead">%s</p>%s%s</section>\n' % (h1, esc(lead), art, WAVE)
+    crumbs = [('図書館(としょかん)', ''), ('本(ほん)を さがす', 'books/')] + GUIDE + ([(name, path)] if name else [])
+    ld = {'@type': 'Article' if name else 'WebPage', 'url': SITE + path, 'headline' if name else 'name': title.split('｜')[0], 'description': desc, 'inLanguage': 'ja', 'isAccessibleForFree': True,
+          'publisher': {'@type': 'NGO', 'name': '認定NPO法人エファジャパン', 'url': 'https://www.efa-japan.org/'}}
+    if name:
+        ld['author'] = ld['publisher']
+    return path, page(path, title, desc, '<article class="doc">\n%s\n</article>' % body, crumbs, [ld], image, hero, i18n=False)
+
+
+def guide_pages(books, langs):
+    names = '・'.join(l[3] for l, _ in langs)
+    one = {}                               # ためす本：ことばごとに1冊
+    for b in books:
+        if b['trial']:
+            one.setdefault(b['lang'][1], b)
+    up = '../../../'
+    trial = '<ul class="list">%s</ul>' % ''.join(card(b, up, True) for b in one.values())
+    fan = lambda bs: '<div class="fan" aria-hidden="true">%s</div>' % ''.join(pic(b, up) for b in bs)
+    some = list(one.values())
+    ill = '<img class="illust" src="../../icons/hero.jpg" width="1200" height="685" alt="図書館で 本や タブレットを 読む 子どもたち">'
+    ask = '<a href="%s?org">学校・自治体・図書館・企業などの方へ</a>'
+    yomi = ('<a href="%s"><b>母語の読み聞かせのやり方</b>その言語が話せなくてもできる、5つの手順と声のかけ方。</a>')
+    room = ('<a href="%s"><b>日本語教室・国際教室での使い方</b>15分の進め方、場面ごとの使い方、クラスIDのこと。</a>')
+
+    hub = f'''<p class="short">OurDAISY（アワデイジー）は、外国につながる子どもと家族が、<b>母語と日本語の両方で絵本を楽しめる、無料のオンライン図書館</b>です。認定NPO法人エファジャパンが運営しています。</p>
+<div class="next">{yomi % 'yomikikase/'}{room % 'kyoushitsu/'}</div>
+<h2>どんな図書館か</h2>
+<table>
+<tr><th>ことば</th><td>{names}（それぞれ日本語つき）</td></tr>
+<tr><th>本</th><td>{len(books)}冊。小学校に入る前から低学年向けの絵本が中心です。<a href="../">本の一覧を見る</a></td></tr>
+<tr><th>読み方</th><td>母語だけ、母語とやさしい日本語（ふりがなつき）、母語と日本語の3つから選べます。</td></tr>
+<tr><th>音声</th><td>声に合わせて、読んでいる文の色が変わります。速さや、文字と背景の色も変えられます。声は合成音声です。</td></tr>
+<tr><th>使うもの</th><td>スマートフォン、タブレット、パソコンのブラウザ。アプリはいりません。</td></tr>
+<tr><th>料金</th><td>個人は無料です（会員登録は約2分）。先生や支援者が個人で登録して、子どもといっしょに読むこともできます。学校などが団体で使うときは「クラスID」があります。</td></tr>
+</table>
+<h2>保護者や利用者に紹介するとき</h2>
+<p>リンクを載せること、チラシやおたよりで紹介することは、いつでも無料です。連絡もいりません。ことばごとのページを、そのまま家族に渡せます。</p>
+{lang_tiles(langs, books, '../../')}
+<h2>リンク集などに載せるときの紹介文</h2>
+<p>次の文は、そのままお使いいただけます。長さに合わせて直してもかまいません。</p>
+<p class="open" style="font-size:17px">OurDAISY（認定NPO法人エファジャパン）　外国につながる子どもと家族のための、無料の多言語電子図書館。{names}の絵本を、母語と日本語、または母語とやさしい日本語で、音声を聞きながら読める。<br>https://ourdaisy.efa-japan.org/</p>
+<h2>お問い合わせ</h2>
+<p>学校・教育委員会・図書館・自治体などでのご利用は、{ask % '../../'}をご覧ください。ご質問は <a href="mailto:info@efa-japan.org">info@efa-japan.org</a> へどうぞ。</p>'''
+
+    how = f'''<p class="short">その言語が話せなくても、母語の読み聞かせはできます。<b>母語は音声や家族の声に任せ、先生は同じページを日本語で読む</b>。これを1ページずつくり返すのが、いちばん始めやすい方法です。</p>
+<h2>用意するもの</h2>
+<ul><li>母語と日本語の両方がある絵本（1冊。はじめは10ページくらいの短いもの）</li><li>音声を流せるスマートフォンやタブレット。その言語を話す家族や通訳の方がいれば、その人の声がいちばんです</li><li>あれば、絵を大きく見せるための画面や、紙の本</li></ul>
+<h2>手順</h2>
+<ol class="steps">
+<li><b>家庭で使っていることばを確かめる</b>国籍だけではわかりません。同じ国でも、家で話すことばがちがうことがあります。本人か家族に「おうちでは、何語で話しますか」とたずねます。</li>
+<li><b>表紙と絵だけを、いっしょに見る</b>読む前に「これは何かな」「だれが出てくるかな」と話します。答えは、母語でも、日本語でも、指さしでもかまいません。</li>
+<li><b>1ページを、母語で聞く</b>音声を流します。先生は口をはさまず、絵を指さしながら、いっしょに聞きます。</li>
+<li><b>同じページを、日本語で読む</b>ゆっくり、短く区切って読みます。まだ日本語に慣れていない子には、やさしい日本語の文を使います。</li>
+<li><b>最後に、ひとことだけ話す</b>「どのページが好き？」のように、答えやすいことを一つだけ聞きます。内容の確かめやテストにはしません。</li>
+</ol>
+<h2>子どもの様子に合わせた読み方</h2>
+<table>
+<tr><th>日本に来たばかり</th><td>まず母語だけで最後まで聞きます。話がわかってから、2回目に日本語をそえます。</td></tr>
+<tr><th>日本語を習っているところ</th><td>1ページずつ、母語、やさしい日本語の順に読みます。</td></tr>
+<tr><th>日本語のほうが得意</th><td>先に日本語で読み、あとから母語を聞きます。知っている単語が一つ見つかれば十分です。</td></tr>
+<tr><th>いろいろなことばの子が集まる</th><td>日本語で1冊読み、好きなページだけを、それぞれのことばで聞きます。</td></tr>
+</table>
+<h2>声のかけ方の例</h2>
+<ul class="say"><li>「○○さんのことばで、聞いてみよう」</li><li>「きれいな音だね。もう一回、聞いてもいい？」</li><li>「これは、おうちでは何て言うの？ 先生にも教えて」</li><li>「（家族に）おうちでも、おうちのことばで読んであげてください。日本語でなくて大丈夫です」</li></ul>
+<h2>気をつけること</h2>
+<ul><li><b>みんなの前で、急に母語を話させない。</b>注目されるのがつらい子もいます。前もって本人に聞き、いやなら、しません。</li><li><b>子どもを通訳にしない。</b>楽しむ時間が、仕事になってしまいます。</li><li><b>母語をいやがる日があってもよい。</b>「また今度ね」で終わりにします。</li><li><b>発音を直さない。</b>まちがいを気にせず、声に出せることを大切にします。</li><li><b>音声は、発音の手本ではありません。</b>OurDAISY の声は合成音声です。家族やその言語を話す人が読めるときは、ぜひその声で読んでください。</li></ul>
+<h2>母語で読むことが、なぜ大切か</h2>
+<p>母語は、家族と気持ちを伝え合うことばであり、自分のルーツを大切に思う土台です。愛知県の母語教育サポートブック「KOTOBA」でも、母語や母文化にふれて学ぶことは、自分らしさの確立や、親子のコミュニケーションのために大切だと説明されています。</p>
+<p class="src">もっとくわしく：<a href="https://www.pref.aichi.jp/soshiki/tabunka/0000060441.html" rel="noopener">愛知県「母語教育サポートブック『KOTOBA』」</a>／<a href="https://www.mief.or.jp/jp/yomikikase/hajimetenotagengoyomikikase_handbook.pdf" rel="noopener">三重県国際交流財団「はじめての多言語読み聞かせハンドブック」（PDF）</a></p>
+<h2>すぐに試せる絵本</h2>
+<p>会員登録をしなくても読める絵本です。どれも母語と日本語の音声がついています。</p>
+{trial}
+<div class="next">{room % '../kyoushitsu/'}</div>'''
+
+    use = f'''<p class="short">多言語の絵本は、日本語を教える教材としてだけでなく、<b>「自分のことばがわかってもらえる」と子どもが感じる時間</b>をつくるために使えます。1回15分から始められます。</p>
+<h2>15分の進め方（取り出し指導・日本語教室）</h2>
+<table>
+<tr><th>はじめの2分</th><td>表紙を見て、何の話かを想像します。母語でも日本語でもかまいません。</td></tr>
+<tr><th>5分</th><td>母語で、最後まで聞きます。先生も、いっしょに聞きます。</td></tr>
+<tr><th>5分</th><td>同じ本を、やさしい日本語で聞きます。気に入った文で止めて、まねして言ってみます。</td></tr>
+<tr><th>終わりの3分</th><td>覚えたい日本語を一つ選んで書きます。となりに、母語でも書きます。</td></tr>
+</table>
+<p>次の回も同じ本を使うと、日本語だけで読める所がふえていくのがわかります。毎回新しい本にしなくて大丈夫です。</p>
+<h2>場面ごとの使い方</h2>
+<h3>ボランティアの日本語教室</h3>
+<p>年齢や日本語の力がばらばらでも、一人ずつ自分の端末で、自分のことばの本を読めます。来た子から始められるので、教室の始まりの10分に向いています。</p>
+<h3>母語教室</h3>
+<p>母語だけの版を使います。文を一つずつ聞けるので、あとについて読む練習ができます。声は合成音声なので、その言語を話す先生の声と合わせて使ってください。</p>
+<h3>学級・朝読書・国際理解の学習</h3>
+<p>友だちの家族のことばを、みんなで聞きます。だれのことばかを紹介したいときは、前もって本人と家族に確かめます。</p>
+<h3>学校図書館・公共図書館</h3>
+<p>外国語の絵本の棚に案内を置くと、所蔵していないことばの本も紹介できます。ことばごとのページを案内に使えます。</p>
+<h2>個人の登録と、クラスID</h2>
+<table>
+<tr><th>先生・支援者が個人で使う</th><td>無料の会員登録で、すべての本が読めます。自分の端末で、子どもといっしょに読むときはこちらです。</td></tr>
+<tr><th>ボランティアで運営する教室・当事者団体</th><td>「クラスID」が無料です（1団体に1つ）。子どもの名前もメールアドレスもいりません。</td></tr>
+<tr><th>学校・教育委員会・図書館など</th><td>授業や事業として使うとき、大きな画面に映すときは「クラスID」（年間契約）です。学校には無料体験があります。</td></tr>
+<tr><th>自治体・国際交流協会・企業など</th><td>使い方に合わせてご案内します。メールでご相談ください。</td></tr>
+</table>
+<p>クラスIDで読めるのは、著作権の条件で団体での利用が認められている本です。くわしい条件と申し込みは、{ask % up}をご覧ください。</p>
+<h2>はじめる前に確かめること</h2>
+<ul><li><b>端末</b>：Chromebook、iPad、Windows、Android のブラウザで読めます。アプリは入れません。</li><li><b>音</b>：何人かで同時に使うときは、イヤホンがあると聞きやすくなります。</li><li><b>学校のフィルタリング</b>：許可が必要なアドレスは、{ask % up}に載せています。</li></ul>
+<h2>家庭でも続けてもらう</h2>
+<p>教室で読んだ本を、家でもう一度。家族にとっても、自分のことばで子どもに読んであげられる機会になります。ことばごとのページを、おたよりや連絡アプリで送ってください。</p>
+{lang_tiles(langs, books, up)}
+<div class="next">{yomi % '../yomikikase/'}</div>'''
+    return [
+        guide_page('books/guide/', '先生・支援者の方へ｜外国につながる子どものための無料の多言語絵本 OurDAISY',
+                   '外国につながる子どもの学習支援、日本語指導、母語支援、読み聞かせに使える無料の多言語電子図書館 OurDAISY のご案内。母語の読み聞かせのやり方、教室での使い方、リンク用の紹介文も。',
+                   '先生・支援する方へ', '外国につながる子どもと、絵本を楽しむために', hub, '', ill),
+        guide_page('books/guide/yomikikase/', '母語の読み聞かせのやり方｜その言語が話せない先生・支援者にもできる5つの手順 OurDAISY',
+                   '外国につながる子どもへの、母語と日本語の読み聞かせのやり方。その言語が話せなくてもできる5つの手順、子どもの様子に合わせた読み方、声のかけ方、気をつけることをまとめました。無料で試せる絵本つき。',
+                   '母語の読み聞かせの<em>やり方</em>', 'その言語が話せない先生や支援者にもできる、5つの手順', how, '読(よ)み聞(き)かせの やり方(かた)', fan(some[:4])),
+        guide_page('books/guide/kyoushitsu/', '日本語教室・国際教室での多言語絵本の使い方｜15分の進め方とクラスID OurDAISY',
+                   '日本語教室、国際教室、母語教室、学校図書館での多言語絵本の使い方。15分の進め方、場面ごとの使い方、子どもの名前もメールもいらない「クラスID」、端末やフィルタリングの準備をまとめました。',
+                   '日本語教室・国際教室での<em>使い方</em>', '多言語の絵本を、1回15分から', use, '教室(きょうしつ)での 使(つか)い方(かた)', fan(some[4:8]))]
 
 
 def main():
@@ -492,6 +651,11 @@ def main():
     now = dt.datetime.now(JST)
     videos = json.loads((ROOT / 'tools' / 'book_videos.json').read_text(encoding='utf-8'))
     video = {k: v['url'] for k, v in videos.items() if dt.datetime.fromisoformat(v['from']) <= now}
+    trial, seen = json.loads((ROOT / 'tools' / 'trial_books.json').read_text(encoding='utf-8')), {}
+    for b in books:       # n：その言語の何冊目のおためしか（一覧で、ことばが かたよらないように並べる）
+        b['trial'] = b['id'] in trial
+        if b['trial']:
+            b['n'] = seen[b['lang'][1]] = seen.get(b['lang'][1], 0) + 1
     easy = {}
     for ln in (ROOT / 'tools' / 'book_easy.tsv').read_text(encoding='utf-8').splitlines():
         c = ln.split('\t')
@@ -509,12 +673,15 @@ def main():
     for l, _ in langs:
         m = re.search(r'<li lang="%s"><b>[^<]*</b>([^<]+)</li>' % l[2], top)      # トップの「それぞれの ことばで せつめい」の文
         mine = [b for b in books if b['lang'] is l]
-        pages.append(lang_page(l, mine, langs, html.unescape(m.group(1)) if m else '', books))
+        pages.append(lang_page(l, sorted(mine, key=lambda b: not b['trial']), langs, html.unescape(m.group(1)) if m else '', books))
         for i, b in enumerate(mine):       # 「ほかの本」は次の4冊（どの本にも、同じ数だけ入口ができる）
             same = [mine[(i + j) % len(mine)] for j in range(1, min(5, len(mine)))]
             pages.append(book_page(b, same, video.get(b['id'])))
     pages.insert(0, index_page(books, langs))
+    pages[1:1] = guide_pages(books, langs)
 
+    (OUT / 'try.json').write_text(json.dumps([{'id': b['id'], 't': b['title'], 'jp': b['jp'], 'l': b['lang'][1]} for b in books if b['trial']],
+                                             ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
     (OUT / 'style.css').write_text(CSS + '\n', encoding='utf-8')
     old, new, changed, today = state.get('pages', {}), {}, [], now.date().isoformat()
     for path, text in pages:

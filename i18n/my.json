@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "my",
   "reviewed": false,
-  "strings": 433
+  "strings": 435
  },
  "t": {
   "+ Easy Japanese": "+ လွယ်ကူသော ဂျပန်ဘာသာ",
@@ -437,6 +437,8 @@
   "Listen on YouTube": "YouTube မှာ နားထောင်ရန်",
   "More books": "တခြားစာအုပ်များ",
   "See all books": "စာအုပ်အားလုံး ကြည့်ရန်",
-  "Which language do you want to read?": "ဘယ်ဘာသာစကားနဲ့ ဖတ်ချင်ပါသလဲ။"
+  "Which language do you want to read?": "ဘယ်ဘာသာစကားနဲ့ ဖတ်ချင်ပါသလဲ။",
+  "Read without registering": "စာရင်းမသွင်းဘဲ ဖတ်ပါ",
+  "Register for free to read more books": "စာအုပ်တွေ ပိုဖတ်ဖို့ အခမဲ့ စာရင်းသွင်းပါ"
  }
 }

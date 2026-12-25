@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "id",
   "reviewed": false,
-  "strings": 433
+  "strings": 435
  },
  "t": {
   "+ Easy Japanese": "+ Bahasa Jepang mudah",
@@ -437,6 +437,8 @@
   "Listen on YouTube": "Dengarkan di YouTube",
   "More books": "Buku lainnya",
   "See all books": "Lihat semua buku",
-  "Which language do you want to read?": "Mau membaca dalam bahasa apa?"
+  "Which language do you want to read?": "Mau membaca dalam bahasa apa?",
+  "Read without registering": "Baca tanpa mendaftar",
+  "Register for free to read more books": "Daftar gratis untuk membaca lebih banyak buku"
  }
 }

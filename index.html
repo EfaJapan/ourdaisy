@@ -2418,6 +2418,7 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
 .od-peek-item img{width:118px;height:118px;object-fit:cover;object-position:center top;display:block;background:#E3F0FA}
 .od-peek-item b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.35;color:#1A2E45;margin:6px 8px 0;min-height:2.7em}
 .od-peek-item span{display:block;font-size:10.5px;color:#0065A4;font-weight:700;margin:3px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od-try{background:#FFF9EC}.od-try .od-peek-item{border:3px solid #FFD98E}.od-try .od-peek-item i{display:block;font-style:normal;font-weight:800;font-size:13px;background:#F39800;color:#3A2000;border-radius:12px;margin:6px 8px 0;padding:5px 0;text-align:center}
 .od-peek-count{text-align:center;font-size:13px;color:var(--text-lt,#546E7A);margin:0 16px 8px}
 #od-login-sec{padding-top:18px;background:#F7FBFF}
 .od-tologin{text-align:center;padding:26px 16px 34px;background:var(--cream,#FFF8EC)}
@@ -2510,6 +2511,15 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
         <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F7FBFF"/>
       </svg>
     </div>
+  </section>
+
+  <!-- おためし（2026-12-25：登録なしで読める本。押すとすぐ開く。一覧は books/try.json） -->
+  <section class="od-peek od-try" id="od-try" hidden aria-label="とうろくなしで 読める本">
+    <div class="od-peek-head">
+      <h2>🎁 とうろく なしで <ruby>読<rt>よ</rt></ruby>める <ruby>本<rt>ほん</rt></ruby></h2>
+      <p class="od-peek-sub"><span class="en">Read without registering</span></p>
+    </div>
+    <div class="od-peek-row" id="od-try-row"></div>
   </section>
 
   <!-- こんな本があります（2026-11-22：入る前に、本の表紙が見える。本の一覧が読めないときは出さない） -->
@@ -2730,6 +2740,7 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
           <p>
             この<ruby>図書館<rt>としょかん</rt></ruby>は、メンバー<ruby>登録<rt>とうろく</rt></ruby>をした<ruby>人<rt>ひと</rt></ruby>だけが<ruby>使<rt>つか</rt></ruby>えます。<ruby>入<rt>はい</rt></ruby>るときは<ruby>登録<rt>とうろく</rt></ruby>したメールアドレスを<ruby>使<rt>つか</rt></ruby>います。<br>
             <span class="en">Only registered members can use this library.</span>
+            <br>🎁「とうろくなしで <ruby>読<rt>よ</rt></ruby>める<ruby>本<rt>ほん</rt></ruby>」は、だれでも <ruby>読<rt>よ</rt></ruby>めます。<span class="en">Read without registering</span>
           </p>
         </div>
       </div>
@@ -5005,8 +5016,8 @@ function needZip() {
 // ── 本を受け取る（GAS の action=book）。だめなときは3回までやり直す ──
 async function fetchBook(book) {
   const token = LR.token();
-  if (!token) { LR.authLost(); throw new Error('auth'); }
-  const j = await fetchJsonWithRetry({ action: 'book', token: token, id: book.id }, 3);
+  if (!token && !LR.isTry(book.id)) { LR.authLost(); throw new Error('auth'); }
+  const j = token ? await fetchJsonWithRetry({ action: 'book', token: token, id: book.id }, 3) : await LR.fetchTry(book.id);
   const bin = atob(j.b64), u8 = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
   return { blob: new Blob([u8], { type: 'application/epub+zip' }), fileId: j.fileId, name: j.name };
@@ -5029,7 +5040,9 @@ async function trimShelf(keepId) {
 }
 async function getBookRec(book) {
   const old = await DB.get(book.id).catch(() => null);
-  if (old && old.blob && (!book.fileId || old.fileId === book.fileId)) return old;
+  // おためし（登録なし）は版の番号が分からないので、7日たったら受け取り直す（直した本が届くように）
+  const stale = !LR.token() && old && Date.now() - (old.got || 0) > 7 * 864e5;
+  if (old && old.blob && !stale && (!book.fileId || old.fileId === book.fileId)) return old;
   busy(true, '📖 <ruby>本<rt>ほん</rt></ruby>を じゅんびしています<br><span style="font-size:14px;font-weight:400">はじめての<ruby>本<rt>ほん</rt></ruby>は すこし まってね / Getting your book…</span>');
   try {
     const got = await fetchBook(book);
@@ -5038,7 +5051,7 @@ async function getBookRec(book) {
     const thumb = b.cover ? await b.zip.file(b.cover).async('base64') : '';
     const rec = { id: book.id, fileId: got.fileId, name: got.name, title: book.title || b.title, blob: got.blob, thumb,
                   last: old && old.fileId === got.fileId ? old.last || 0 : 0, total: b.pages.length,
-                  maxPage: old && old.fileId === got.fileId ? old.maxPage || 0 : 0, added: old ? old.added : Date.now(), readAt: Date.now() };
+                  maxPage: old && old.fileId === got.fileId ? old.maxPage || 0 : 0, added: old ? old.added : Date.now(), readAt: Date.now(), got: Date.now() };
     await DB.put(rec).catch(() => {});   // 端末の空きが足りなくても、今回は読めるようにする
     await trimShelf(rec.id);
     return rec;
@@ -5098,17 +5111,24 @@ function logPush(ev) {
 function logFlush(beacon) {
   const q = safe(() => JSON.parse(localStorage.getItem(LOGQ) || '[]'), []);
   const token = LR.token();
-  if (!q.length || !token || !navigator.onLine) return;
-  const body = new URLSearchParams({ action: 'read', token: token, events: JSON.stringify(q) });
-  const done = () => safe(() => localStorage.setItem(LOGQ, '[]'));
-  if (beacon && navigator.sendBeacon) { if (navigator.sendBeacon(SITE_CONFIG.GAS_URL, body)) done(); return; }
-  fetch(SITE_CONFIG.GAS_URL, { method: 'POST', body, mode: 'no-cors', keepalive: true }).then(done).catch(() => {});
+  if (!q.length || !navigator.onLine) return;
+  // 送れた分だけ消す。おためし（登録なし）の記録は、会員の記録とは分けて、名前も記号もつけずに送る
+  const send = (part, params) => {
+    if (!part.length) return;
+    const sent = new Set(part.map(x => JSON.stringify(x)));
+    const body = new URLSearchParams(Object.assign(params, { events: JSON.stringify(part) }));
+    const done = () => safe(() => localStorage.setItem(LOGQ, JSON.stringify(JSON.parse(localStorage.getItem(LOGQ) || '[]').filter(x => !sent.has(JSON.stringify(x))))));
+    if (beacon && navigator.sendBeacon) { if (navigator.sendBeacon(SITE_CONFIG.GAS_URL, body)) done(); return; }
+    fetch(SITE_CONFIG.GAS_URL, { method: 'POST', body, mode: 'no-cors', keepalive: true }).then(done).catch(() => {});
+  };
+  send(q.filter(x => x.mode === 'try').slice(0, 20), { action: 'share', kind: 'try_read' });
+  if (token) send(q.filter(x => x.mode !== 'try'), { action: 'read', token: token });
 }
 LR.log = logPush; LR.flush = logFlush;
 function sessEnd() {
   if (!sess) return;
   logPush({ book: sess.bookId, ev: sess.finished ? 'finish' : 'close', pages: sess.pages.size, total: bk ? bk.pages.length : 0,
-            sec: Math.round(sess.listened), spd: pref.spd, theme: pref.theme, mode: 'reader' });
+            sec: Math.round(sess.listened), spd: pref.spd, theme: pref.theme, mode: sess.mode });
   sess = null; logFlush(true);
 }
 window.addEventListener('online', () => logFlush(false));
@@ -5198,7 +5218,8 @@ function tick() {
     else { pause(); mark(-1); if (sess) sess.finished = true;
       toast('🎉 さいごまで よみました！ かんそうを おしえてね', () => LR.openFeedback({ kind: 'よかった', book: LR.lastBook, done: true }));
       $('lr-toastbtn').textContent = '💬 かんそうを おくる';
-      $('lr-toasttip').innerHTML = LR.afterReadTip(); $('lr-toasttip').hidden = false; }
+      $('lr-toasttip').innerHTML = LR.afterReadTip(); $('lr-toasttip').hidden = false;
+      if (!LR.token()) LR.tryDone(); }
   }
 }
 setInterval(tick, 40); au.addEventListener('timeupdate', tick);
@@ -5247,7 +5268,7 @@ function openOverlay() { if (!V.classList.contains('open')) { V.classList.add('o
 function closeAll() { if (bk) closeBook(); V.classList.remove('open', 'reading'); V.setAttribute('aria-hidden', 'true');
   document.documentElement.style.overflow = ''; }
 async function openRec(r) {
-  if (!r.vc && !LR.token()) { LR.authLost(); return; }   // 通行証（90日）が切れていたら、もう一度ログインしてもらう（音声の確認の本は除く）
+  if (!r.vc && !LR.token() && !LR.isTry(r.id)) { LR.authLost(); return; }   // 通行証（90日）が切れていたら、もう一度ログインしてもらう（音声の確認の本は除く）
   busy(true, '📖 <ruby>本<rt>ほん</rt></ruby>を ひらいています');
   try {
     await needZip();
@@ -5255,9 +5276,9 @@ async function openRec(r) {
     if (sess) sessEnd();   // 前の本の記録を先に閉じる
     bk = await parseEpub(r.blob); rec = r;
     // 2026-12-21：音声の確認（ボランティア）の本は、読書ログ（利用の数）に入れない
-    sess = r.vc ? null : { bookId: r.id, pages: new Set(), listened: 0, finished: false };
+    sess = r.vc ? null : { bookId: r.id, pages: new Set(), listened: 0, finished: false, mode: LR.token() ? 'reader' : 'try' };
     if (!r.vc) { LR.lastBook = { id: r.id, title: r.title };
-      logPush({ book: r.id, ev: 'open', mode: 'reader' }); logFlush(false); }
+      logPush({ book: r.id, ev: 'open', mode: sess.mode }); logFlush(false); }
     V.classList.toggle('vc', !!r.vc);
     $('lr-hd').textContent = r.vc ? r.title : (bk.title || r.title);   // 音声の確認：どの版かを題に出す
     if ('mediaSession' in navigator) safe(() => navigator.mediaSession.metadata = new MediaMetadata({ title: bk.title, artist: 'OurDAISY' }));
@@ -5285,6 +5306,43 @@ $('lr-close').onclick = () => history.back();
 LR.openBook = async function (book) {
   try { const r = await getBookRec(book); await openRec(r); }
   catch (e) { const m = errMsg(e); if (m) toast(m, () => LR.openBook(book)); }
+};
+// ── おためし（2026-12-25）：えらんだ本だけ、登録なしで読める ──
+//   どの本かは books/try.json（tools/trial_books.json から build_pages.py がつくる）。渡してよいかは GAS（library_share.gs の ltr〜）も確かめる
+LR.tryList = null;
+const tryKey = id => String(id).replace(/-(MT|EJ|SJ)$/i, '');
+LR.isTry = id => !!(LR.tryList && LR.tryList.some(b => b.id === tryKey(id)));
+LR.loadTry = function () {
+  return LR.loadTry.p || (LR.loadTry.p = fetch('books/try.json').then(r => r.ok ? r.json() : []).then(a => LR.tryList = a, () => { LR.loadTry.p = null; return []; }));
+};
+LR.fetchTry = async function (id) {
+  let last;
+  for (let i = 1; i <= 3; i++) {
+    let j = null;
+    try { j = await (await fetch(SITE_CONFIG.GAS_URL, { method: 'POST', body: new URLSearchParams({ action: 'share', kind: 'try_book', id: id }) })).json(); }
+    catch (e) { last = e; await new Promise(ok => setTimeout(ok, 1200 * i)); continue; }
+    if (j && j.b64) return j;
+    throw new Error('try:' + ((j && j.error) || ''));     // 渡せない本・受け口がないとき：登録の案内に切りかえる
+  }
+  throw last;
+};
+/** 登録なしで本を開く。開けない本なら false（呼んだ所が、登録の案内を出す） */
+LR.openTry = async function (id) {
+  await LR.loadTry();
+  if (!LR.isTry(id)) return false;
+  const b = LR.tryList.find(x => x.id === tryKey(id));
+  try { await openRec(await getBookRec({ id: id, title: b.t })); return true; }
+  catch (e) { if (/^try:/.test(String(e && e.message))) return false; toast(errMsg(e) || '…', () => LR.openTry(id)); return true; }
+};
+LR.tryDone = function () {   // さいごまで読んだ人に、登録をすすめる
+  $('lr-toasttx').textContent = '🎉 さいごまで よみました！';
+  $('lr-toasttip').innerHTML = '📚 <ruby>登録<rt>とうろく</rt></ruby>すると、もっと たくさんの <ruby>本<rt>ほん</rt></ruby>が <ruby>読<rt>よ</rt></ruby>めます。お<ruby>金<rt>かね</rt></ruby>は いりません。<span class="lr-en">Register for free to read more books</span>';
+  $('lr-toastbtn').textContent = '✏️ とうろくする';
+  $('lr-toastbtn').onclick = () => { $('lr-toast').style.display = 'none'; closeAll(); LR.openRegister(); };
+};
+LR.showWant = function () {
+  const w = document.getElementById('od-want'), s = document.getElementById('od-login-sec'); if (_loggedIn || !w || !s) return;
+  w.hidden = false; s.scrollIntoView({ block: 'start' });
 };
 LR.openShelf = function () { openOverlay(); renderShelf(); };
 LR.download = async function (book) {
@@ -5632,18 +5690,21 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
   const m = /[?&]book=(BOOK-\d{3,}-[A-Z]{2})(?:&|$)/i.exec(location.search); if (!m) return;
   const id = m[1].toUpperCase(); let n = 0;
-  // 2026-12-25：本のページ（books/）から来て、まだ入っていない人には、ログインの所まで動かして案内を出す。登録を書いているあいだも待つ（10分→30分）
-  document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
-    const w = document.getElementById('od-want'), s = document.getElementById('od-login-sec');
-    if (_loggedIn || !w || !s) return;
-    w.hidden = false;
-    if (!/[?&]register(=|&|$)/.test(location.search)) s.scrollIntoView({ block: 'start' });
+  // 2026-12-25：まだ入っていない人には、おためしの本ならそのまま開く。ほかの本は、ログインの所まで動かして案内を出す。登録を書いているあいだも待つ（10分→30分）
+  let tried = false;
+  const clean = () => { try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])book=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} };
+  document.addEventListener('DOMContentLoaded', () => setTimeout(async () => {
+    if (_loggedIn) return;
+    const reg = /[?&]register(=|&|$)/.test(location.search);
+    if (!reg) { tried = true; clean(); if (await LR.openTry(id)) return; tried = false; }
+    if (_loggedIn) return;
+    if (reg) { const w = document.getElementById('od-want'); if (w) w.hidden = false; } else LR.showWant();
   }, 400));
   const t = setInterval(() => {
-    if (++n > 3600) { clearInterval(t); return; }
+    if (++n > 3600 || tried) { if (n > 3600) clearInterval(t); return; }
     if (!_loggedIn || !lrFind(id)) return;
     clearInterval(t);
-    try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])book=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+    clean();
     lrOpen(id);
   }, 500);
 })();
@@ -5906,6 +5967,33 @@ function odGoLogin() {
       try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), total: total, list: all })); } catch (e) {}
       render();
     }).catch(function () {});
+  }
+  document.addEventListener('od-i18n-change', render);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<!-- おためし：トップの「とうろくなしで 読める本」（2026-12-25） -->
+<script>
+(function () {
+  var esc = function (x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  function render() {
+    var sec = document.getElementById('od-try'), row = document.getElementById('od-try-row'), a = window.LR && LR.tryList;
+    if (!sec || !row || !a || !a.length) return;
+    var l = (window.OD_I18N && OD_I18N.lang) || '';
+    a = a.slice().sort(function (x, y) { return (y.l === l) - (x.l === l); });      // えらんだ言葉の本を先に
+    row.innerHTML = a.map(function (b) {
+      return '<button type="button" class="od-peek-item" data-od-skip data-id="' + esc(b.id) + '-EJ"><img loading="lazy" alt="" src="books/img/' + esc(b.id) + '.jpg">' +
+        '<b lang="' + esc(b.l) + '">' + esc(b.t) + '</b><span>' + esc(b.jp) + '</span><i>▶ よむ</i></button>';
+    }).join('');
+    sec.hidden = false;
+  }
+  function start() {
+    try { if (!window.LR || LR.token()) return; } catch (e) { return; }      // 会員には出さない（すぐ本の一覧に入るため）
+    LR.loadTry().then(render);
+    document.getElementById('od-try-row').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-id]'); if (!b) return;
+      LR.openTry(b.getAttribute('data-id')).then(function (ok) { if (!ok) LR.showWant(); });
+    });
   }
   document.addEventListener('od-i18n-change', render);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
@@ -6605,6 +6693,8 @@ html.od-class .odi-org{display:none!important}
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('odm').classList.contains('open')) close(); });
     window.addEventListener('popstate', function () { if ($('odm').classList.contains('open')) close(true); });
+    // ?org：先生・支援者向けのページ（books/guide/）から、団体利用のページをすぐ開く
+    if (/(^|[?&])org(=|&|$)/.test(location.search.slice(1))) setTimeout(function () { open('org'); }, 300);
     // スマホで「PC版サイト」になっていそうなとき、1行で知らせる
     try {
       var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;

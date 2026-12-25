@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "zh",
   "reviewed": false,
-  "strings": 433
+  "strings": 435
  },
  "t": {
   "+ Easy Japanese": "+ 简单日语",
@@ -437,6 +437,8 @@
   "Listen on YouTube": "在 YouTube 上听",
   "More books": "更多图书",
   "See all books": "查看全部图书",
-  "Which language do you want to read?": "你想读哪种语言的书？"
+  "Which language do you want to read?": "你想读哪种语言的书？",
+  "Read without registering": "无需注册即可阅读",
+  "Register for free to read more books": "免费注册，阅读更多图书"
  }
 }
