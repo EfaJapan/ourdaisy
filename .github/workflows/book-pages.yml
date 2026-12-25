@@ -1,0 +1,60 @@
+# 本のページ（books/）とサイト地図を、図書館の一覧に合わせて毎日つくり直す。変わりがなければ何もしない
+#   鍵・パスワードは使わない（一覧は通行証なしで読める範囲だけ）。費用はかからない（公開リポジトリ）
+name: 本のページの更新
+on:
+  schedule:
+    - cron: '23 20 * * *'   # 5:23（日本時間）
+    - cron: '23 9 * * *'    # 18:23
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/build_pages.py', 'tools/book_videos.json', '.github/workflows/book-pages.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: book-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE: https://ourdaisy.efa-japan.org
+      KEY: 8986a6a324e50be0ba37c846154abd29
+      CHANGED_FILE: ${{ runner.temp }}/changed.txt
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet 'pillow>=10,<13'
+      - run: python tools/build_pages.py
+      - name: 変わったところを保存して公開
+        id: save
+        run: |
+          git add books sitemap.xml tools/pages_state.json
+          if git diff --cached --quiet; then echo "変わりなし"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '本のページとサイト地図を更新（自動）'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # 自動の保存ではサイトの公開が始まらないので、公開を頼む
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          echo "saved=1" >> "$GITHUB_OUTPUT"
+      - name: 検索サイトに知らせる（IndexNow：Bing など）
+        continue-on-error: true
+        run: |
+          # 仕組みを変えて取り込んだときは全ページ、ふだんは変わったページだけ
+          if [ "$GITHUB_EVENT_NAME" = push ]; then grep -o '<loc>[^<]*' sitemap.xml | cut -c6- > "$CHANGED_FILE"; fi
+          [ -s "$CHANGED_FILE" ] || { echo "知らせるページなし"; exit 0; }
+          # 公開が終わるのを待つ（サイト地図が手元と同じになるまで、最大10分）
+          for i in $(seq 40); do curl -fsS "$SITE/sitemap.xml?t=$i" | cmp -s - sitemap.xml && break; sleep 15; done
+          python - <<'PY'
+          import json, os, urllib.request
+          urls = open(os.environ['CHANGED_FILE'], encoding='utf-8').read().split()
+          key, site = os.environ['KEY'], os.environ['SITE']
+          body = {'host': site.split('//')[1], 'key': key, 'keyLocation': f'{site}/{key}.txt', 'urlList': urls}
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', json.dumps(body).encode(), {'Content-Type': 'application/json; charset=utf-8'})
+          print(len(urls), 'ページを知らせた：', urllib.request.urlopen(req, timeout=30).status)
+          PY

@@ -1,0 +1,639 @@
+{
+"count": 116,
+"covers": {
+"BOOK-002": "1ILgX6OxdBA_80nn4kuORHn7OZDhhtzyq",
+"BOOK-004": "1Wju59yFf7HrxJguTHPFHnKGm5lJanGTR",
+"BOOK-005": "1mLqNvF9gfaOk8vhHJLM_6BCqpSsusF4n",
+"BOOK-006": "1s6iynAO_MoCdo49kkEr3tAul7m0keovm",
+"BOOK-007": "106bm6kwMuDlQoVQGzTPw2Z2y5FKFTC77",
+"BOOK-008": "13z4QvcwHCjG5n3Bxkjb-FXtAOL9JUH6w",
+"BOOK-009": "1QcRF2hNaRasiMzYkvt9JaP0UeaMkd0Fu",
+"BOOK-010": "11SVzBP9v3nTeyapSM33PoSnWvr58IwS0",
+"BOOK-011": "1_OjcZ-sj9jV8b9UqjSZcyHKN-No7fZaZ",
+"BOOK-012": "1j872kXJUbBQ_K8PX47KMk36xeiPZiJ-3",
+"BOOK-013": "1qCs9vBZCplqXq6Z6AavGEETQqIGy-VCk",
+"BOOK-014": "1JsYLQSoPI72Q2vuXdwR5yiitIqJxtmGb",
+"BOOK-015": "1Bso54U4xJCuK9pcS7s0BjspSJQjWsO7J",
+"BOOK-016": "1onWhjLiM0pSovlOth7uHPE_OiVjaYpI_",
+"BOOK-017": "1nMHcOt_b9-SZqt13gSNyELdA9PQwoyuZ",
+"BOOK-018": "1XS2_ILljDBo4I8dlDSnIuPcnYYlVad-N",
+"BOOK-019": "1YKM1cYAi5ELWwy-mXUSHlzDdxnnKHzMD",
+"BOOK-020": "1MRMfyOMP3gCDavC_g6G2yyUkUa_3311p",
+"BOOK-021": "1q7Z1Sz5IMvC7X4taKiiQjZx8HefZ3MGu",
+"BOOK-022": "1zDinrBCM2uMgohBrc-mjdBpLuL9mFTMI",
+"BOOK-023": "1m-TPBEeIVrcigQJUV2JYFOuhLWZDL7x4",
+"BOOK-024": "1EYeynLqrarIyOT9Qswfq4FwRKBThXI5T",
+"BOOK-025": "1h1xp-Vf-zvWMS5y8NvRxBqz1NY_uwnYd",
+"BOOK-026": "1v_lY4xH0QhRGCc-BzT5Gc908KDTjCKVS",
+"BOOK-027": "1U4YlslraIeXxLdgFIXu1byZZYSRd0YxP",
+"BOOK-028": "1Khk14WAeBoJdVqoRMXiQGcIU5m3LmggA",
+"BOOK-029": "1fiaQm6iy6jeRGFT-afHSerUFBJUIIy4w",
+"BOOK-030": "15VorPK01wKLokpraCdUUMVwLNouMUhVa",
+"BOOK-031": "193U3ouA3HKmUORa2SUtNb0F9EnjGmv3Y",
+"BOOK-032": "1Hp27OPzyssspj8SA1afGaYNq4KZjG_ck",
+"BOOK-033": "1gI7aJ2a0dZcv6VUaNKHnNjnPhnO9ZX49",
+"BOOK-034": "1frKEURgIatHV_EagYKtnIoMJVRsbP6Sd",
+"BOOK-035": "1I54YwU32DP3Kyd49bs2hd_XdTN79tRv1",
+"BOOK-036": "1aS3rAaNM8rGK8ayEF5Ai1hV5Id8czzGc",
+"BOOK-037": "1qUdB00SeOaBKmjNAHYGg3OZMDVwhpfZi",
+"BOOK-038": "113_lsZzm-3W6LS3N7YD0C617_wsg6FEf",
+"BOOK-039": "1Z0mo5lgJj22pc2kSlQohevqA5LCdguZh",
+"BOOK-040": "1heu4svjgpUAODLkXgekPO3HDx9yijjsh",
+"BOOK-041": "1ZtgRT1j7hxqbU_OdFMf3omF7Bav8670Y",
+"BOOK-042": "1nAqJ-fHRTfno57s5AbvJLiRQMO6h6dLb",
+"BOOK-043": "1OoUZV3mO3CDFR-UTN_g_ALawDF_j15Ka",
+"BOOK-044": "1lgccq4_ILvDR5ppUslwVZ-UrEYkiI8sQ",
+"BOOK-045": "1fpw23T78LDtIYFAMle0cEzSNOzveFE--",
+"BOOK-046": "1FNnqdgW2yYD7gL4jQJApDfPrc-ociSVP",
+"BOOK-047": "1FoR3ckmxc3A9yWznHJXIa_IjoR3cfHeQ",
+"BOOK-048": "1k1g-TWCmlaCkp8wJ5JqbcbItbhCN5ibs",
+"BOOK-049": "1R67y15RzWZz6wlTSISb44huoxpAmGk2a",
+"BOOK-050": "1QwJGyy4EmL3ZDgVSKC8wSyBIUltogwc4",
+"BOOK-051": "154Zw_iWr4J7sy4vw1Qn2DuiP5kiM3j0V",
+"BOOK-052": "1bcAX9SFm-M7Ypm_OE17oMiJ-KkIgzqZX",
+"BOOK-053": "19ev7OblNHdpvZwoBtn6xSkVttQE7GLeu",
+"BOOK-054": "1v3datMz2XzZvE85rY5SQ0EjXbg_bSzz5",
+"BOOK-055": "1skj9wuBZQAaDxSnZWLOmMs-p_CGC5_lY",
+"BOOK-056": "1lN_naAY1rs_isJf7M31gBZLaIMVx_gbj",
+"BOOK-057": "1XhIVsPfmDCpaFJgErCaSsVSs8XzxeiMf",
+"BOOK-058": "1pxXd84HjjM17clr0Mtdse03Utc0VzJGg",
+"BOOK-059": "1goCwmZ7Bho-tLkyaPNwA4woGNz1Gz0LO",
+"BOOK-060": "14Mr-hUjDWt6gwhhMWfCiZkBPPsGE-QCw",
+"BOOK-061": "1HtDh-Y-ceUxfjovnbwAKPQbDBwzZSIHi",
+"BOOK-062": "17MieZyG-5AiKS-v0bP2FdQztAdsaKa_A",
+"BOOK-063": "19OP-cUTDXaR_7ce0DS3QlmCrPkrAnMfb",
+"BOOK-064": "14DABbSk2z_QFoSLTVgQy-dJE9vzFzIyv",
+"BOOK-065": "1eKaahrBWfLqfS5gYJDDY1wBdbZAPqWkp",
+"BOOK-066": "1CmxkhehrwwcwFZJMRDKxdqzZDSoXBgj-",
+"BOOK-067": "1QlbH2OrQi8UImlb03ppfepuLQzLyBZ0P",
+"BOOK-068": "15eOrm04OTw1Ym6XPjkSrTU-X5HSjm_XD",
+"BOOK-069": "1i3tdlMhRdcUt4EENjRJvJcUNe2PC6ouG",
+"BOOK-070": "1KSJ0SKTePBe6GJWW4pv9U78t0l5jb0Yt",
+"BOOK-071": "1WcpOi1i2RoyvLjz_cyxDPfs-490kZJEz",
+"BOOK-072": "1co1dMtsO8kTlXKIETA8TR-GvLWXKWehM",
+"BOOK-073": "15HCwonWNhJV3luN3u93qClpsNmY4kgB5",
+"BOOK-074": "1AILk6B7HYR_fVL77ht_HmvX4ycTzB3mw",
+"BOOK-075": "169-WR2R3bQOVoXdPwOcSY4CVHvhdBMZ4",
+"BOOK-076": "1REuUgO07fOF19p-SqWbH6agKGyUQ380L",
+"BOOK-077": "1i6KZWh3qQZXJ8TmitcxokIaPqdGkSOBg",
+"BOOK-078": "12LfvWlACu4pxP1neCqC6zvXvFP7EY6C_",
+"BOOK-079": "1-Y-i_jVlxocpZXaamObH5dhKmRdt8Q5m",
+"BOOK-080": "1lcXLo1B4IZmIcml2j61FjwnP2wq52Rqw",
+"BOOK-081": "18nwSNesLTd6CogSmfZG481rTVhZ7JGrO",
+"BOOK-082": "1jo7EC3kRveZfgN0ql1KjRwVqa8fO9A-5",
+"BOOK-083": "11kHxgzIhBbQWVmsTkj7A97wX75J40VUH",
+"BOOK-084": "1YxkezXx0dcDnNgDSM91Sd0DmtzuGJCdm",
+"BOOK-085": "1UEpmo3cKOjY6rjBpI6TfHkCsT-eb6QFt",
+"BOOK-086": "1GIujSoMM-I2SZYXv3h5CyXPNimpbLOuX",
+"BOOK-087": "1sHpkj4h47FDKNLTdxouw_ZSpUlg4HQHA",
+"BOOK-088": "1_chRzZpWXSpjSgH9QQNJn787WOh3qmW1",
+"BOOK-089": "1gIsmAd2YZ_QBDvr9vBWR8Pi87v4sgo1Q",
+"BOOK-090": "1Mszg7NhMlcm5NeaCW4_09x6CDjMC0TIe",
+"BOOK-091": "191y3HsDZs0T4oU0qS1NPUViXNcEPVtr9",
+"BOOK-092": "1C3VzPnWPSyGiESkkXWeUI8wuKMFNWfQv",
+"BOOK-093": "1uRaZtJI2KNC7vRYKimWw3EazQKFqhlya",
+"BOOK-094": "1OUncokuw6nrEQP9HE3lHltKBhSRzAwqj",
+"BOOK-095": "1W89zkLP7b55pYs8cIeNXsB1NLnwmIOHY",
+"BOOK-096": "1uvkbkCYt4iwj2-ybGRD3gsrA0vK4l83-",
+"BOOK-097": "1XAxAeWLxKmbNl-BeLq34QTwhxz_ysQqA",
+"BOOK-098": "1WaEAgQRBqfpHlXMgwOX9t8YPhHZRoCX_",
+"BOOK-099": "1u2S8BqhwvTIo9EfLvfSUVAyTPW9Ww9eI",
+"BOOK-100": "1KgFkUrc6FpQkkDxEJJT2XtWqOsW0QNz_",
+"BOOK-101": "1d4uocaHu6svTN5HxZ4f89hlFrHHEU32d",
+"BOOK-102": "1Ow7n8ewV6ReW4-30lrYjOrGi7wrHMURa",
+"BOOK-103": "1N2W9SLg6keUCyQx4LLtW2djEB4XwTPlE",
+"BOOK-104": "16TxufhH1q_f1utzSubotcT-d65RWOCVe",
+"BOOK-105": "1IWLb8nyLWRPeLd77U_DSR7ifNtj1Pnfl",
+"BOOK-106": "1JmtWGK-orP55LPZSTH6sGuNwNoiEmqhg",
+"BOOK-107": "1S1tvcWwESnCxCy1FyzvMMdaHyrdY_tl6",
+"BOOK-108": "1g3AUEI1idWn_zuMDLuSHsetqC6nZ-uvs",
+"BOOK-109": "17NTtVcr2Tqip9q97HV9AkeRpVZXNkTCU",
+"BOOK-110": "1K7WBZxrG6iDpSspK8kCJHUIxA6kyMCf6",
+"BOOK-111": "187iSr7NMRCd1_zqkvpBJPPcIUyam-1Ep",
+"BOOK-112": "1nuXNizcrSlIn_JV_usWY7_fJYD2OThuS",
+"BOOK-113": "1blX9mt2y87mJBRbTjthsHOwnq54OCmvP",
+"BOOK-114": "1_VA240wuFDyXAP2_OhGGaa1agI-jIJUb",
+"BOOK-115": "1pL5tZArtsN2T-f2FEylbMmcnN_poigzp",
+"BOOK-116": "1PiaQJJQmsTgxH_HuejMyFnz9bmyOhxrF",
+"BOOK-117": "1nZTCjLfYXEZsUFSDjICmMvZCCb-68-v1",
+"BOOK-118": "1XzPdE2Yhu6YnjuD-nP9gtHKDRo7PhFOm"
+},
+"pages": {
+"books/": {
+"d": "2026-12-25",
+"h": "79d40ef47a99c970"
+},
+"books/BOOK-002/": {
+"d": "2026-12-25",
+"h": "8c416d3524e60b40"
+},
+"books/BOOK-004/": {
+"d": "2026-12-25",
+"h": "d2cdb66b9486b7ca"
+},
+"books/BOOK-005/": {
+"d": "2026-12-25",
+"h": "bc570f48b3bf7532"
+},
+"books/BOOK-006/": {
+"d": "2026-12-25",
+"h": "1c075897820f9906"
+},
+"books/BOOK-007/": {
+"d": "2026-12-25",
+"h": "94339a74b65ac567"
+},
+"books/BOOK-008/": {
+"d": "2026-12-25",
+"h": "dd65e0c02b26b787"
+},
+"books/BOOK-009/": {
+"d": "2026-12-25",
+"h": "0548f37d98ae834b"
+},
+"books/BOOK-010/": {
+"d": "2026-12-25",
+"h": "dfb5bcc441ab6ea1"
+},
+"books/BOOK-011/": {
+"d": "2026-12-25",
+"h": "f79566188c78b8be"
+},
+"books/BOOK-012/": {
+"d": "2026-12-25",
+"h": "eb0415b6350885ad"
+},
+"books/BOOK-013/": {
+"d": "2026-12-25",
+"h": "bcfbe420cad9dd43"
+},
+"books/BOOK-014/": {
+"d": "2026-12-25",
+"h": "61f2cf0ad67ee736"
+},
+"books/BOOK-015/": {
+"d": "2026-12-25",
+"h": "f7a532d2465ff65e"
+},
+"books/BOOK-016/": {
+"d": "2026-12-25",
+"h": "14952e658525964b"
+},
+"books/BOOK-017/": {
+"d": "2026-12-25",
+"h": "1bd3f3891ff5e05f"
+},
+"books/BOOK-018/": {
+"d": "2026-12-25",
+"h": "ec19992e4da04350"
+},
+"books/BOOK-019/": {
+"d": "2026-12-25",
+"h": "2c81d78e44619ed8"
+},
+"books/BOOK-020/": {
+"d": "2026-12-25",
+"h": "72f46341fde9715c"
+},
+"books/BOOK-021/": {
+"d": "2026-12-25",
+"h": "03f825ff6c2b4768"
+},
+"books/BOOK-022/": {
+"d": "2026-12-25",
+"h": "8850c6d76ca16fd9"
+},
+"books/BOOK-023/": {
+"d": "2026-12-25",
+"h": "43e4d1abed6eb2b8"
+},
+"books/BOOK-024/": {
+"d": "2026-12-25",
+"h": "65e1f9600e454940"
+},
+"books/BOOK-025/": {
+"d": "2026-12-25",
+"h": "41d77395bfe6d995"
+},
+"books/BOOK-026/": {
+"d": "2026-12-25",
+"h": "612fb661e6040e65"
+},
+"books/BOOK-027/": {
+"d": "2026-12-25",
+"h": "127d0b05c13a4243"
+},
+"books/BOOK-028/": {
+"d": "2026-12-25",
+"h": "9fbb03189fb85690"
+},
+"books/BOOK-029/": {
+"d": "2026-12-25",
+"h": "741ac4b4d34e9b9c"
+},
+"books/BOOK-030/": {
+"d": "2026-12-25",
+"h": "64b6317d09d579b5"
+},
+"books/BOOK-031/": {
+"d": "2026-12-25",
+"h": "32f409ef825c89f6"
+},
+"books/BOOK-032/": {
+"d": "2026-12-25",
+"h": "af0fd5218175f477"
+},
+"books/BOOK-033/": {
+"d": "2026-12-25",
+"h": "988729a176403991"
+},
+"books/BOOK-034/": {
+"d": "2026-12-25",
+"h": "00c6643fdcf7788f"
+},
+"books/BOOK-035/": {
+"d": "2026-12-25",
+"h": "0688588e7eb3a65e"
+},
+"books/BOOK-036/": {
+"d": "2026-12-25",
+"h": "b1ec7d2f0782d880"
+},
+"books/BOOK-037/": {
+"d": "2026-12-25",
+"h": "0822bc03d3b94aed"
+},
+"books/BOOK-038/": {
+"d": "2026-12-25",
+"h": "ba6e9643e07a2cce"
+},
+"books/BOOK-039/": {
+"d": "2026-12-25",
+"h": "df2fef154b637214"
+},
+"books/BOOK-040/": {
+"d": "2026-12-25",
+"h": "08e7c43f21bc7bdc"
+},
+"books/BOOK-041/": {
+"d": "2026-12-25",
+"h": "6a16dd6aa67fc1aa"
+},
+"books/BOOK-042/": {
+"d": "2026-12-25",
+"h": "9fef6f1d74276742"
+},
+"books/BOOK-043/": {
+"d": "2026-12-25",
+"h": "338c281347a9c184"
+},
+"books/BOOK-044/": {
+"d": "2026-12-25",
+"h": "5708d551c906b193"
+},
+"books/BOOK-045/": {
+"d": "2026-12-25",
+"h": "ab41e854025aa72e"
+},
+"books/BOOK-046/": {
+"d": "2026-12-25",
+"h": "cc9082a0d6e28613"
+},
+"books/BOOK-047/": {
+"d": "2026-12-25",
+"h": "efc4f4fecd55fcf8"
+},
+"books/BOOK-048/": {
+"d": "2026-12-25",
+"h": "3b6222ba5dff575c"
+},
+"books/BOOK-049/": {
+"d": "2026-12-25",
+"h": "076d14e23f342534"
+},
+"books/BOOK-050/": {
+"d": "2026-12-25",
+"h": "b096a3dfe1a62735"
+},
+"books/BOOK-051/": {
+"d": "2026-12-25",
+"h": "a0c7c57556c92a6f"
+},
+"books/BOOK-052/": {
+"d": "2026-12-25",
+"h": "2396227b81926bb3"
+},
+"books/BOOK-053/": {
+"d": "2026-12-25",
+"h": "646fac1838313e43"
+},
+"books/BOOK-054/": {
+"d": "2026-12-25",
+"h": "dddbdec507749200"
+},
+"books/BOOK-055/": {
+"d": "2026-12-25",
+"h": "b7608019dcc86e09"
+},
+"books/BOOK-056/": {
+"d": "2026-12-25",
+"h": "b96c3399b650113b"
+},
+"books/BOOK-057/": {
+"d": "2026-12-25",
+"h": "68b65d8444bfc7bd"
+},
+"books/BOOK-058/": {
+"d": "2026-12-25",
+"h": "1b1cae88c91ed6c4"
+},
+"books/BOOK-059/": {
+"d": "2026-12-25",
+"h": "594f9fd5f9374cc0"
+},
+"books/BOOK-060/": {
+"d": "2026-12-25",
+"h": "86247280a563d377"
+},
+"books/BOOK-061/": {
+"d": "2026-12-25",
+"h": "1d5b956eeafd7974"
+},
+"books/BOOK-062/": {
+"d": "2026-12-25",
+"h": "b940fab3f5ceb487"
+},
+"books/BOOK-063/": {
+"d": "2026-12-25",
+"h": "b9a59bcabcd92af6"
+},
+"books/BOOK-064/": {
+"d": "2026-12-25",
+"h": "a957bfd098f579ca"
+},
+"books/BOOK-065/": {
+"d": "2026-12-25",
+"h": "f20c4cec42c7dbf4"
+},
+"books/BOOK-066/": {
+"d": "2026-12-25",
+"h": "6ac82034c5e0ef9b"
+},
+"books/BOOK-067/": {
+"d": "2026-12-25",
+"h": "733a0136a68caef6"
+},
+"books/BOOK-068/": {
+"d": "2026-12-25",
+"h": "ae3650b5d9aa5be1"
+},
+"books/BOOK-069/": {
+"d": "2026-12-25",
+"h": "386956ca71cafd68"
+},
+"books/BOOK-070/": {
+"d": "2026-12-25",
+"h": "6b40c0c83ce8510a"
+},
+"books/BOOK-071/": {
+"d": "2026-12-25",
+"h": "a43176ab9efe0bea"
+},
+"books/BOOK-072/": {
+"d": "2026-12-25",
+"h": "a53569f3913d511a"
+},
+"books/BOOK-073/": {
+"d": "2026-12-25",
+"h": "452e829661666aa3"
+},
+"books/BOOK-074/": {
+"d": "2026-12-25",
+"h": "54bc4da5d72c789e"
+},
+"books/BOOK-075/": {
+"d": "2026-12-25",
+"h": "c3ce7ffcef84b4d7"
+},
+"books/BOOK-076/": {
+"d": "2026-12-25",
+"h": "19ff3b377e67bcd9"
+},
+"books/BOOK-077/": {
+"d": "2026-12-25",
+"h": "5e22d6451f589247"
+},
+"books/BOOK-078/": {
+"d": "2026-12-25",
+"h": "f0cfae74b188a9e6"
+},
+"books/BOOK-079/": {
+"d": "2026-12-25",
+"h": "b40e91274e093fae"
+},
+"books/BOOK-080/": {
+"d": "2026-12-25",
+"h": "a913057d899301d8"
+},
+"books/BOOK-081/": {
+"d": "2026-12-25",
+"h": "4a56b714748038b7"
+},
+"books/BOOK-082/": {
+"d": "2026-12-25",
+"h": "76d8033389418411"
+},
+"books/BOOK-083/": {
+"d": "2026-12-25",
+"h": "1f94954baf3260cd"
+},
+"books/BOOK-084/": {
+"d": "2026-12-25",
+"h": "abb373961cd07f42"
+},
+"books/BOOK-085/": {
+"d": "2026-12-25",
+"h": "11a7af1498f779c4"
+},
+"books/BOOK-086/": {
+"d": "2026-12-25",
+"h": "471a5117e8c26eea"
+},
+"books/BOOK-087/": {
+"d": "2026-12-25",
+"h": "cf3ffbc973a5a947"
+},
+"books/BOOK-088/": {
+"d": "2026-12-25",
+"h": "9bc78cb6fc48c2fd"
+},
+"books/BOOK-089/": {
+"d": "2026-12-25",
+"h": "0fb6660ea41c7efc"
+},
+"books/BOOK-090/": {
+"d": "2026-12-25",
+"h": "e488a1f0b7702cfc"
+},
+"books/BOOK-091/": {
+"d": "2026-12-25",
+"h": "e3e95ad5c2b8f003"
+},
+"books/BOOK-092/": {
+"d": "2026-12-25",
+"h": "6fda682c0f9d7139"
+},
+"books/BOOK-093/": {
+"d": "2026-12-25",
+"h": "b2b759ec6d57fab3"
+},
+"books/BOOK-094/": {
+"d": "2026-12-25",
+"h": "2edd5a8702852e47"
+},
+"books/BOOK-095/": {
+"d": "2026-12-25",
+"h": "5a9889dc6eaa3d89"
+},
+"books/BOOK-096/": {
+"d": "2026-12-25",
+"h": "c19cc330e548305b"
+},
+"books/BOOK-097/": {
+"d": "2026-12-25",
+"h": "94a2bf18c394f4fc"
+},
+"books/BOOK-098/": {
+"d": "2026-12-25",
+"h": "889ead524dc1168b"
+},
+"books/BOOK-099/": {
+"d": "2026-12-25",
+"h": "804592d3396d9e3b"
+},
+"books/BOOK-100/": {
+"d": "2026-12-25",
+"h": "8aa59561711e220a"
+},
+"books/BOOK-101/": {
+"d": "2026-12-25",
+"h": "5280ee3985f8d015"
+},
+"books/BOOK-102/": {
+"d": "2026-12-25",
+"h": "4fba9ba03bf16a4a"
+},
+"books/BOOK-103/": {
+"d": "2026-12-25",
+"h": "2ad64737aa7caf8e"
+},
+"books/BOOK-104/": {
+"d": "2026-12-25",
+"h": "7e094cc52ab964d2"
+},
+"books/BOOK-105/": {
+"d": "2026-12-25",
+"h": "319689bcddd3d080"
+},
+"books/BOOK-106/": {
+"d": "2026-12-25",
+"h": "d0c9201e181da96a"
+},
+"books/BOOK-107/": {
+"d": "2026-12-25",
+"h": "3fa07a3ed42622cc"
+},
+"books/BOOK-108/": {
+"d": "2026-12-25",
+"h": "a2789f70e67868b6"
+},
+"books/BOOK-109/": {
+"d": "2026-12-25",
+"h": "60445db9c559273b"
+},
+"books/BOOK-110/": {
+"d": "2026-12-25",
+"h": "996f90d85a66b4fb"
+},
+"books/BOOK-111/": {
+"d": "2026-12-25",
+"h": "300347cd9d2da850"
+},
+"books/BOOK-112/": {
+"d": "2026-12-25",
+"h": "2e5b4e83f93954ff"
+},
+"books/BOOK-113/": {
+"d": "2026-12-25",
+"h": "0921eb1be1ffcef9"
+},
+"books/BOOK-114/": {
+"d": "2026-12-25",
+"h": "dc1ea1ddea9933d8"
+},
+"books/BOOK-115/": {
+"d": "2026-12-25",
+"h": "a7ff9c02c550895f"
+},
+"books/BOOK-116/": {
+"d": "2026-12-25",
+"h": "e232f1a74337037d"
+},
+"books/BOOK-117/": {
+"d": "2026-12-25",
+"h": "bc5a428c51da2730"
+},
+"books/BOOK-118/": {
+"d": "2026-12-25",
+"h": "768a175928472b09"
+},
+"books/es/": {
+"d": "2026-12-25",
+"h": "cfe7013729846656"
+},
+"books/hi/": {
+"d": "2026-12-25",
+"h": "d3dfcdefd9a5322a"
+},
+"books/id/": {
+"d": "2026-12-25",
+"h": "cc770a47565b85aa"
+},
+"books/km/": {
+"d": "2026-12-25",
+"h": "a04c20deebaa469f"
+},
+"books/lo/": {
+"d": "2026-12-25",
+"h": "3f6ec21f1704073e"
+},
+"books/my/": {
+"d": "2026-12-25",
+"h": "2bfa79e4049326ad"
+},
+"books/ne/": {
+"d": "2026-12-25",
+"h": "f564544a6316b754"
+},
+"books/pt/": {
+"d": "2026-12-25",
+"h": "8f3603c1ce062192"
+},
+"books/si/": {
+"d": "2026-12-25",
+"h": "852b99a23e0afd45"
+},
+"books/th/": {
+"d": "2026-12-25",
+"h": "209c0179a246b7b3"
+},
+"books/tl/": {
+"d": "2026-12-25",
+"h": "85d39915578be3dd"
+},
+"books/vi/": {
+"d": "2026-12-25",
+"h": "539f1d2c9207c360"
+}
+}
+}
