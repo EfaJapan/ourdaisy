@@ -249,6 +249,9 @@ footer{background:var(--efa-dark);color:#fff;padding:26px 18px 30px;font-size:14
 .doc th,.doc td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--border)}.doc tr:first-child>*{border-top:0}
 .doc th{background:var(--efa-light);color:var(--efa-dark);width:32%}
 .doc .say{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 18px 12px 34px!important}
+.doc .half th{width:50%}
+.doc .fees{list-style:none;padding:0!important;display:grid;gap:12px}.doc .fees li{background:#fff;border-radius:18px;box-shadow:var(--shadow);border-left:9px solid var(--efa-accent);padding:14px 18px;margin:0}.doc .fees li.free{border-color:#2E9D5B}
+.doc .fees b{font-size:18px;color:var(--efa-dark)}.doc .fees span{display:block}.doc .fees .tag,.doc td .free,.doc td .paid{display:inline-block;font-size:15px;line-height:1.7;border-radius:10px;padding:0 12px;margin-right:10px;background:#FFE2A8;color:#5A3200}.doc .fees .free .tag,.doc td .free{background:#2E7D4F;color:#fff}
 .doc .src{font-size:14px;color:var(--text-lt)}.doc .list,.doc .tiles{margin:14px 0}
 .doc .next{display:grid;gap:14px;margin:18px 0}.doc .next a{display:block;background:#fff;border:3px solid var(--border);border-radius:20px;padding:14px 20px;text-decoration:none;color:var(--text)}.doc .next a:hover{border-color:var(--efa-accent)}.doc .next b{display:block;color:var(--efa-blue);font-size:19px}
 .hero.plain{padding-top:24px}.hero.plain h1{font-size:clamp(26px,6.4vw,42px);text-wrap:balance}.hero.plain .illust{max-width:560px}.hero.plain .lead{font-weight:400;word-break:normal}
@@ -480,7 +483,7 @@ def lang_page(l, books, langs, intro, allbooks):
 <h2>{T('🌏 ほかの ことばの 本(ほん)', 'More books')}</h2>
 {lang_tiles(langs, allbooks, up, l[1])}
 <details class="adult"><summary>{T('おとなの方(かた)へ', 'For parents, teachers and supporters')}</summary>
-<div data-od-skip><p>{esc(lname(l))}と日本語で読める、音声つきの電子絵本が {n}冊あります。どの本も、{esc(l[3])}だけ・やさしい日本語つき（ふりがなあり）・日本語つきから選べます。無料です。家庭、母語教室、日本語教室、学校の読み聞かせに使えます。<a href="{up}books/guide/yomikikase/">母語の読み聞かせのやり方</a></p>
+<div data-od-skip><p>{esc(lname(l))}と日本語で読める、音声つきの電子絵本が {n}冊あります。どの本も、{esc(l[3])}だけ・やさしい日本語つき（ふりがなあり）・日本語つきから選べます。個人での利用は無料です。家庭や教室での読み聞かせに使えます。<a href="{up}books/guide/yomikikase/">母語の読み聞かせのやり方</a></p>
 <p>{n} free {esc(l[6])}–Japanese picture books with audio for children and families in Japan.</p></div></details>'''
     ld = {'@type': 'CollectionPage', 'url': SITE + path, 'name': title, 'inLanguage': ['ja', l[2]], 'isAccessibleForFree': True,
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
@@ -510,7 +513,7 @@ def index_page(books, langs):
 <h2>{T('🚀 さあ、読(よ)もう！', 'Welcome! Please register to read the e-books (about 2 minutes).')}</h2>
 {enter(up, '')}
 <details class="adult" open><summary>{T('先生(せんせい)・支援(しえん)する方(かた)へ', 'For parents, teachers and supporters')}</summary>
-<ul data-od-skip><li>日本でくらす外国ルーツの子ども（外国につながる子ども）と家族のための、音声つきの多言語の電子絵本です。</li><li>日本語指導の教室や母語教室で、画面に映してみんなで読めます。母語の音声があるので、その言語がわからない先生も読み聞かせに使えます。</li><li>子ども一人ひとりのメール登録がいらない「クラスID」があります。ボランティアの教室は無料です。対象や申し込みは、図書館のメニュー「学校・自治体・図書館・企業などの方へ」をご覧ください。</li><li><a href="{up}books/guide/">先生・支援する方へのご案内</a>（<a href="{up}books/guide/yomikikase/">母語の読み聞かせのやり方</a>、<a href="{up}books/guide/kyoushitsu/">教室での使い方</a>）</li></ul></details>'''
+<ul data-od-skip><li>日本でくらす外国ルーツの子ども（外国につながる子ども）と家族のための、音声つきの多言語の電子絵本です。</li><li>日本語指導の教室や母語教室で、画面に映してみんなで読めます。母語の音声があるので、その言語がわからない先生も読み聞かせに使えます。</li><li>子ども一人ひとりのメール登録がいらない「クラスID」があります。ボランティアで運営する教室は無料、学校などは有料（無料体験あり）です。<a href="{up}books/guide/kyoushitsu/#classid">無料と有料の分け方</a></li><li><a href="{up}books/guide/">先生・支援する方へのご案内</a>（<a href="{up}books/guide/yomikikase/">母語の読み聞かせのやり方</a>、<a href="{up}books/guide/kyoushitsu/">教室での使い方</a>）</li></ul></details>'''
     ld = {'@type': 'CollectionPage', 'url': SITE + path, 'name': title, 'inLanguage': 'ja', 'isAccessibleForFree': True}
     return path, page(path, title, desc, body, [('図書館(としょかん)', ''), ('本(ほん)を さがす', path)], [ld], hero=hero)
 
@@ -542,8 +545,16 @@ def guide_pages(books, langs):
     ill = '<img class="illust" src="../../icons/hero.jpg" width="1200" height="685" alt="図書館で 本や タブレットを 読む 子どもたち">'
     ask = '<a href="%s?org">学校・自治体・図書館・企業などの方へ</a>'
     yomi = ('<a href="%s"><b>母語の読み聞かせのやり方</b>その言語が話せなくてもできる、5つの手順と声のかけ方。</a>')
-    room = ('<a href="%s"><b>日本語教室・国際教室での使い方</b>15分の進め方、場面ごとの使い方、クラスIDのこと。</a>')
+    room = ('<a href="%s"><b>日本語教室・国際教室での使い方</b>15分の進め方、場面ごとの使い方、無料と有料の分け方。</a>')
 
+    # 無料・有料の分け方。料金や条件（GAS の CONFIG の ORG_～、index.html の団体利用のページ）を変えたら、ここも直す
+    fees = '''<ul class="fees">
+<li class="free"><b class="tag">無料</b><b>個人で読む</b><span>家族、子ども、先生、支援者。会員登録をするだけで、クラスIDはいりません。</span></li>
+<li class="free"><b class="tag">無料</b><b>ボランティアで運営する教室・当事者団体</b><span>日本語教室、母語教室など。「クラスID」を1団体に1つ、無料でお渡しします。公費（委託費など）や事業収入で運営する教室は、有料になります。</span></li>
+<li class="paid"><b class="tag">有料</b><b>学校・教育委員会</b><span>「クラスID」の年間契約です。1校で年30,000円（税込）、2校目からは割安になります。はじめに60日間、無料で試せます。体験のあと、自動で有料になることはありません。</span></li>
+<li class="paid"><b class="tag">有料</b><b>公共図書館・自治体・国際交流協会・企業など</b><span>使い方に合わせてご案内します。はじめにメールでご相談ください。</span></li>
+</ul>
+<p>「クラスID」は、子どもが名前もメールアドレスも入れずに読める、団体用の番号です。読めるのは、著作権の条件で団体での利用が認められている本です。</p>'''
     hub = f'''<p class="short">OurDAISY（アワデイジー）は、外国につながる子どもと家族が、<b>母語と日本語の両方で絵本を楽しめる、無料のオンライン図書館</b>です。認定NPO法人エファジャパンが運営しています。</p>
 <div class="next">{yomi % 'yomikikase/'}{room % 'kyoushitsu/'}</div>
 <h2>どんな図書館か</h2>
@@ -553,8 +564,11 @@ def guide_pages(books, langs):
 <tr><th>読み方</th><td>母語だけ、母語とやさしい日本語（ふりがなつき）、母語と日本語の3つから選べます。</td></tr>
 <tr><th>音声</th><td>声に合わせて、読んでいる文の色が変わります。速さや、文字と背景の色も変えられます。声は合成音声です。</td></tr>
 <tr><th>使うもの</th><td>スマートフォン、タブレット、パソコンのブラウザ。アプリはいりません。</td></tr>
-<tr><th>料金</th><td>個人は無料です（会員登録は約2分）。先生や支援者が個人で登録して、子どもといっしょに読むこともできます。学校などが団体で使うときは「クラスID」があります。</td></tr>
+<tr><th>料金</th><td>個人は無料です。団体は、運営のしかたで無料と有料に分かれます（下の「無料で使えるとき、有料のとき」）。</td></tr>
 </table>
+<h2>無料で使えるとき、有料のとき</h2>
+{fees}
+<p><a href="kyoushitsu/#classid">迷いやすい例を見る</a></p>
 <h2>保護者や利用者に紹介するとき</h2>
 <p>リンクを載せること、チラシやおたよりで紹介することは、いつでも無料です。連絡もいりません。ことばごとのページを、そのまま家族に渡せます。</p>
 {lang_tiles(langs, books, '../../')}
@@ -612,14 +626,17 @@ def guide_pages(books, langs):
 <p>友だちの家族のことばを、みんなで聞きます。だれのことばかを紹介したいときは、前もって本人と家族に確かめます。</p>
 <h3>学校図書館・公共図書館</h3>
 <p>外国語の絵本の棚に案内を置くと、所蔵していないことばの本も紹介できます。ことばごとのページを案内に使えます。</p>
-<h2>個人の登録と、クラスID</h2>
-<table>
-<tr><th>先生・支援者が個人で使う</th><td>無料の会員登録で、すべての本が読めます。自分の端末で、子どもといっしょに読むときはこちらです。</td></tr>
-<tr><th>ボランティアで運営する教室・当事者団体</th><td>「クラスID」が無料です（1団体に1つ）。子どもの名前もメールアドレスもいりません。</td></tr>
-<tr><th>学校・教育委員会・図書館など</th><td>授業や事業として使うとき、大きな画面に映すときは「クラスID」（年間契約）です。学校には無料体験があります。</td></tr>
-<tr><th>自治体・国際交流協会・企業など</th><td>使い方に合わせてご案内します。メールでご相談ください。</td></tr>
+<h2 id="classid">無料で使えるとき、有料のとき</h2>
+{fees}
+<h3>迷いやすい例</h3>
+<table class="half">
+<tr><th>学校の先生が、自分の会員登録で、子どもと読む</th><td><b class="free">無料</b>　個人の利用です。</td></tr>
+<tr><th>学校の授業で、大きな画面に映してみんなで読む</th><td><b class="paid">有料</b>　学校のクラスIDを使います。はじめに無料体験ができます。</td></tr>
+<tr><th>学校や図書館が、保護者や利用者にサイトを紹介する</th><td><b class="free">無料</b>　読む人は、それぞれ個人で登録します。</td></tr>
+<tr><th>ボランティア団体が、国際交流協会や公民館の会場を借りて教室を開く</th><td><b class="free">無料</b>　運営がボランティアなので、無料のクラスIDを使えます。</td></tr>
+<tr><th>自治体から委託費を受けて、日本語教室を運営する</th><td><b class="paid">有料</b>　メールでご相談ください。</td></tr>
 </table>
-<p>クラスIDで読めるのは、著作権の条件で団体での利用が認められている本です。くわしい条件と申し込みは、{ask % up}をご覧ください。</p>
+<p>どちらか迷うときは、申し込む前に <a href="mailto:info@efa-japan.org">info@efa-japan.org</a> へおたずねください。くわしい条件と申し込みは、{ask % up}にあります。</p>
 <h2>はじめる前に確かめること</h2>
 <ul><li><b>端末</b>：Chromebook、iPad、Windows、Android のブラウザで読めます。アプリは入れません。</li><li><b>音</b>：何人かで同時に使うときは、イヤホンがあると聞きやすくなります。</li><li><b>学校のフィルタリング</b>：許可が必要なアドレスは、{ask % up}に載せています。</li></ul>
 <h2>家庭でも続けてもらう</h2>
@@ -634,7 +651,7 @@ def guide_pages(books, langs):
                    '外国につながる子どもへの、母語と日本語の読み聞かせのやり方。その言語が話せなくてもできる5つの手順、子どもの様子に合わせた読み方、声のかけ方、気をつけることをまとめました。無料で試せる絵本つき。',
                    '母語の読み聞かせの<em>やり方</em>', 'その言語が話せない先生や支援者にもできる、5つの手順', how, '読(よ)み聞(き)かせの やり方(かた)', fan(some[:4])),
         guide_page('books/guide/kyoushitsu/', '日本語教室・国際教室での多言語絵本の使い方｜15分の進め方とクラスID OurDAISY',
-                   '日本語教室、国際教室、母語教室、学校図書館での多言語絵本の使い方。15分の進め方、場面ごとの使い方、子どもの名前もメールもいらない「クラスID」、端末やフィルタリングの準備をまとめました。',
+                   '日本語教室、国際教室、母語教室、学校図書館での多言語絵本の使い方。15分の進め方、場面ごとの使い方、「クラスID」が無料の団体と有料の団体、端末やフィルタリングの準備をまとめました。',
                    '日本語教室・国際教室での<em>使い方</em>', '多言語の絵本を、1回15分から', use, '教室(きょうしつ)での 使(つか)い方(かた)', fan(some[4:8]))]
 
 

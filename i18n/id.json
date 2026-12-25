@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "id",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ Bahasa Jepang mudah",
@@ -439,6 +439,7 @@
   "See all books": "Lihat semua buku",
   "Which language do you want to read?": "Mau membaca dalam bahasa apa?",
   "Read without registering": "Baca tanpa mendaftar",
-  "Register for free to read more books": "Daftar gratis untuk membaca lebih banyak buku"
+  "Register for free to read more books": "Daftar gratis untuk membaca lebih banyak buku",
+  "Schools and other organizations pay a yearly fee.": "Sekolah dan lembaga lain membayar biaya tahunan."
  }
 }

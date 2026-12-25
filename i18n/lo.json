@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "lo",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ ພາສາຍີ່ປຸ່ນແບບງ່າຍ",
@@ -439,6 +439,7 @@
   "See all books": "ເບິ່ງປຶ້ມທັງໝົດ",
   "Which language do you want to read?": "ເຈົ້າຢາກອ່ານພາສາໃດ?",
   "Read without registering": "ອ່ານໂດຍບໍ່ຕ້ອງລົງທະບຽນ",
-  "Register for free to read more books": "ລົງທະບຽນຟຣີ ເພື່ອອ່ານປຶ້ມເພີ່ມເຕີມ"
+  "Register for free to read more books": "ລົງທະບຽນຟຣີ ເພື່ອອ່ານປຶ້ມເພີ່ມເຕີມ",
+  "Schools and other organizations pay a yearly fee.": "ໂຮງຮຽນ ແລະ ອົງກອນອື່ນໆ ຈ່າຍຄ່າບໍລິການລາຍປີ."
  }
 }

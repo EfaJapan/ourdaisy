@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "es",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ Japonés fácil",
@@ -439,6 +439,7 @@
   "See all books": "Ver todos los libros",
   "Which language do you want to read?": "¿En qué idioma quieres leer?",
   "Read without registering": "Lee sin registrarte",
-  "Register for free to read more books": "Regístrate gratis para leer más libros"
+  "Register for free to read more books": "Regístrate gratis para leer más libros",
+  "Schools and other organizations pay a yearly fee.": "Las escuelas y otras organizaciones pagan una cuota anual."
  }
 }

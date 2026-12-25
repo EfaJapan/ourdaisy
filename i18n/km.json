@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "km",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ ភាសាជប៉ុនងាយៗ",
@@ -439,6 +439,7 @@
   "See all books": "មើលសៀវភៅទាំងអស់",
   "Which language do you want to read?": "តើអ្នកចង់អានជាភាសាអ្វី?",
   "Read without registering": "អានដោយមិនចាំបាច់ចុះឈ្មោះ",
-  "Register for free to read more books": "ចុះឈ្មោះដោយឥតគិតថ្លៃ ដើម្បីអានសៀវភៅបន្ថែម"
+  "Register for free to read more books": "ចុះឈ្មោះដោយឥតគិតថ្លៃ ដើម្បីអានសៀវភៅបន្ថែម",
+  "Schools and other organizations pay a yearly fee.": "សាលារៀន និងអង្គការផ្សេងទៀត ត្រូវបង់ថ្លៃប្រចាំឆ្នាំ។"
  }
 }

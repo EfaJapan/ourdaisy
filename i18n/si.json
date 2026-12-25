@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "si",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ පහසු ජපන් භාෂාව",
@@ -439,6 +439,7 @@
   "See all books": "සියලු පොත් බලන්න",
   "Which language do you want to read?": "ඔබ කියවන්න කැමති කුමන භාෂාවෙන්ද?",
   "Read without registering": "ලියාපදිංචි නොවී කියවන්න",
-  "Register for free to read more books": "තවත් පොත් කියවීමට නොමිලේ ලියාපදිංචි වන්න"
+  "Register for free to read more books": "තවත් පොත් කියවීමට නොමිලේ ලියාපදිංචි වන්න",
+  "Schools and other organizations pay a yearly fee.": "පාසල් සහ වෙනත් ආයතන සඳහා වාර්ෂික ගාස්තුවක් අය කෙරේ."
  }
 }

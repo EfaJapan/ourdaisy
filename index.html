@@ -6228,6 +6228,7 @@ html.od-class .odi-org{display:none!important}
           ja(R('母語', 'ぼご') + R('教室', 'きょうしつ') + 'などで、テレビや プロジェクターの ' + R('大', 'おお') + 'きな ' + R('画面', 'がめん') + 'に うつします。', 'In a heritage language class, show the book on a TV or projector.') +
           ja(R('先生', 'せんせい') + 'や ともだちと いっしょに、' + R('声', 'こえ') + 'に あわせて よみます。', 'Read along with the voice, together with the teacher and friends.'),
           '<div class="odi-org">' + ja('🏫 みんなで つかうときは、クラスIDが べんりです。ボランティアの ' + R('教室', 'きょうしつ') + 'は ' + R('無料', 'むりょう') + 'です。', 'A class ID makes group use easy. It is free for volunteer-run classes.') +
+            ja(R('学校', 'がっこう') + 'などの ' + R('団体', 'だんたい') + 'は ' + R('有料', 'ゆうりょう') + 'です。', 'Schools and other organizations pay a yearly fee.') +
           btn('gray', 'data-odm-go="org"', 'クラスIDに ついて', 'About class IDs') + '</div>') +
         card(4, '<svg viewBox="0 0 240 110" role="presentation"><rect width="240" height="110" rx="14" fill="#EAF6EC"/><path d="M36 26c0-6 8-8 10-2 2-6 10-4 10 2 0 7-10 12-10 12s-10-5-10-12z" fill="#F48FB1"/><path d="M186 22c0-6 8-8 10-2 2-6 10-4 10 2 0 7-10 12-10 12s-10-5-10-12z" fill="#F48FB1"/><circle cx="200" cy="72" r="4" fill="#FFD166"/><circle cx="40" cy="74" r="4" fill="#FFD166"/><circle cx="88" cy="40" r="15" fill="#F1C9A5"/><path d="M73 38c0-11 7-17 15-17s15 6 15 17c-4-5-9-7-15-7s-11 2-15 7z" fill="#C0864F"/><rect x="74" y="56" width="28" height="34" rx="12" fill="#7E57C2"/><circle cx="152" cy="40" r="15" fill="#8D5A36"/><path d="M137 38c0-11 7-17 15-17s15 6 15 17c-4-5-9-7-15-7s-11 2-15 7z" fill="#1B1B1B"/><rect x="138" y="56" width="28" height="34" rx="12" fill="#F39800"/><path d="M98 66h44v26H98z" fill="#fff" stroke="#0065A4" stroke-width="2"/><path d="M120 66v26" stroke="#0065A4" stroke-width="2"/><rect x="103" y="72" width="13" height="3" rx="1.5" fill="#F39800"/><rect x="103" y="79" width="11" height="3" rx="1.5" fill="#B8C4CE"/><rect x="124" y="72" width="13" height="3" rx="1.5" fill="#2E9D5B"/><rect x="124" y="79" width="11" height="3" rx="1.5" fill="#B8C4CE"/><rect x="60" y="94" width="120" height="6" rx="3" fill="#A5D6A7"/></svg>', '🤝 いっしょに たのしむ', 'Enjoy it together',
           ja('「' + R('母語', 'ぼご') + '＋やさしい ' + R('日本語', 'にほんご') + '」の ' + R('本', 'ほん') + 'を えらびます。', 'Choose the “mother tongue + easy Japanese” version.') +
@@ -6340,14 +6341,26 @@ html.od-class .odi-org{display:none!important}
       return '<div data-od-skip>' +
         '<div class="odm-card"><p>OurDAISY は、外国にルーツをもつ子どもと家族、支援者などの<b>個人が無料で使う</b>図書館です。先生や支援者が、個人として会員登録をし、子どもといっしょに読むことは、これまでどおり無料です。学校や図書館が、保護者や利用者にこの図書館を紹介すること（リンクやチラシ）も無料です。</p>' +
         '<p class="en">OurDAISY is free for individuals: children with roots abroad, their families and supporters. Teachers may register as individuals and read with children at no cost. Schools and libraries may introduce OurDAISY to families for free.</p></div>' +
-        '<h4>団体として使うとき<span class="en">Using OurDAISY as an organization</span></h4>' +
-        '<div class="odm-card"><p>学校・教育委員会・図書館・自治体などが、<b>授業や事業として子どもたちに使ってもらう</b>ときは、団体利用（年間契約）をお申し込みください。</p>' +
-        '<p class="en">Schools, boards of education, libraries and local governments that offer OurDAISY to children as part of their programs can use an annual organizational plan.</p><ul>' +
-        '<li>拠点（学校・教室・図書館）ごとに「クラスID」をお送りします。子どもは<b>名前もメールアドレスも入れずに</b>、クラスIDだけで読めます<span class="en">A class ID for each site. Children read without entering a name or email.</span></li>' +
+        '<h4>団体で使うとき：クラスIDの無料と有料<span class="en">Class IDs for groups: free or paid</span></h4>' +
+        '<div class="odm-card"><p>団体で子どもたちに使ってもらうときは「クラスID」を使います。子どもは<b>名前もメールアドレスも入れずに</b>読めます。無料か有料かは、<b>だれが運営しているか</b>で決まります。</p>' +
+        '<p class="en">Groups use a class ID, so children can read without entering a name or email. Whether it is free depends on who runs the group.</p></div>' +
+        '<div class="odm-card odo-kind free"><p class="odo-who"><span class="odo-badge">無料</span>ボランティアで運営する日本語教室・母語教室・当事者団体<span class="en">Free: volunteer-run classes and community groups</span></p>' +
+          '<p>無料です。クラスIDは1団体に1つ。協会や公民館などの会場を借りて開く教室も、運営がボランティアなら無料です。</p><p class="en">Free of charge, one class ID per group.</p>' +
+          '<p class="odm-note">公費（委託費など）や事業収入で運営する機関は、下の「有料」になります。</p>' +
+          '<button type="button" class="odm-btn gray" data-odo-type="ボランティアの教室・当事者団体">無料で申し込む<span class="en">Apply for free</span></button></div>' +
+        '<div class="odm-card odo-kind paid"><p class="odo-who"><span class="odo-badge">有料</span>学校・教育委員会<span class="en">Paid: schools and boards of education</span></p>' +
+          '<p>年額 <b id="odo-from"></b>から。はじめに<b><span class="odo-td">60</span>日間、無料で試せます</b>。続けるときだけ、お申し込みください。体験のあと、自動で有料になることはありません。</p><p class="en">Yearly fee, with a free trial first. The trial never turns into a paid plan automatically.</p>' +
+          '<button type="button" class="odm-btn gray" data-odo-type="学校">無料体験・見積りを申し込む<span class="en">Free trial or quote</span></button></div>' +
+        '<div class="odm-card odo-kind paid"><p class="odo-who"><span class="odo-badge">有料</span>公共図書館・自治体・国際交流協会・企業など<span class="en">Paid: public libraries, local governments, associations and companies</span></p>' +
+          '<p>使い方に合わせてご案内します。はじめにメールでご相談ください。</p><p class="en">Please contact us by email first.</p>' +
+          '<a class="odm-btn gray" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('OurDAISY 団体利用のご相談') + '">✉️ メールで相談する<span class="en">Contact us</span></a></div>' +
+        '<div class="odm-card"><p>どちらか迷うときは、申し込む前にメールでおたずねください：<a href="mailto:' + MAIL + '">' + MAIL + '</a></p></div>' +
+        '<h4>クラスIDでできること<span class="en">What you can do with a class ID</span></h4>' +
+        '<div class="odm-card"><ul>' +
         '<li>授業・教室・館内での一斉利用、大きな画面への投影ができます<span class="en">Group reading in class and on a projector</span></li>' +
-        '<li>利用レポート（年2回）・オンライン研修（年1回）・新しい本のリクエスト<span class="en">Usage reports twice a year, online training once a year, and book requests</span></li>' +
+        '<li>有料の団体には、利用レポート（年2回）・オンライン研修（年1回）・新しい本のリクエストがつきます<span class="en">Paid plans include usage reports twice a year, online training once a year, and book requests</span></li>' +
         '</ul><p class="odm-note">本そのものは無料です。料金は、団体としての利用とそのためのサービスの対価です。著作権の許諾の条件により、クラスIDで読めるのは団体での利用が認められている本です（ダウンロードはできません）。</p></div>' +
-        '<h4>料金（年額）<span class="en">Fees (per year)</span></h4>' +
+        '<h4>有料の団体の料金（年額）<span class="en">Fees for paid plans (per year)</span></h4>' +
         '<div class="odm-card"><p class="odo-who">学校・教育委員会<span class="en">Schools and boards of education</span></p><table class="odo-tbl"><tr><td>1拠点目</td><td id="odo-p1"></td></tr><tr><td>2〜10拠点目（1拠点あたり）</td><td id="odo-p2"></td></tr><tr><td>11拠点目から（1拠点あたり）</td><td id="odo-p3"></td></tr></table>' +
         '<div class="odo-calc"><label>使う拠点の数 <input type="number" id="odo-n" min="1" max="999" value="1" inputmode="numeric"></label><b id="odo-sum"></b></div>' +
         '<p class="odm-note">数えるのは、実際に使う拠点だけです（市内の全校ではありません）。年度は4月〜翌年3月。途中から始めるときは月割りです。<span id="odo-tax"></span></p>' +
@@ -6356,16 +6369,11 @@ html.od-class .odi-org{display:none!important}
           '<div id="odo-lib-on" hidden><table class="odo-tbl"><tr><td>図書館が 1〜3館</td><td id="odo-l1"></td></tr><tr><td>4〜10館</td><td id="odo-l2"></td></tr><tr><td>11館以上</td><td id="odo-l3"></td></tr></table>' +
           '<p class="odm-note">自治体の図書館全体（中央館と分館）で、1つの契約です。館内の端末や、おはなし会などの行事で、登録なしに読めます。</p></div>' +
           '<p id="odo-lib-off" class="odm-note">図書館向けのプランは、いま準備中です。ご相談はメールでお寄せください。利用者の方へのご紹介（リンクやチラシ）は、無料でいつでもできます。</p></div>' +
-        '<div class="odm-card"><p class="odo-who">ボランティアで運営する日本語教室・母語教室・当事者団体<span class="en">Volunteer-run classes and community groups</span></p>' +
-          '<p><b>無料</b>です（クラスIDは1団体に1つ）。下の「申し込む」で、種別から選んでください。</p><p class="en">Free of charge (one class ID per group).</p>' +
-          '<p class="odm-note">公費や事業収入で運営する機関は、対象になりません。</p></div>' +
-        '<div class="odm-card"><p class="odo-who">自治体・国際交流協会・企業など<span class="en">Local governments, associations and companies</span></p>' +
-          '<p class="odm-note">使い方に合わせてご案内します。メールでご相談ください。</p></div>' +
-        '<h4>申し込む<span class="en">Apply</span></h4>' +
+        '<h4 id="odo-apply">申し込む<span class="en">Apply</span></h4>' +
         '<div id="odo-off" class="odm-card" hidden><p>団体利用の受付は、いま準備中です。ご相談はメールでお寄せください。</p><p class="en">Applications will open soon. Please contact us by email.</p>' +
         '<a class="odm-btn" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('OurDAISY 団体利用のご相談') + '">✉️ 団体利用について相談する<span class="en">Contact us</span></a></div>' +
         '<form id="odo-form" class="odm-card odo-form" novalidate>' +
-        '<label style="margin-top:0">種別<span class="en">Type</span><select name="type">' + ORG_TYPES.map(function (x) { return opt(x, x); }).join('') + '</select></label>' +
+        '<label style="margin-top:0">種別<span class="en">Type</span><select name="type">' + ORG_TYPES.map(function (x) { return opt(x, x + ORG_FEE[ORG_PLAN[x]]); }).join('') + '</select></label>' +
         '<p class="odm-note" id="odo-type-note"></p>' +
         '<div id="odo-consult" hidden><p>この種別のお申し込みは、いまメールでご相談を受けています。</p><p class="en">For this type, please contact us by email.</p>' +
           '<a class="odm-btn" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('OurDAISY 団体利用のご相談') + '">✉️ メールで相談する<span class="en">Contact us</span></a></div>' +
@@ -6528,6 +6536,7 @@ html.od-class .odi-org{display:none!important}
   var ORG_DEF = { ORG_ENABLED: 'FALSE', ORG_PRICE_FIRST: 30000, ORG_PRICE_2_10: 10000, ORG_PRICE_11: 5000, ORG_TRIAL_DAYS: 60, ORG_TRIAL_SITES: 3, ORG_TAX_NOTE: '',
                   ORG_LIB_PRICE_3: 30000, ORG_LIB_PRICE_10: 50000, ORG_LIB_PRICE_11: 80000, ORG_OPEN_TYPES: '学校,教育委員会,ボランティアの教室・当事者団体' };
   var ORG_PLAN = { '学校': 'school', '教育委員会': 'school', '図書館': 'library', '図書館の運営会社': 'school', '自治体・国際交流協会': 'school', 'ボランティアの教室・当事者団体': 'partner', '企業・その他': 'consult' };
+  var ORG_FEE = { partner: '（無料）', school: '（有料）', library: '（有料）', consult: '（有料）' };   // 種別の選択肢に出す
   var ORG_TYPES = Object.keys(ORG_PLAN);
   var ORG_TYPE_NOTE = { '図書館': '直営の公共図書館の方へ。自治体の図書館全体（中央館と分館）で、1つの契約です。', '図書館の運営会社': '指定管理などで図書館を運営する会社の方へ。運営する館を、まとめて申し込めます。',
                         'ボランティアの教室・当事者団体': 'ボランティアで運営する日本語教室・母語教室・当事者団体は、無料です（クラスIDは1団体に1つ）。' };
@@ -6563,7 +6572,7 @@ html.od-class .odi-org{display:none!important}
   }
   function paintOrg() {
     if (cur !== 'org' || !$('odo-p1')) return;
-    $('odo-p1').textContent = yen(oc('ORG_PRICE_FIRST'));
+    $('odo-p1').textContent = $('odo-from').textContent = yen(oc('ORG_PRICE_FIRST'));
     $('odo-p2').textContent = yen(oc('ORG_PRICE_2_10'));
     $('odo-p3').textContent = yen(oc('ORG_PRICE_11'));
     $('odo-trial-t').textContent = oc('ORG_TRIAL_DAYS') + '日間・' + oc('ORG_TRIAL_SITES') + '拠点まで。クラスIDがすぐメールで届きます';
@@ -6583,6 +6592,9 @@ html.od-class .odi-org{display:none!important}
     fetchJsonWithRetry({ action: 'config' }, 2).then(function (c) { orgCfg = c || {}; paintOrg(); }).catch(function () { if (!orgCfg) { orgCfg = {}; paintOrg(); } });
     $('odo-n').addEventListener('input', paintCalc);
     var f = $('odo-form');
+    document.querySelectorAll('[data-odo-type]').forEach(function (b) {   // 上の「無料・有料」から、種別を選んだ状態で申し込みへ
+      b.addEventListener('click', function () { f.elements.type.value = b.getAttribute('data-odo-type'); paintType(); $('odo-apply').scrollIntoView({ behavior: 'smooth' }); });
+    });
     f.addEventListener('change', function (e) { if (e.target && e.target.name === 'type') paintType(); else f.classList.toggle('quote', ORG_PLAN[f.elements.type.value] !== 'partner' && f.querySelector('input[name=mode]:checked').value === 'quote'); });
     f.addEventListener('submit', submitOrg);
   }
@@ -6828,6 +6840,7 @@ html.od-class .odm-item[data-odm-go="leave"], html.od-class .odm-item[data-odm-g
 
 <style>
 /* 2026-11-27：団体利用のページ */
+.odo-kind{border-left:8px solid #F39800}.odo-kind.free{border-color:#2E9D5B}.odo-badge{display:inline-block;background:#FFE2A8;color:#5A3200;border-radius:10px;padding:1px 12px;margin-right:8px;font-size:14px}.odo-kind.free .odo-badge{background:#2E7D4F;color:#fff}
 .odo-who{font-weight:800;font-size:15px;margin:0 0 6px;color:#1A2E45}.odo-who .en{display:block;font-weight:400;font-size:11px;opacity:.75}
 .odo-form .odo-vol{display:none!important}.odo-form.partner .odo-vol{display:flex!important}.odo-form.partner .odo-mode{display:none}
 #odo-type-note:empty{display:none}#odo-consult .odm-btn{margin-top:8px}

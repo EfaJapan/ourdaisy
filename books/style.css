@@ -88,6 +88,9 @@ footer{background:var(--efa-dark);color:#fff;padding:26px 18px 30px;font-size:14
 .doc th,.doc td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--border)}.doc tr:first-child>*{border-top:0}
 .doc th{background:var(--efa-light);color:var(--efa-dark);width:32%}
 .doc .say{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 18px 12px 34px!important}
+.doc .half th{width:50%}
+.doc .fees{list-style:none;padding:0!important;display:grid;gap:12px}.doc .fees li{background:#fff;border-radius:18px;box-shadow:var(--shadow);border-left:9px solid var(--efa-accent);padding:14px 18px;margin:0}.doc .fees li.free{border-color:#2E9D5B}
+.doc .fees b{font-size:18px;color:var(--efa-dark)}.doc .fees span{display:block}.doc .fees .tag,.doc td .free,.doc td .paid{display:inline-block;font-size:15px;line-height:1.7;border-radius:10px;padding:0 12px;margin-right:10px;background:#FFE2A8;color:#5A3200}.doc .fees .free .tag,.doc td .free{background:#2E7D4F;color:#fff}
 .doc .src{font-size:14px;color:var(--text-lt)}.doc .list,.doc .tiles{margin:14px 0}
 .doc .next{display:grid;gap:14px;margin:18px 0}.doc .next a{display:block;background:#fff;border:3px solid var(--border);border-radius:20px;padding:14px 20px;text-decoration:none;color:var(--text)}.doc .next a:hover{border-color:var(--efa-accent)}.doc .next b{display:block;color:var(--efa-blue);font-size:19px}
 .hero.plain{padding-top:24px}.hero.plain h1{font-size:clamp(26px,6.4vw,42px);text-wrap:balance}.hero.plain .illust{max-width:560px}.hero.plain .lead{font-weight:400;word-break:normal}

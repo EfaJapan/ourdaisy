@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "tl",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ Madaling Japanese",
@@ -439,6 +439,7 @@
   "See all books": "Tingnan ang lahat ng aklat",
   "Which language do you want to read?": "Anong wika ang gusto mong basahin?",
   "Read without registering": "Magbasa nang hindi nagpaparehistro",
-  "Register for free to read more books": "Magparehistro nang libre para makabasa ng iba pang aklat"
+  "Register for free to read more books": "Magparehistro nang libre para makabasa ng iba pang aklat",
+  "Schools and other organizations pay a yearly fee.": "May taunang bayad para sa mga paaralan at iba pang organisasyon."
  }
 }

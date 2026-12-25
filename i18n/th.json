@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "th",
   "reviewed": false,
-  "strings": 435
+  "strings": 436
  },
  "t": {
   "+ Easy Japanese": "+ ภาษาญี่ปุ่นแบบง่าย",
@@ -439,6 +439,7 @@
   "See all books": "ดูหนังสือทั้งหมด",
   "Which language do you want to read?": "อยากอ่านภาษาอะไร",
   "Read without registering": "อ่านได้โดยไม่ต้องลงทะเบียน",
-  "Register for free to read more books": "ลงทะเบียนฟรีเพื่ออ่านหนังสือเพิ่มเติม"
+  "Register for free to read more books": "ลงทะเบียนฟรีเพื่ออ่านหนังสือเพิ่มเติม",
+  "Schools and other organizations pay a yearly fee.": "โรงเรียนและองค์กรอื่น ๆ มีค่าบริการรายปี"
  }
 }
