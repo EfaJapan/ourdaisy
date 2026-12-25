@@ -6342,16 +6342,16 @@ html.od-class .odi-org{display:none!important}
         '<div class="odm-card"><p>OurDAISY は、外国にルーツをもつ子どもと家族、支援者などの<b>個人が無料で使う</b>図書館です。先生や支援者が、個人として会員登録をし、子どもといっしょに読むことは、これまでどおり無料です。学校や図書館が、保護者や利用者にこの図書館を紹介すること（リンクやチラシ）も無料です。</p>' +
         '<p class="en">OurDAISY is free for individuals: children with roots abroad, their families and supporters. Teachers may register as individuals and read with children at no cost. Schools and libraries may introduce OurDAISY to families for free.</p></div>' +
         '<h4>団体で使うとき：クラスIDの無料と有料<span class="en">Class IDs for groups: free or paid</span></h4>' +
-        '<div class="odm-card"><p>団体で子どもたちに使ってもらうときは「クラスID」を使います。子どもは<b>名前もメールアドレスも入れずに</b>読めます。無料か有料かは、<b>だれが運営しているか</b>で決まります。</p>' +
-        '<p class="en">Groups use a class ID, so children can read without entering a name or email. Whether it is free depends on who runs the group.</p></div>' +
+        '<div class="odm-card"><p>団体で子どもたちに使ってもらうときは「クラスID」を使います。子どもは<b>名前もメールアドレスも入れずに</b>読めます。無料か有料かは、<b>運営のしかた</b>で決まります。</p>' +
+        '<p class="en">Groups use a class ID, so children can read without entering a name or email. Whether it is free depends on how the group is run and funded.</p></div>' +
         '<div class="odm-card odo-kind free"><p class="odo-who"><span class="odo-badge">無料</span>ボランティアで運営する日本語教室・母語教室・当事者団体<span class="en">Free: volunteer-run classes and community groups</span></p>' +
           '<p>無料です。クラスIDは1団体に1つ。協会や公民館などの会場を借りて開く教室も、運営がボランティアなら無料です。</p><p class="en">Free of charge, one class ID per group.</p>' +
-          '<p class="odm-note">公費（委託費など）や事業収入で運営する機関は、下の「有料」になります。</p>' +
+          '<p class="odm-note">NPOの運営でも、行政からの受託事業や指定管理、事業収入で運営する教室・施設は、下の「有料」になります。</p><p class="en">Classes and facilities run under government contracts, designated management or business income need a paid plan, even if an NPO runs them.</p>' +
           '<button type="button" class="odm-btn gray" data-odo-type="ボランティアの教室・当事者団体">無料で申し込む<span class="en">Apply for free</span></button></div>' +
         '<div class="odm-card odo-kind paid"><p class="odo-who"><span class="odo-badge">有料</span>学校・教育委員会<span class="en">Paid: schools and boards of education</span></p>' +
           '<p>年額 <b id="odo-from"></b>から。はじめに<b><span class="odo-td">60</span>日間、無料で試せます</b>。続けるときだけ、お申し込みください。体験のあと、自動で有料になることはありません。</p><p class="en">Yearly fee, with a free trial first. The trial never turns into a paid plan automatically.</p>' +
           '<button type="button" class="odm-btn gray" data-odo-type="学校">無料体験・見積りを申し込む<span class="en">Free trial or quote</span></button></div>' +
-        '<div class="odm-card odo-kind paid"><p class="odo-who"><span class="odo-badge">有料</span>公共図書館・自治体・国際交流協会・企業など<span class="en">Paid: public libraries, local governments, associations and companies</span></p>' +
+        '<div class="odm-card odo-kind paid"><p class="odo-who"><span class="odo-badge">有料</span>公共図書館・自治体・国際交流協会・企業、受託事業・指定管理の運営団体（NPOも）など<span class="en">Paid: public libraries, local governments, associations, companies, and groups (including NPOs) running publicly contracted programs or facilities</span></p>' +
           '<p>使い方に合わせてご案内します。はじめにメールでご相談ください。</p><p class="en">Please contact us by email first.</p>' +
           '<a class="odm-btn gray" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('OurDAISY 団体利用のご相談') + '">✉️ メールで相談する<span class="en">Contact us</span></a></div>' +
         '<div class="odm-card"><p>どちらか迷うときは、申し込む前にメールでおたずねください：<a href="mailto:' + MAIL + '">' + MAIL + '</a></p></div>' +
@@ -6390,7 +6390,7 @@ html.od-class .odi-org{display:none!important}
         '<label>連絡事項（任意）<span class="en">Notes (optional)</span><textarea name="note" rows="2" maxlength="500"></textarea></label>' +
         '<input name="website" tabindex="-1" autocomplete="off" class="odo-hp" aria-hidden="true">' +
         '<label class="odo-agree"><input type="checkbox" name="agree" value="1"> <span>「図書館のルール」と、下の「団体利用の条件」に同意します<span class="en">I agree to the library rules and the terms below.</span></span></label>' +
-        '<label class="odo-agree odo-vol"><input type="checkbox" name="volunteer" value="1"> <span>ボランティアで運営する団体です（公費や事業収入で運営する機関ではありません）<span class="en">We are a volunteer-run group, not funded by public money or business income.</span></span></label>' +
+        '<label class="odo-agree odo-vol"><input type="checkbox" name="volunteer" value="1"> <span>ボランティアで運営する団体です（公費や事業収入で運営する機関ではありません。受託事業・指定管理は対象外です）<span class="en">We are a volunteer-run group, not funded by public money or business income.</span></span></label>' +
         '<p class="odo-err" id="odo-err"></p>' +
         '<button type="submit" class="odm-btn orange" id="odo-go">申し込む<span class="en">Submit</span></button></div></form>' +
         '<div id="odo-done" class="odm-card" hidden></div>' +
