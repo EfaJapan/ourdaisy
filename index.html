@@ -4509,6 +4509,20 @@ document.addEventListener('keydown', function(e) {
 #lrv .lr-page p{color:var(--ink)}
 #lrv .lr-page [data-par]{cursor:pointer;border-radius:6px}
 #lrv .lr-page .mo-active{background:var(--hl);color:var(--hlink);box-shadow:0 0 0 3px var(--hl)}
+/* 2026-12-25：表紙の「よむ」と、パソコンの左右の矢印（本を開いた人が、どこを押すかすぐ分かるように） */
+#lrv .lr-page figure.lr-cov{position:relative;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+#lrv .lr-covplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:clamp(78px,48%,132px);aspect-ratio:1;padding:0;border-radius:50%;background:rgba(243,152,0,.94);color:#fff;font-size:21px;font-weight:800;line-height:1.2;box-shadow:0 0 0 7px rgba(255,255,255,.88),0 8px 24px rgba(0,0,0,.32)}
+#lrv .lr-covplay .ic{display:block;font-size:46px;line-height:1.1}
+@media (max-width:560px){#lrv .lr-covplay{font-size:15px;box-shadow:0 0 0 5px rgba(255,255,255,.88),0 6px 18px rgba(0,0,0,.3)}#lrv .lr-covplay .ic{font-size:30px}}
+#lrv:not(.atcover) .lr-covplay{display:none}
+#lrv .lr-side{display:none}
+@media (min-width:1000px){
+#lrv:not(.vc) .lr-read{position:relative}
+#lrv:not(.vc) .lr-side{display:flex;align-items:center;justify-content:center;position:absolute;top:calc(50% - 90px);width:76px;height:104px;border-radius:22px;background:var(--btn);border:2px solid var(--line);font-size:44px;font-weight:700;line-height:1}
+#lrv .lr-side:hover{background:#F39800;color:#fff}
+#lrv .lr-side:disabled{visibility:hidden}
+#lrv #lr-sidep{left:calc(50% - 486px)}#lrv #lr-siden{right:calc(50% - 486px)}
+}
 #lrv .lr-bookbar{height:6px;background:var(--btn)}#lrv .lr-bookbar i{display:block;height:100%;background:#F39800;transition:width .3s}
 #lrv .lr-pg{font-size:13px;color:var(--sub);text-align:center;padding-top:4px}
 #lrv .lr-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:2px solid var(--line);max-width:780px;width:100%;margin:0 auto}
@@ -4699,6 +4713,9 @@ body.vc-docked .lr-toast{bottom:auto;top:calc(70px + env(safe-area-inset-top))}
   <div class="lr-read">
     <div class="lr-bookbar"><i id="lr-bookbar"></i></div>
     <div class="lr-page" id="lr-page"></div>
+    <!-- パソコンの左右の矢印。下のボタンと同じ働きなので、読み上げソフトとキーボードの移動には出さない -->
+    <button type="button" class="lr-side" id="lr-sidep" tabindex="-1" aria-hidden="true" data-od-skip>‹</button>
+    <button type="button" class="lr-side" id="lr-siden" tabindex="-1" aria-hidden="true" data-od-skip>›</button>
     <div class="lr-pg" id="lr-pg"></div>
     <div id="vc-dock" role="region" aria-label="気づいたことを書く">
       <div class="vd-hd"><b>📝 気づき</b><span id="vc-where"></span><button type="button" class="vd-x" id="vc-note-cancel" aria-label="気づきの欄をとじる">とじる</button></div>
@@ -5026,6 +5043,8 @@ async function fetchBook(book) {
 // 本だなは 端末の中に たまるので、多くなりすぎたら しばらく読んでいない本から 自動で消す（いま開く本は消さない）
 //   消しても、もう一度「よむ」を押せば 受け取り直せる。ダウンロードしたファイル（端末のフォルダ）には さわらない
 const SHELF_MAX_BOOKS = 20, SHELF_MAX_BYTES = 200 * 1024 * 1024;
+// 本だなに残っている「どこまで読んだか」を、新しいページの順（本の情報が後ろ）に合わせる。1冊に1回だけ
+const ordFix = r => { if (r && !r.vc && r.ord !== 2) { r.last = Math.max(0, (r.last || 0) - 1); r.maxPage = Math.max(0, (r.maxPage || 0) - 1); if (r.total > 1) r.total--; r.ord = 2; } return r; };
 const recSize = r => (r && r.blob && r.blob.size) || 0;
 const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + 'MB';
 const BUSY_DL = '📥 ダウンロードしています… / Downloading…';
@@ -5039,7 +5058,7 @@ async function trimShelf(keepId) {
   }
 }
 async function getBookRec(book) {
-  const old = await DB.get(book.id).catch(() => null);
+  const old = ordFix(await DB.get(book.id).catch(() => null));
   // おためし（登録なし）は版の番号が分からないので、7日たったら受け取り直す（直した本が届くように）
   const stale = !LR.token() && old && Date.now() - (old.got || 0) > 7 * 864e5;
   if (old && old.blob && !stale && (!book.fileId || old.fileId === book.fileId)) return old;
@@ -5050,7 +5069,7 @@ async function getBookRec(book) {
     const b = await parseEpub(got.blob);
     const thumb = b.cover ? await b.zip.file(b.cover).async('base64') : '';
     const rec = { id: book.id, fileId: got.fileId, name: got.name, title: book.title || b.title, blob: got.blob, thumb,
-                  last: old && old.fileId === got.fileId ? old.last || 0 : 0, total: b.pages.length,
+                  last: old && old.fileId === got.fileId ? old.last || 0 : 0, total: b.end + 1, ord: 2,
                   maxPage: old && old.fileId === got.fileId ? old.maxPage || 0 : 0, added: old ? old.added : Date.now(), readAt: Date.now(), got: Date.now() };
     await DB.put(rec).catch(() => {});   // 端末の空きが足りなくても、今回は読めるようにする
     await trimShelf(rec.id);
@@ -5069,7 +5088,9 @@ const errMsg = e => /auth/.test(String(e && e.message)) ? '' :
 const t2s = v => { if (!v) return 0; return String(v).replace('s', '').split(':').map(Number).reduce((s, x) => s * 60 + x, 0); };
 const dir = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/') + 1) : '';
 const join = (b, r) => { const st = []; (b + r).split('/').forEach(x => x === '..' ? st.pop() : x !== '.' && st.push(x)); return st.join('/'); };
-async function parseEpub(blob) {
+// 2026-12-25：EPUB は「本の情報」（作者・許諾など文字だけのページ）から始まる。図書館では表紙から始め、「本の情報」はいちばん後ろに置く
+//   表紙のページに絵がない本には、EPUB の表紙の絵を足す。asIs（音声の確認）は、ページの番号が変わらないよう EPUB の順のまま
+async function parseEpub(blob, asIs) {
   const zip = await JSZip.loadAsync(blob);
   const need = p => { const f = zip.file(p); if (!f) throw new Error('missing:' + p); return f; };
   const xml = async p => new DOMParser().parseFromString(await need(p).async('string'), 'application/xml');
@@ -5095,10 +5116,17 @@ async function parseEpub(blob) {
                     b: t2s(a.getAttribute('clipBegin')), e: t2s(a.getAttribute('clipEnd')) });
       });
     }
-    pages.push({ html: new XMLSerializer().serializeToString(doc.body).replace(/^<body[^>]*>|<\/body>$/g, ''), pars });
+    pages.push({ info: /(^|\/)bookinfo\.xhtml$/i.test(href), html: new XMLSerializer().serializeToString(doc.body).replace(/^<body[^>]*>|<\/body>$/g, ''), pars });
   }
   if (!pages.length) throw new Error('no-pages');
-  return { zip, title, pages, cover: cov ? join(od, cov.getAttribute('href')) : '' };
+  const cover = cov ? join(od, cov.getAttribute('href')) : '';
+  let end = pages.length - 1;   // お話のさいごのページ
+  if (!asIs) {
+    if (pages.length > 1 && pages[0].info) { pages.push(pages.shift()); end--; }
+    if (cover && zip.file(cover) && !pages[0].info && !/<img[\s>]/i.test(pages[0].html))
+      pages[0].html = '<figure><img data-src="' + cover.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" alt=""/></figure>' + pages[0].html;
+  }
+  return { zip, title, pages, end, cover };
 }
 
 // ── 読書ログ（会員番号・属性は GAS が通行証からつける。画面からは送らない） ──
@@ -5127,7 +5155,7 @@ function logFlush(beacon) {
 LR.log = logPush; LR.flush = logFlush;
 function sessEnd() {
   if (!sess) return;
-  logPush({ book: sess.bookId, ev: sess.finished ? 'finish' : 'close', pages: sess.pages.size, total: bk ? bk.pages.length : 0,
+  logPush({ book: sess.bookId, ev: sess.finished ? 'finish' : 'close', pages: sess.pages.size, total: bk ? bk.end + 1 : 0,
             sec: Math.round(sess.listened), spd: pref.spd, theme: pref.theme, mode: sess.mode });
   sess = null; logFlush(true);
 }
@@ -5156,16 +5184,26 @@ function showPage(i, autoplay) {
   pg.pars.forEach((p, k) => { const el = host.querySelector('[id="' + CSS.escape(p.frag) + '"]');
     if (el) { el.dataset.par = k; el.onclick = () => playFrom(k); } });
   host.scrollTop = 0;
-  $('lr-pg').textContent = (pi + 1) + ' / ' + bk.pages.length;
-  $('lr-bookbar').style.width = ((pi + 1) / bk.pages.length * 100) + '%';
-  $('lr-prev').disabled = pi === 0; $('lr-next').disabled = pi === bk.pages.length - 1;
+  addCoverPlay(host);
+  $('lr-pg').textContent = pi > bk.end ? 'この本について / About this book' : (pi + 1) + ' / ' + (bk.end + 1);
+  $('lr-bookbar').style.width = (Math.min(pi, bk.end) + 1) / (bk.end + 1) * 100 + '%';
+  $('lr-prev').disabled = $('lr-sidep').disabled = pi === 0; $('lr-next').disabled = $('lr-siden').disabled = pi === bk.pages.length - 1;
   if (LR.vcSync) LR.vcSync(true);
-  if (sess) sess.pages.add(pi);
+  if (sess && pi <= bk.end) sess.pages.add(pi);
   pg.pars.forEach(p => url(p.src).catch(() => {}));   // 音を さきに よみこむ（▶ を おした しゅんかんに 再生できるように）
   saveSpot();
   const nx = bk.pages[pi + 1];
   if (nx) (nx.html.match(/data-src="([^"]+)"/g) || []).forEach(m => url(m.slice(10, -1)).catch(() => {}));
-  if (keep && pg.pars.length) playFrom(0);
+  if (keep && pg.pars.length && pi <= bk.end) playFrom(0);
+}
+// 表紙の絵の上に、大きな「よむ」を出す（読みはじめたら消える）
+function addCoverPlay(host) {
+  const im = pi === 0 && !rec.vc && bk.pages[0].pars.length && host.querySelector('figure img');
+  V.classList.toggle('atcover', !!im && !playing);
+  if (!im) return;
+  const f = im.closest('figure'), b = document.createElement('button');
+  f.classList.add('lr-cov'); b.type = 'button'; b.className = 'lr-covplay'; b.setAttribute('aria-label', 'よむ');
+  b.innerHTML = '<span class="ic">▶</span>よむ'; b.onclick = () => playFrom(0); f.appendChild(b);
 }
 function mark(k) {
   V.querySelectorAll('.mo-active').forEach(e => e.classList.remove('mo-active'));
@@ -5200,7 +5238,7 @@ function soundHint() {
 }
 function pause() { seq++; loading = false; au.pause(); setPlaying(false); }
 function setPlaying(on) {
-  playing = on; $('lr-playic').textContent = on ? '❚❚' : '▶'; $('lr-playtx').textContent = on ? 'とめる' : 'よむ';
+  playing = on; if (on) V.classList.remove('atcover'); $('lr-playic').textContent = on ? '❚❚' : '▶'; $('lr-playtx').textContent = on ? 'とめる' : 'よむ';
   $('lr-play').setAttribute('aria-label', on ? 'とめる' : 'よむ');
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
   if (on && 'wakeLock' in navigator && !wake) navigator.wakeLock.request('screen').then(w => { wake = w; w.onrelease = () => wake = null; }).catch(() => {});
@@ -5213,7 +5251,8 @@ function tick() {
   const pars = bk.pages[pi].pars, p = pars[qi]; if (!p || au.dataset.src !== p.src) return;
   if (now >= p.e - 0.03 || au.ended) {
     if (qi + 1 < pars.length) playFrom(qi + 1);
-    else if (pi + 1 < bk.pages.length) showPage(pi + 1, true);
+    else if (pi < bk.end) showPage(pi + 1, true);
+    else if (pi > bk.end) { pause(); mark(-1); }   // 「本の情報」のページ
     else if (rec && rec.vc) { pause(); mark(-1); toast('🎉 さいごまで 聞きました。気づいたことは「📝 気づいたことを送る」から。完了報告はボランティアフォームから。'); }
     else { pause(); mark(-1); if (sess) sess.finished = true;
       toast('🎉 さいごまで よみました！ かんそうを おしえてね', () => LR.openFeedback({ kind: 'よかった', book: LR.lastBook, done: true }));
@@ -5233,6 +5272,7 @@ function step(d) {
 }
 $('lr-play').onclick = () => playing ? pause() : playFrom(qi < 0 ? 0 : qi);
 $('lr-sprev').onclick = () => step(-1); $('lr-snext').onclick = () => step(1);
+$('lr-sidep').onclick = () => $('lr-prev').click(); $('lr-siden').onclick = () => $('lr-next').click();
 $('lr-prev').onclick = () => showPage(pi - 1, playing); $('lr-next').onclick = () => showPage(pi + 1, playing);
 let sx = null, sy = null;
 $('lr-page').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
@@ -5257,7 +5297,7 @@ if ('mediaSession' in navigator) safe(() => { const ms = navigator.mediaSession;
 let spotT;
 function saveSpot() { if (!rec || !bk) return; if (rec.vc) { rec.last = pi; return; }   // 音声の確認の本は本だなに入れない
   clearTimeout(spotT);
-  const r = rec, at = pi, total = bk.pages.length;
+  const r = rec, at = Math.min(pi, bk.end), total = bk.end + 1;
   spotT = setTimeout(() => { r.last = at; r.maxPage = Math.max(r.maxPage || 0, at); r.total = total; r.readAt = Date.now(); DB.put(r).catch(() => {}); }, 300); }
 
 // ── 画面の切りかえ ──
@@ -5274,7 +5314,7 @@ async function openRec(r) {
     await needZip();
     Object.values(urls).forEach(pr => pr.then(URL.revokeObjectURL).catch(() => {})); urls = {}; ready = {}; au.removeAttribute('src'); delete au.dataset.src;
     if (sess) sessEnd();   // 前の本の記録を先に閉じる
-    bk = await parseEpub(r.blob); rec = r;
+    ordFix(r); bk = await parseEpub(r.blob, !!r.vc); rec = r;
     // 2026-12-21：音声の確認（ボランティア）の本は、読書ログ（利用の数）に入れない
     sess = r.vc ? null : { bookId: r.id, pages: new Set(), listened: 0, finished: false, mode: LR.token() ? 'reader' : 'try' };
     if (!r.vc) { LR.lastBook = { id: r.id, title: r.title };
@@ -5292,7 +5332,7 @@ async function openRec(r) {
     toast('この本は ひらけませんでした。もういちど おしてね。');
   } finally { busy(false); }
 }
-function closeBook() { const wasVc = rec && rec.vc; pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading', 'vc', 'vcdock'); document.body.classList.remove('vc-docked'); V.style.top = V.style.height = V.style.bottom = '';
+function closeBook() { const wasVc = rec && rec.vc; pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading', 'vc', 'vcdock', 'atcover'); document.body.classList.remove('vc-docked'); V.style.top = V.style.height = V.style.bottom = '';
   $('lr-hd').innerHTML = '📚 <ruby>本<rt>ほん</rt></ruby>だな <span class="lr-en">My bookshelf</span>'; renderShelf();
   if (wasVc && LR.vcHome) setTimeout(LR.vcHome, 60); }   // 音声の確認：本を閉じたら、確認のはじめの画面へ
 window.addEventListener('popstate', () => {
@@ -5361,7 +5401,7 @@ LR.download = async function (book) {
 };
 
 async function renderShelf() {
-  const all = (await DB.all().catch(() => [])).sort((a, b) => (b.readAt || 0) - (a.readAt || 0)), L = $('lr-list');
+  const all = (await DB.all().catch(() => [])).map(ordFix).sort((a, b) => (b.readAt || 0) - (a.readAt || 0)), L = $('lr-list');
   if (!all.length) { L.innerHTML = '<p class="lr-note" style="font-size:16px">まだ <ruby>本<rt>ほん</rt></ruby>が ありません。<ruby>図書館<rt>としょかん</rt></ruby>で「▶ よむ」を おしてね。<br><span class="lr-en">No books yet. Tap “▶ Read” in the library.</span></p>'; return; }
   L.innerHTML = '';
   const total = all.reduce((s, r) => s + recSize(r), 0);
