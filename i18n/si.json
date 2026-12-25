@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "si",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ පහසු ජපන් භාෂාව",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "මෙම මෙනුවෙන් ඕනෑම වේලාවක පුස්තකාලයෙන් ඉවත් විය හැකිය. එවිට ඔබගේ නම, ඊමේල් ලිපිනය සහ අනෙක් සාමාජික තොරතුරු මකා දමනු ලැබේ.",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "පුස්තකාලය වැඩිදියුණු කිරීමට, කිසිවෙකු හඳුනාගත නොහැකි වාර්තා පමණක් තබා ගනිමු; උදා: ප්‍රාන්තය, වයස් කාණ්ඩය, කියවූ පොත් ගණන.",
   "Chinese": "චීන",
-  "China": "චීනය"
+  "China": "චීනය",
+  "About this book": "මෙම පොත ගැන",
+  "How the story begins": "කතාවේ ආරම්භය",
+  "Listen on YouTube": "YouTube හි සවන් දෙන්න",
+  "More books": "තවත් පොත්",
+  "See all books": "සියලු පොත් බලන්න",
+  "Which language do you want to read?": "ඔබ කියවන්න කැමති කුමන භාෂාවෙන්ද?"
  }
 }

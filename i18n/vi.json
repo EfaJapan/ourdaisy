@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "vi",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ Tiếng Nhật dễ",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "Bạn có thể rời thư viện bất cứ lúc nào từ menu này. Khi đó, tên, địa chỉ email và các thông tin thành viên khác của bạn sẽ bị xóa.",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "Chúng tôi chỉ giữ lại các ghi chép ẩn danh, như tỉnh, độ tuổi và số sách đã đọc, để cải thiện thư viện.",
   "Chinese": "Tiếng Trung",
-  "China": "Trung Quốc"
+  "China": "Trung Quốc",
+  "About this book": "Về cuốn sách này",
+  "How the story begins": "Phần mở đầu",
+  "Listen on YouTube": "Nghe trên YouTube",
+  "More books": "Các sách khác",
+  "See all books": "Xem tất cả sách",
+  "Which language do you want to read?": "Bạn muốn đọc bằng tiếng nào?"
  }
 }

@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "km",
   "reviewed": false,
-  "strings": 427
+  "strings": 433
  },
  "t": {
   "+ Easy Japanese": "+ ភាសាជប៉ុនងាយៗ",
@@ -431,6 +431,12 @@
   "You can leave the library at any time from this menu. Your name, email address and other member information will then be deleted.": "អ្នកអាចចាកចេញពីបណ្ណាល័យបានគ្រប់ពេល ពីម៉ឺនុយនេះ។ បន្ទាប់មក ឈ្មោះ អាសយដ្ឋានអ៊ីមែល និងព័ត៌មានសមាជិកផ្សេងទៀតរបស់អ្នក នឹងត្រូវលុប។",
   "We keep only anonymous records, such as prefecture, age group and number of books read, to improve the library.": "យើងរក្សាទុកតែកំណត់ត្រាដែលមិនបង្ហាញអត្តសញ្ញាណ ដូចជាខេត្ត ក្រុមអាយុ និងចំនួនសៀវភៅដែលបានអាន ដើម្បីកែលម្អបណ្ណាល័យ។",
   "Chinese": "ភាសាចិន",
-  "China": "ចិន"
+  "China": "ចិន",
+  "About this book": "អំពីសៀវភៅនេះ",
+  "How the story begins": "ការចាប់ផ្ដើមនៃរឿង",
+  "Listen on YouTube": "ស្ដាប់នៅ YouTube",
+  "More books": "សៀវភៅផ្សេងទៀត",
+  "See all books": "មើលសៀវភៅទាំងអស់",
+  "Which language do you want to read?": "តើអ្នកចង់អានជាភាសាអ្វី?"
  }
 }

@@ -4,12 +4,20 @@
   python3 tools/build_pages.py [--tsv 一覧のファイル] [--force]
 
 つくるもの
-  books/index.html            本の一覧（言語ごと）
+  books/index.html            本の一覧の入口（ことばを えらぶ・あたらしい本）
   books/<言語>/index.html     言語ごとの本の一覧（ne・vi など。本が1冊もない言語はつくらない）
   books/BOOK-xxx/index.html   1冊ごとのページ
   books/img/BOOK-xxx.jpg      表紙（一覧の画像を小さくしたもの）
   sitemap.xml                 サイト地図（中身が変わったページだけ lastmod が新しくなる）
   tools/pages_state.json      前回の中身の控え（変わったページを見分けるため）
+
+読むもの
+  tools/book_easy.tsv         題（ふりがなつき）と、やさしい日本語の紹介。「漢字(かんじ)」と書く。
+                              本が増えたら1行足す（番号・題・紹介をタブで区切る）。無い本は、一覧の題と紹介をそのまま出す
+  tools/book_videos.json      動画（YouTube）のある本
+
+画面の決まり（図書館のトップと同じ）：やさしい日本語（ふりがなつき）＋英語をならべて書く。英語は i18n/od-i18n.js が、
+えらんだ ことばに入れ替える。だから T() の英語は i18n/*.json にある文と一字一句同じにする（無い文は、そこに13言語ぶん足す）。
 
 本の中身・読み上げの音声は出さない。出すのは、図書館GAS の一覧（action=tsv。通行証なしで読める範囲）にあるものだけ。
 毎日 .github/workflows/book-pages.yml が動かす。一覧から外れた本のページは消える。
@@ -53,8 +61,9 @@ LANGS = [
     ('Hindi', 'hi', 'hi', 'ヒンディー語', '', 'हिन्दी', 'Hindi'),
     ('Chinese', 'zh', 'zh-Hans', '中国語', '簡体字', '中文', 'Chinese'),
 ]
-AGES = {'A1': ('就学前（3〜5歳）', '3-5'), 'A2': ('小学1・2年生', '6-8'), 'A3': ('小学3・4年生', '8-10'),
-        'A4': ('小学5・6年生', '10-12'), 'A5': ('中学生以上', '12-'), 'A6': ('だれでも', '')}
+AGES = {'A1': ('小学校(しょうがっこう)に 入(はい)る前(まえ)', '3-5', 'Preschool', '🐣'), 'A2': ('小学(しょうがく)1・2年生(ねんせい)', '6-8', 'Grades 1-2', '🌱'),
+        'A3': ('小学(しょうがく)3・4年生(ねんせい)', '8-10', 'Grades 3-4', '🌷'), 'A4': ('小学(しょうがく)5・6年生(ねんせい)', '10-12', 'Grades 5-6', '🌳'),
+        'A5': ('中学生(ちゅうがくせい)から', '12-', 'Junior High+', '🚀'), 'A6': ('だれでも', '', 'All Ages', '🌈')}
 NOT_PICTURE_BOOK = {'History & Society', 'Learning & Education', 'Language Learning'}
 
 esc = lambda s: html.escape(str(s or ''), quote=True)
@@ -148,52 +157,129 @@ def covers(books, state):
 
 
 CSS = '''
+:root{--efa-blue:#0065A4;--efa-dark:#004070;--efa-light:#E6F2FA;--efa-accent:#F39800;--cream:#F7FBFF;--text:#1A2E45;--text-lt:#546E7A;--border:#B8D9F0;--shadow:0 2px 10px rgba(0,64,112,.09);--shadow-lg:0 6px 28px rgba(0,64,112,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Noto Sans JP",Meiryo,sans-serif;background:#F7FBFF;color:#1A2E45;line-height:1.8;font-size:16px}
-a{color:#0065A4}
-.top{background:#004070}.top a{display:block;max-width:980px;margin:0 auto;padding:12px 18px;color:#fff;font-weight:700;text-decoration:none}
-.top small{display:block;font-size:13px;font-weight:400}
-main{max-width:980px;margin:0 auto;padding:14px 18px 48px}
-.crumb{font-size:14px;margin-bottom:14px}.crumb span{color:#546E7A}
-h1{font-size:clamp(23px,5vw,32px);line-height:1.45;color:#004070}
-h1 .o,h1 .j{display:block}h1 .j{font-size:.72em}
-h2{font-size:20px;color:#004070;margin:36px 0 10px;line-height:1.5}
-p+p{margin-top:10px}
-.en{font-size:14px;color:#546E7A}
-.book{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}
-.cover{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(0,64,112,.16);background:#fff}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;list-style:none}
-.tags li{background:#E6F2FA;color:#004070;border-radius:8px;padding:3px 10px;font-size:14px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
-.btn{display:inline-block;border-radius:14px;padding:12px 22px;font-weight:700;font-size:17px;line-height:1.4;text-decoration:none;border:2px solid #0065A4;color:#0065A4;background:#fff}
-.btn.main{background:#0065A4;color:#fff}.btn small{display:block;font-size:13px;font-weight:400}
-.btn:focus-visible,a:focus-visible{outline:3px solid #F39800;outline-offset:2px}
-.open{background:#fff;border:1px solid #B8D9F0;border-radius:12px;padding:14px 16px;font-size:17px}
-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;font-size:15px}dt{color:#546E7A}
-.list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px}
-.list a{display:block;text-decoration:none;color:inherit}
-.list img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;border-radius:10px;border:1px solid #D8E8F3}
-.list b{display:block;line-height:1.5;margin-top:6px;color:#004070}.list span{display:block;font-size:14px;color:#546E7A;line-height:1.5}
-.langs{list-style:none;display:flex;flex-wrap:wrap;gap:10px}.langs a{display:block;background:#fff;border:2px solid #B8D9F0;border-radius:12px;padding:7px 14px;text-decoration:none;font-weight:700}
-.langs small{font-weight:400;color:#546E7A}
-ul.dots{padding-left:1.3em}
-footer{background:#004070;color:#fff;padding:22px 18px;font-size:14px;text-align:center}footer a{color:#fff}
-@media(max-width:680px){.book{grid-template-columns:1fr}.book .cover{max-width:220px;display:block;margin:0 auto}.cta .btn{width:100%;text-align:center}}
+body{font-family:"M PLUS Rounded 1c","Nunito","Hiragino Maru Gothic ProN","BIZ UDPGothic",Meiryo,sans-serif;background:var(--cream);color:var(--text);line-height:1.9;font-size:17px;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--efa-blue)}img{max-width:100%}
+a:focus-visible,summary:focus-visible{outline:4px solid var(--efa-accent);outline-offset:3px}
+ruby{ruby-align:center}rt{font-size:.52em;color:var(--efa-blue);font-weight:700}
+.en{display:block;font-family:"OD I18N","Nunito",sans-serif;font-size:.8em;color:var(--text-lt);font-weight:400;line-height:1.6;word-break:normal}
+.adult,[data-od-skip] [lang],[data-od-skip][lang]{word-break:normal}
+.site-header{background:var(--efa-dark);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:300;box-shadow:0 2px 14px rgba(0,0,0,.28)}
+.header-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.header-brand img{height:40px;width:40px}
+.header-brand b{display:block;font-size:14px;line-height:1.3;color:var(--efa-accent);font-weight:800}
+.header-brand span span{display:block;font:400 11px/1.3 "Nunito",sans-serif;color:rgba(255,255,255,.8)}
+.header-controls{flex:none}
+.site-header .header-controls .od-lang-btn{min-height:44px;font-size:14px}.site-header .od-lang-btn .od-lang-name{display:inline}
+.hero{background:linear-gradient(160deg,var(--efa-dark),var(--efa-blue));color:#fff;text-align:center;padding:30px 18px 0;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%}
+.hero::before{top:-60px;right:-60px;width:260px;height:260px;background:rgba(255,255,255,.06)}
+.hero::after{bottom:30px;left:-40px;width:160px;height:160px;background:rgba(243,152,0,.14)}
+.hero>*{position:relative;z-index:1}
+.hero rt{color:#CFE8F8}.hero .en{color:rgba(255,255,255,.88)}
+.badge{display:inline-block;background:var(--efa-accent);color:#fff;font:800 13px/1.6 "Nunito",sans-serif;letter-spacing:.06em;padding:4px 16px;border-radius:20px;box-shadow:0 3px 10px rgba(243,152,0,.4);margin-bottom:14px}
+.hero h1{font-family:"Kaisei Decol","M PLUS Rounded 1c",serif;font-size:clamp(29px,7.6vw,52px);line-height:1.55;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero h1 em{font-style:normal;color:#FFB83D}.hero h1 .od-add{display:block;font-family:"OD I18N","Nunito",sans-serif;font-size:.5em}
+.hero .lead{font-weight:700;margin:8px auto 20px;max-width:680px;text-wrap:balance}
+.hero .native{font-family:inherit;font-size:clamp(34px,9vw,58px);font-weight:800;line-height:1.6;display:block}
+.illust{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:20px 20px 0 0;box-shadow:0 -4px 32px rgba(0,0,0,.25)}
+.wave{display:block;width:calc(100% + 36px);margin:-2px -18px -1px;height:34px;max-width:none}
+.fan{display:flex;justify-content:center;align-items:flex-end;height:150px;margin-top:4px}
+.fan img{width:104px;height:130px;object-fit:cover;object-position:top;border-radius:12px;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.3);margin:0 -7px}
+.fan img:nth-child(odd){transform:rotate(-5deg)}.fan img:nth-child(even){transform:rotate(4deg) translateY(-8px)}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 56px}
+.crumb{font-size:14px;line-height:2;margin-bottom:12px}.crumb a{display:inline-block;padding:4px 0}
+h2{font-size:clamp(21px,5vw,27px);font-weight:800;color:var(--efa-dark);line-height:1.6;text-align:center;margin:44px 0 18px}
+h2 .en{font-size:.58em}
+.tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tiles a{display:flex;flex-direction:column;align-items:center;height:100%;background:#fff;border:3px solid var(--border);border-radius:24px;padding:14px 8px 12px;text-decoration:none;color:var(--text);text-align:center;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.tiles a:hover,.list a:hover{transform:translateY(-4px);border-color:var(--efa-accent)}
+.tiles .pics{display:flex;justify-content:center;height:84px;margin-bottom:6px}
+.tiles .pics img{width:62px;height:78px;object-fit:cover;object-position:top;border-radius:8px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,64,112,.25);margin:0 -7px}
+.tiles .pics img:first-child{transform:rotate(-6deg)}.tiles .pics img:last-child{transform:rotate(6deg)}.tiles .pics img:nth-child(2){z-index:1}
+.tiles b{font-size:clamp(17px,4.8vw,22px);line-height:1.7;color:var(--efa-dark)}.tiles span{font-size:14px;line-height:1.8;color:var(--text-lt)}
+.tiles i{font-style:normal;font-weight:800;font-size:13px;background:#FFF3DC;color:#8A4B00;border-radius:14px;padding:3px 12px;margin-top:auto}
+.list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.list a{display:flex;flex-direction:column;height:100%;background:#fff;border:3px solid transparent;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:var(--text);transition:transform .15s,border-color .15s}
+.list img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff}
+.list b{display:block;font-size:16px;line-height:1.75;padding:8px 12px 0;color:var(--efa-dark)}
+.list span{display:block;font-size:14px;line-height:1.7;color:var(--text-lt);padding:2px 12px 8px}
+.list i{align-self:flex-start;font-style:normal;font-weight:700;font-size:12px;line-height:1.9;background:var(--efa-light);color:var(--efa-dark);border-radius:12px;padding:3px 10px;margin:auto 12px 12px;max-width:calc(100% - 24px)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
+.btn{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:68px;border-radius:24px;padding:10px 28px;font-weight:800;font-size:19px;line-height:1.7;text-align:center;text-decoration:none;border:3px solid var(--efa-blue);color:var(--efa-blue);background:#fff;box-shadow:var(--shadow)}
+.btn .en{font-size:.72em;color:inherit}
+.btn.main{background:var(--efa-accent);border-color:var(--efa-accent);color:#3A2000;font-size:23px;box-shadow:0 6px 18px rgba(243,152,0,.4)}
+.btn.main rt{color:#3A2000}
+.btn:hover{filter:brightness(1.04);transform:translateY(-2px)}
+.points{list-style:none;display:grid;gap:14px}
+.points li{background:#fff;border-radius:24px;padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 14px;align-items:center;font-weight:700}
+.points .ic{font-size:40px;line-height:1.2;text-align:center}
+.sheet{background:#fff;border-radius:28px;box-shadow:var(--shadow-lg);padding:20px 18px 22px}
+.cover{display:block;width:100%;max-width:250px;height:auto;margin:0 auto 16px;border-radius:18px;box-shadow:var(--shadow-lg)}
+.sheet h1{font-size:clamp(25px,6.4vw,36px);line-height:1.7;color:var(--efa-dark);text-align:center}
+.sheet h1 span{display:block}.sheet h1 .j{font-size:.72em;color:var(--efa-blue)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 14px}
+.tags li{background:var(--efa-light);color:var(--efa-dark);border-radius:18px;padding:3px 14px;font-size:14px;font-weight:700}
+.tags .en{display:inline;font-size:.86em;margin-left:.4em}
+.intro{font-size:19px;line-height:2.1;font-weight:700}
+.sheet .btn{width:100%}
+.open{position:relative;background:#FFF9EC;border:3px solid #FFD98E;border-radius:24px;padding:16px 20px;font-size:20px;line-height:2}
+.vers{list-style:none;display:grid;gap:12px}
+.vers li{background:#fff;border:3px solid var(--border);border-radius:20px;padding:12px 18px;font-weight:700}
+.adult{background:#fff;border:2px solid var(--border);border-radius:20px;padding:4px 18px;margin-top:44px;font-size:15px}
+.adult summary{cursor:pointer;font-weight:700;color:var(--efa-dark);padding:12px 0;min-height:44px}.adult summary .en{display:inline;margin-left:.5em}
+.adult p,.adult dl,.adult ul{margin-bottom:14px}.adult ul{padding-left:1.4em}
+.adult dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px}.adult dt{color:var(--text-lt)}
+.more{text-align:center;margin-top:22px;font-weight:700}
+footer{background:var(--efa-dark);color:#fff;padding:26px 18px 30px;font-size:14px;text-align:center}footer a{color:#fff;display:inline-block;padding:6px 8px}footer rt{color:#CFE8F8}
+@media(min-width:680px){
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.points,.vers{grid-template-columns:repeat(2,minmax(0,1fr))}.vers.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sheet{display:grid;grid-template-columns:290px minmax(0,1fr);gap:34px;padding:32px;align-items:start}.cover{max-width:none;margin:0}
+.sheet h1{text-align:left}.tags{justify-content:flex-start}.fan{height:180px}.fan img{width:128px;height:160px}.wave{height:60px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 '''.strip()
 
 
-def page(path, title, desc, body, crumbs, ld, image='', lang_alt=''):
-    """crumbs: [(名前, 図書館の頭からの道)]。最後が今のページ"""
+RB = re.compile(r'([一-龯々]+)\(([ぁ-んー]+)\)')
+
+
+def ruby(s):
+    """「漢字(かんじ)」を、ふりがなつきの HTML にする"""
+    return RB.sub(r'<ruby>\1<rt>\2</rt></ruby>', esc(s))
+
+
+def plain(s):
+    return RB.sub(r'\1', s)
+
+
+def T(ja, en, tag='span'):
+    """やさしい日本語＋英語（英語は od-i18n.js が、えらんだ ことばに入れ替える）"""
+    return '<%s class="ja">%s</%s><span class="en">%s</span>' % (tag, ruby(ja), tag, html.escape(en, quote=False))
+
+
+WAVE = '<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C200 0 400 0 600 24S1000 56 1200 20V60Z" fill="#F7FBFF"/></svg>'
+FREE = 'This library is completely free. No payment needed!'
+LIGHT = 'Text lights up as it is read. Change speed and colors.'
+NOAPP = 'No app needed. Just tap “▶ Read” on your phone or tablet.'
+BOTH = 'Reading in both languages helps children keep their family language while learning Japanese.'
+VERS = {'MT': ('👂', '%sだけ', 'Mother tongue only'), 'EJ': ('🌱', '%s ＋ やさしい 日本語(にほんご)', '+ Easy Japanese'), 'SJ': ('📖', '%s ＋ 日本語(にほんご)', '+ Japanese')}
+
+
+def page(path, title, desc, body, crumbs, ld, image='', hero='', lang=''):
+    """crumbs: [(名前, 図書館の頭からの道)]。最後が今のページ。lang: その本のことば（日本語の端末では、はじめにこのことばをならべる）"""
     up = '../' * path.count('/')
     url = SITE + path
     img = SITE + (image or 'icons/og-image.jpg')
     bc = {'@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (n, p) in enumerate(crumbs)]}
+        {'@type': 'ListItem', 'position': i + 1, 'name': plain(n), 'item': SITE + p} for i, (n, p) in enumerate(crumbs)]}
     data = json.dumps({'@context': 'https://schema.org', '@graph': ld + [bc]}, ensure_ascii=False).replace('<', '\\u003c')
-    nav = ' › '.join('<span aria-current="page">%s</span>' % esc(n) if i == len(crumbs) - 1 else '<a href="%s">%s</a>' % (up + p, esc(n))
+    nav = ' › '.join('<span aria-current="page">%s</span>' % ruby(n) if i == len(crumbs) - 1 else '<a href="%s">%s%s</a>' % (up + p, '' if i else '🏠 ', ruby(n))
                      for i, (n, p) in enumerate(crumbs))
     return f'''<!DOCTYPE html>
-<html lang="ja">
+<html lang="ja"{' data-od-page="%s"' % lang if lang else ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -210,19 +296,26 @@ def page(path, title, desc, body, crumbs, ld, image='', lang_alt=''):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#004070">
 <link rel="icon" type="image/png" href="{up}favicon.png">
-<link rel="stylesheet" href="{up}books/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&amp;family=Nunito:wght@400;700;800&amp;family=Kaisei+Decol:wght@700&amp;display=swap">
+<link rel="stylesheet" href="{up}books/style.css?v={CSS_V}">
 <script type="application/ld+json">{data}</script>
+<script src="{up}i18n/od-i18n.js?v=1_3_1" defer></script>
 </head>
 <body>
-<header class="top"><a href="{up}">OurDAISY 多言語デジタル絵本図書館<small>母語とやさしい日本語で読む、音声つきの無料の電子図書館</small></a></header>
-<main>
-<nav class="crumb" aria-label="いまの場所">{nav}</nav>
+<header class="site-header"><a class="header-brand" href="{up}"><img src="{up}icons/efa-logo.png" width="40" height="40" alt="エファジャパン"><span data-od-skip><b>EFA OURDAISY</b><span>Multimedia Daisy Library</span></span></a><div class="header-controls"></div></header>
+{hero}<main>
+<nav class="crumb" aria-label="いまの場所" data-od-skip>{nav}</nav>
 {body}
 </main>
-<footer><p>運営：<a href="https://www.efa-japan.org/">認定NPO法人エファジャパン</a></p><p><a href="{up}">図書館のトップ</a> ／ <a href="{up}books/">本の一覧</a> ／ <a href="https://efajapan.github.io/ourdaisy-studio/">本づくりのボランティア</a></p></footer>
+<footer><p><a href="{up}">{ruby('図書館(としょかん)の トップ')}</a><a href="{up}books/">{ruby('本(ほん)を さがす')}</a><a href="https://efajapan.github.io/ourdaisy-studio/">{ruby('本(ほん)づくりの ボランティア')}</a></p><p data-od-skip>運営：<a href="https://www.efa-japan.org/">認定NPO法人エファジャパン</a></p></footer>
 </body>
 </html>
 '''
+
+
+CSS_V = hashlib.sha256(CSS.encode()).hexdigest()[:8]
 
 
 def cut(s, n):
@@ -233,53 +326,77 @@ def lname(l):
     return l[3] + ('（%s）' % l[4] if l[4] else '')
 
 
+def lruby(l):
+    """ことばの名前（ふりがなつきの書き方）"""
+    return '中国語(ちゅうごくご)' if l[1] == 'zh' else l[3].replace('語', '語(ご)')
+
+
+def pic(b, up, alt=''):
+    return '<img loading="lazy" src="%s" alt="%s" width="%d" height="%d">' % (up + b['img'], esc(alt), b['w'], b['h']) if b['img'] else ''
+
+
 def card(b, up, show_lang=False):
-    img = '<img loading="lazy" src="%s" alt="" width="%d" height="%d">' % (up + b['img'], b['w'], b['h']) if b['img'] else ''
-    age = b['age'][0] if b['age'] else ''
-    return '<li><a href="%sbooks/%s/">%s<b>%s</b><span lang="%s">%s</span><span>%s</span></a></li>' % (
-        up, b['id'], img, esc(b['jp']), b['lang'][2], esc(b['title']), esc(b['lang'][3] if show_lang else age))
+    tag = '<i>%s</i>' % (ruby(lruby(b['lang'])) if show_lang else ruby('%s %s' % (b['age'][3], b['age'][0]))) if show_lang or b['age'] else ''
+    return '<li><a href="%sbooks/%s/" data-od-skip>%s<b>%s</b><span lang="%s">%s</span>%s</a></li>' % (
+        up, b['id'], pic(b, up), ruby(b['jpr']), b['lang'][2], esc(b['title']), tag)
 
 
-def book_page(b, same, words, video):
+def enter(up, q):
+    """図書館への入口のボタン2つ"""
+    return f'''<div class="cta"><a class="btn main" href="{up}?{q}from=page">{T('🚀 図書館(としょかん)に 入(はい)る', 'Log in to the library')}</a><a class="btn" href="{up}?{q}from=page&amp;register">{T('✏️ はじめての人(ひと)は とうろく', 'Register here')}</a></div>'''
+
+
+def points(*rows):
+    return '<ul class="points">%s</ul>' % ''.join('<li><span class="ic" aria-hidden="true">%s</span><div>%s</div></li>' % (i, T(j, e)) for i, j, e in rows)
+
+
+P_LIGHT = ('✨', '声(こえ)に あわせて、文字(もじ)が 光(ひか)ります。', LIGHT)
+P_BOTH = ('💬', '家族(かぞく)の ことばと 日本語(にほんご)。両方(りょうほう)で 読(よ)めます。', BOTH)
+P_FREE = ('🎁', 'お金(かね)は いりません。ぜんぶ 無料(むりょう)です。', FREE)
+P_APP = ('📱', 'アプリは いりません。スマホや タブレットで 読(よ)めます。', NOAPP)
+
+
+def book_page(b, same, video):
     l = b['lang']
     up = '../../'
     path = 'books/%s/' % b['id']
-    ver_txt = {'MT': '%sだけ' % l[3], 'EJ': '%s＋やさしい日本語（ふりがなつき）' % l[3], 'SJ': '%s＋日本語' % l[3]}
     opens = next(v for v in ('EJ', 'SJ', 'MT') if v in b['vers'])
     read = '%s?book=%s-%s&amp;from=page' % (up, b['id'], opens)
     names = '%s（%s）' % (b['jp'], b['title']) if b['jp'] != b['title'] else b['jp']
     title = '%s｜%sの%s・日本語つき・音声つき・無料 OurDAISY' % (names, l[3], b['kind'])
     desc = cut(b['desc'], 80) + '%sとやさしい日本語・日本語で読める、音声つきの無料の電子%s。' % (l[3], '絵本' if b['kind'] == '絵本' else '図書')
-    tags = [l[3], '音声つき', '無料'] + ([b['age'][0]] if b['age'] else []) + ([b['pages'] + 'ページ'] if b['pages'] else [])
+    tags = '<li>🌏 %s</li>' % ruby(lruby(l))
+    if b['age']:
+        tags += '<li>%s %s</li>' % (b['age'][3], T(b['age'][0], b['age'][2]))
+    if b['pages']:
+        tags += '<li>📄 %sページ</li>' % b['pages']
     credit = ''.join('<dt>%s</dt><dd>%s</dd>' % (k, esc(v)) for k, v in (('文', b['author']), ('絵', b['illust']), ('出版', b['pub'])) if v)
     img = '<img class="cover" src="%s" width="%d" height="%d" alt="%s">' % (up + b['img'], b['w'], b['h'], esc('『%s』の表紙' % b['jp'])) if b['img'] else ''
-    w = lambda k: words.get(k, '')
-    native = ''
-    if w('Text highlights in sync with the audio voice.') and w('This library is completely free. No payment needed!'):
-        native = '<p lang="%s">%s %s</p>' % (l[2], esc(w('This library is completely free. No payment needed!')), esc(w('Text highlights in sync with the audio voice.')))
-    main_small = '<small lang="%s">%s</small>' % (l[2], esc(w('Read'))) if w('Read') else ''
-    vid = '<a class="btn" href="%s" rel="noopener">動画で聞く<small>YouTube</small></a>' % esc(video) if video else ''
-    others = ''.join(card(x, up) for x in same)
+    vid = '<a class="btn" href="%s" rel="noopener">%s</a>' % (esc(video), T('🎬 動画(どうが)で 聞(き)く', 'Listen on YouTube')) if video else ''
+    intro = '<p class="intro" data-od-skip>%s</p>' % ruby(b['easy']) if b['easy'] else '<p data-od-skip>%s</p>' % esc(b['desc'])
     body = f'''<article>
-<div class="book">
+<div class="sheet">
 <div>{img}</div>
 <div>
-<h1><span class="o" lang="{l[2]}">{esc(b['title'])}</span><span class="j">{esc(b['jp'])}</span></h1>
-<ul class="tags">{''.join('<li>%s</li>' % esc(t) for t in tags)}</ul>
-<p>{esc(b['desc'])}</p>
-<div class="cta"><a class="btn main" href="{read}">この本を読む{main_small}</a><a class="btn" href="{read}&amp;register">はじめての方：無料の会員登録<small>約2分・アプリは不要</small></a>{vid}</div>
-<p class="en">Free {esc(l[6])}–Japanese digital book with audio. Free registration is required to read.</p>
+<h1 data-od-skip><span class="o" lang="{l[2]}">{esc(b['title'])}</span><span class="j">{ruby(b['jpr'])}</span></h1>
+<ul class="tags">{tags}</ul>
+{intro}
+<div class="cta"><a class="btn main" href="{read}">{T('▶ この本(ほん)を 読(よ)む', 'Read')}</a><a class="btn" href="{read}&amp;register">{T('✏️ はじめての人(ひと)は とうろく', 'Register here')}</a>{vid}</div>
 </div>
 </div>
-''' + (f'''<h2>はじまりの文（{esc(l[3])}）</h2>
-<p class="open" lang="{l[2]}">{esc(b['opening'])}</p>
-''' if b['opening'] else '') + f'''<h2>この本の読みかた</h2>
-<ul class="dots">{''.join('<li>%s</li>' % esc(ver_txt[v]) for v in b['vers'])}</ul>
-<p>声に合わせて文が光るので、文字を読むのがむずかしい子どもも、家族といっしょに楽しめます。スマートフォン・タブレット・パソコンの画面で、そのまま読めます。</p>
-{native}
-<h2>この本について</h2>
+''' + (f'''<h2>{T('📖 お話(はなし)の はじまり', 'How the story begins')}</h2>
+<p class="open" lang="{l[2]}" data-od-skip>{esc(b['opening'])}</p>
+''' if b['opening'] else '') + f'''<h2>{T('👀 読(よ)みかたを えらべます', 'Each book comes in three versions: mother tongue only, mother tongue + easy Japanese, and mother tongue + Japanese.' if len(b['vers']) == 3 else 'Read together as a family')}</h2>
+<ul class="vers v{len(b['vers'])}">{''.join('<li>%s</li>' % T(VERS[v][0] + ' ' + VERS[v][1] % lruby(l), VERS[v][2]) for v in b['vers'])}</ul>
+<h2>{T('🎧 この図書館(としょかん)の いいところ', 'About OurDAISY')}</h2>
+{points(P_LIGHT, P_BOTH, P_FREE, P_APP)}
+''' + (f'''<h2>{T('📚 ' + lruby(l) + 'の ほかの本(ほん)', 'More books')}</h2>
+<ul class="list">{''.join(card(x, up) for x in same)}</ul>
+''' if same else '') + f'''<div class="cta"><a class="btn" href="{up}books/{l[1]}/">{T(lruby(l) + 'の 本(ほん)を ぜんぶ 見(み)る', 'See all books')}</a></div>
+<details class="adult"><summary>{T('おとなの方(かた)へ：この本(ほん)について', 'About this book')}</summary>
+<div data-od-skip><p>{esc(b['desc'])}</p>
 <dl><dt>ことば</dt><dd>{esc(lname(l))}・日本語</dd>{credit}<dt>日本語訳・音声</dt><dd>エファジャパン（声は合成音声）</dd></dl>
-''' + (f'<h2>{esc(l[3])}のほかの本</h2>\n<ul class="list">{others}</ul>\n' if others else '') + f'''<p style="margin-top:18px"><a href="{up}books/{l[1]}/">{esc(l[3])}の本をぜんぶ見る</a></p>
+<p>読むには無料の会員登録（約2分）が必要です。Free {esc(l[6])}–Japanese digital book with audio. Free registration is required to read.</p></div></details>
 </article>'''
     ld = {'@type': 'Book', '@id': SITE + path, 'url': SITE + path, 'name': b['title'], 'alternateName': b['jp'], 'description': b['desc'],
           'inLanguage': [l[2], 'ja'], 'bookFormat': 'https://schema.org/EBook', 'isAccessibleForFree': True,
@@ -295,36 +412,47 @@ def book_page(b, same, words, video):
         ld['numberOfPages'] = int(b['pages'])
     if b['age'] and b['age'][1]:
         ld['typicalAgeRange'] = b['age'][1]
-    return path, page(path, title, desc, body, [('OurDAISY', ''), ('本の一覧', 'books/'), (l[3], 'books/%s/' % l[1]), (b['jp'], path)], [ld], b['img'])
+    return path, page(path, title, desc, body, [('図書館(としょかん)', ''), ('本(ほん)を さがす', 'books/'), (lruby(l), 'books/%s/' % l[1]), (b['jpr'], path)],
+                      [ld], b['img'], lang=l[1])
 
 
-def lang_links(langs, up, cur=''):
-    return '<ul class="langs">%s</ul>' % ''.join(
-        '<li><a href="%sbooks/%s/"><span lang="%s">%s</span> <small>%s・%d冊</small></a></li>' % (up, l[1], l[2], esc(l[5]), esc(l[3]), n)
-        for l, n in langs if l[1] != cur)
+def lang_tiles(langs, books, up, cur=''):
+    out = ''
+    for l, n in langs:
+        if l[1] != cur:
+            pics = ''.join(pic(b, up) for b in [b for b in books if b['lang'] is l and b['img']][-3:])
+            out += '<li><a href="%sbooks/%s/" data-od-skip><span class="pics">%s</span><b lang="%s">%s</b><span>%s</span><i>%dさつ</i></a></li>' % (
+                up, l[1], pics, l[2], esc(l[5]), ruby(lruby(l)), n)
+    return '<ul class="tiles">%s</ul>' % out
 
 
-def lang_page(l, books, langs, intro, words):
+def lang_page(l, books, langs, intro, allbooks):
     up, path, n = '../../', 'books/%s/' % l[1], len(books)
     title = '%sの絵本 %d冊｜日本語つき・音声つき・無料で読める OurDAISY（%s）' % (lname(l), n, l[5])
     desc = '%sの絵本を、やさしい日本語・日本語といっしょに無料で読めます。声に合わせて文が光る音声つきの電子絵本 %d冊。家庭、母語教室、日本語教室、学校の読み聞かせに。%s' % (lname(l), n, intro)
-    ages = [(a, [b for b in books if b['age'] and b['age'][0] == a]) for a, _ in AGES.values()]
+    groups = [(a, [b for b in books if b['age'] is a]) for a in AGES.values()]
     rest = [b for b in books if not b['age']]
-    lists = ''.join('<h2>%s（%d冊）</h2>\n<ul class="list">%s</ul>\n' % (esc(a), len(bs), ''.join(card(b, up) for b in bs))
-                    for a, bs in ages + [('そのほか', rest)] if bs)
-    reg = words.get('Welcome! Please register to read the e-books (about 2 minutes).', '')
-    body = f'''<h1>{esc(lname(l))}の絵本<span class="o" lang="{l[2]}">{esc(l[5])}</span></h1>
-<p style="margin-top:14px">{esc(l[3])}と日本語で読める、音声つきの電子絵本が {n}冊あります。どの本も、{esc(l[3])}だけ・やさしい日本語つき（ふりがなあり）・日本語つきから選べます。無料です。</p>
-<p lang="{l[2]}">{esc(intro)}</p>
-<p class="en">{n} free {esc(l[6])}–Japanese picture books with audio for children and families in Japan.</p>
-<div class="cta"><a class="btn main" href="{up}?lang={l[1]}&amp;from=page">図書館に入る<small lang="{l[2]}">{esc(l[5])}</small></a><a class="btn" href="{up}?lang={l[1]}&amp;from=page&amp;register">はじめての方：無料の会員登録<small>約2分・アプリは不要</small></a></div>
-<p lang="{l[2]}">{esc(reg)}</p>
-{lists}<h2>ほかの ことばの本</h2>
-{lang_links(langs, up, l[1])}'''
+    lists = ''.join('<h2>%s</h2>\n<ul class="list">%s</ul>\n' % (T('%s %s' % (a[3], a[0]), a[2]), ''.join(card(b, up) for b in bs)) for a, bs in groups if bs)
+    if rest:
+        lists += '<h2>%s</h2>\n<ul class="list">%s</ul>\n' % (T('📚 ほかの本(ほん)', 'More books'), ''.join(card(b, up) for b in rest))
+    fan = ''.join(pic(b, up) for b in [b for b in books if b['img']][-4:])
+    hero = f'''<section class="hero"><h1 data-od-skip><span class="native" lang="{l[2]}">{esc(l[5])}</span>{ruby(lruby(l))}の <em>{ruby('絵本(えほん)')} {n}さつ</em></h1>
+<p class="lead" lang="{l[2]}" data-od-skip>{esc(intro)}</p>
+<div class="fan" aria-hidden="true">{fan}</div>{WAVE}</section>
+'''
+    body = f'''{lists}<h2>{T('🚀 さあ、読(よ)もう！', 'Welcome! Please register to read the e-books (about 2 minutes).')}</h2>
+{enter(up, 'lang=%s&amp;' % l[1])}
+<h2>{T('🎧 この図書館(としょかん)の いいところ', 'About OurDAISY')}</h2>
+{points(P_LIGHT, P_BOTH, P_FREE, P_APP)}
+<h2>{T('🌏 ほかの ことばの 本(ほん)', 'More books')}</h2>
+{lang_tiles(langs, allbooks, up, l[1])}
+<details class="adult"><summary>{T('おとなの方(かた)へ', 'For parents, teachers and supporters')}</summary>
+<div data-od-skip><p>{esc(lname(l))}と日本語で読める、音声つきの電子絵本が {n}冊あります。どの本も、{esc(l[3])}だけ・やさしい日本語つき（ふりがなあり）・日本語つきから選べます。無料です。家庭、母語教室、日本語教室、学校の読み聞かせに使えます。</p>
+<p>{n} free {esc(l[6])}–Japanese picture books with audio for children and families in Japan.</p></div></details>'''
     ld = {'@type': 'CollectionPage', 'url': SITE + path, 'name': title, 'inLanguage': ['ja', l[2]], 'isAccessibleForFree': True,
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
               {'@type': 'ListItem', 'position': i + 1, 'url': SITE + 'books/%s/' % b['id'], 'name': b['title']} for i, b in enumerate(books)]}}
-    return path, page(path, title, desc, body, [('OurDAISY', ''), ('本の一覧', 'books/'), (l[3], path)], [ld], books[0]['img'])
+    return path, page(path, title, desc, body, [('図書館(としょかん)', ''), ('本(ほん)を さがす', 'books/'), (lruby(l), path)], [ld], books[0]['img'], hero, l[1])
 
 
 def index_page(books, langs):
@@ -332,18 +460,23 @@ def index_page(books, langs):
     title = '無料の多言語絵本 %d冊・%d言語の一覧｜母語と日本語・音声つき OurDAISY' % (n, k)
     desc = '%sなど%d言語の絵本 %d冊を、母語とやさしい日本語・日本語で無料で読めます。外国につながる子どもの母語・日本語の学び、読み聞かせに使える音声つきの電子図書館です。' % ('・'.join(l[3] for l, _ in langs[:5]), k, n)
     new = sorted(books, key=lambda b: (b['added'], b['id']), reverse=True)[:12]
-    body = f'''<h1>無料で読める多言語の絵本（{n}冊・{k}言語）</h1>
-<p style="margin-top:14px">日本でくらす外国ルーツの子ども（外国につながる子ども）と家族のための、音声つきの電子絵本です。母語だけでも、やさしい日本語や日本語といっしょにでも読めます。声に合わせて文が光ります。</p>
-<p class="en">Free multilingual picture books with audio, in {k} languages with Japanese.</p>
-<h2>ことばから選ぶ</h2>
-{lang_links(langs, up)}
-<h2>あたらしい本</h2>
+    hero = f'''<section class="hero"><div class="badge" data-od-skip>EFA OURDAISY</div>
+<h1 data-od-skip>{ruby('世界(せかい)の 言葉(ことば)で')} <em>{ruby('読(よ)もう！')}</em></h1>
+<div class="lead">{T('%dの ことば、%dさつの 絵本(えほん)。声(こえ)も 聞(き)けます。' % (k, n), 'Books available in many languages with Japanese versions.')}</div>
+<img class="illust" src="{up}icons/hero.jpg" width="1200" height="685" alt="図書館で 本や タブレットを 読む 子どもたち">{WAVE}</section>
+'''
+    body = f'''<h2>{T('🌏 どの ことばで 読(よ)む？', 'Which language do you want to read?')}</h2>
+{lang_tiles(langs, books, up)}
+<h2>{T('✨ あたらしい本(ほん)', 'New books')}</h2>
 <ul class="list">{''.join(card(b, up, True) for b in new)}</ul>
-<h2>学校・日本語教室・図書館の方へ</h2>
-<ul class="dots"><li>日本語指導の教室や母語教室で、画面に映してみんなで読めます。母語の音声があるので、その言語がわからない先生も読み聞かせに使えます。</li><li>子ども一人ひとりのメール登録がいらない「クラスID」があります。ボランティアの教室は無料です。対象や申し込みは、図書館のメニュー「学校・自治体・図書館・企業などの方へ」をご覧ください。</li></ul>
-<div class="cta"><a class="btn main" href="{up}?from=page">図書館に入る</a><a class="btn" href="{up}?from=page&amp;register">はじめての方：無料の会員登録<small>約2分・アプリは不要</small></a></div>'''
+<h2>{T('🎧 この図書館(としょかん)の いいところ', 'About OurDAISY')}</h2>
+{points(P_LIGHT, P_BOTH, P_FREE, P_APP)}
+<h2>{T('🚀 さあ、読(よ)もう！', 'Welcome! Please register to read the e-books (about 2 minutes).')}</h2>
+{enter(up, '')}
+<details class="adult" open><summary>{T('先生(せんせい)・支援(しえん)する方(かた)へ', 'For parents, teachers and supporters')}</summary>
+<ul data-od-skip><li>日本でくらす外国ルーツの子ども（外国につながる子ども）と家族のための、音声つきの多言語の電子絵本です。</li><li>日本語指導の教室や母語教室で、画面に映してみんなで読めます。母語の音声があるので、その言語がわからない先生も読み聞かせに使えます。</li><li>子ども一人ひとりのメール登録がいらない「クラスID」があります。ボランティアの教室は無料です。対象や申し込みは、図書館のメニュー「学校・自治体・図書館・企業などの方へ」をご覧ください。</li></ul></details>'''
     ld = {'@type': 'CollectionPage', 'url': SITE + path, 'name': title, 'inLanguage': 'ja', 'isAccessibleForFree': True}
-    return path, page(path, title, desc, body, [('OurDAISY', ''), ('本の一覧', path)], [ld])
+    return path, page(path, title, desc, body, [('図書館(としょかん)', ''), ('本(ほん)を さがす', path)], [ld], hero=hero)
 
 
 def main():
@@ -359,6 +492,14 @@ def main():
     now = dt.datetime.now(JST)
     videos = json.loads((ROOT / 'tools' / 'book_videos.json').read_text(encoding='utf-8'))
     video = {k: v['url'] for k, v in videos.items() if dt.datetime.fromisoformat(v['from']) <= now}
+    easy = {}
+    for ln in (ROOT / 'tools' / 'book_easy.tsv').read_text(encoding='utf-8').splitlines():
+        c = ln.split('\t')
+        if len(c) == 3:
+            easy[c[0]] = c[1:]
+    for b in books:       # 題が一覧で直されていたら、ふりがなつきの題は使わない
+        t, b['easy'] = easy.get(b['id'], ('', ''))
+        b['jpr'] = t if plain(t) == b['jp'] else b['jp']
     top = (ROOT / 'index.html').read_text(encoding='utf-8')
     langs, pages = [], []
     for l in LANGS:
@@ -366,14 +507,12 @@ def main():
         if n:
             langs.append((l, n))
     for l, _ in langs:
-        f = ROOT / 'i18n' / (l[1] + '.json')
-        words = json.loads(f.read_text(encoding='utf-8'))['t'] if f.exists() else {}
         m = re.search(r'<li lang="%s"><b>[^<]*</b>([^<]+)</li>' % l[2], top)      # トップの「それぞれの ことばで せつめい」の文
         mine = [b for b in books if b['lang'] is l]
-        pages.append(lang_page(l, mine, langs, html.unescape(m.group(1)) if m else '', words))
+        pages.append(lang_page(l, mine, langs, html.unescape(m.group(1)) if m else '', books))
         for i, b in enumerate(mine):       # 「ほかの本」は次の4冊（どの本にも、同じ数だけ入口ができる）
             same = [mine[(i + j) % len(mine)] for j in range(1, min(5, len(mine)))]
-            pages.append(book_page(b, same, words, video.get(b['id'])))
+            pages.append(book_page(b, same, video.get(b['id'])))
     pages.insert(0, index_page(books, langs))
 
     (OUT / 'style.css').write_text(CSS + '\n', encoding='utf-8')
