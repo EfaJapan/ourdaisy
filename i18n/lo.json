@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "lo",
   "reviewed": false,
-  "strings": 433
+  "strings": 435
  },
  "t": {
   "+ Easy Japanese": "+ ພາສາຍີ່ປຸ່ນແບບງ່າຍ",
@@ -437,6 +437,8 @@
   "Listen on YouTube": "ຟັງໃນ YouTube",
   "More books": "ປຶ້ມອື່ນໆ",
   "See all books": "ເບິ່ງປຶ້ມທັງໝົດ",
-  "Which language do you want to read?": "ເຈົ້າຢາກອ່ານພາສາໃດ?"
+  "Which language do you want to read?": "ເຈົ້າຢາກອ່ານພາສາໃດ?",
+  "Read without registering": "ອ່ານໂດຍບໍ່ຕ້ອງລົງທະບຽນ",
+  "Register for free to read more books": "ລົງທະບຽນຟຣີ ເພື່ອອ່ານປຶ້ມເພີ່ມເຕີມ"
  }
 }

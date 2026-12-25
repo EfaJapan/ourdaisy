@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "vi",
   "reviewed": false,
-  "strings": 433
+  "strings": 435
  },
  "t": {
   "+ Easy Japanese": "+ Tiếng Nhật dễ",
@@ -437,6 +437,8 @@
   "Listen on YouTube": "Nghe trên YouTube",
   "More books": "Các sách khác",
   "See all books": "Xem tất cả sách",
-  "Which language do you want to read?": "Bạn muốn đọc bằng tiếng nào?"
+  "Which language do you want to read?": "Bạn muốn đọc bằng tiếng nào?",
+  "Read without registering": "Đọc không cần đăng ký",
+  "Register for free to read more books": "Đăng ký miễn phí để đọc thêm sách"
  }
 }

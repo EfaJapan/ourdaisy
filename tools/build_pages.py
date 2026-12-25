@@ -15,6 +15,8 @@
   tools/book_easy.tsv         題（ふりがなつき）と、やさしい日本語の紹介。「漢字(かんじ)」と書く。
                               本が増えたら1行足す（番号・題・紹介をタブで区切る）。無い本は、一覧の題と紹介をそのまま出す
   tools/book_videos.json      動画（YouTube）のある本
+  tools/trial_books.json      登録なしで読める「おためし」の本（番号）。図書館GAS の library_share.gs の一覧（LTR_BOOKS_ か CONFIG の TRY_BOOKS）とそろえる
+                              books/try.json にして、図書館のトップと本のページで使う
 
 画面の決まり（図書館のトップと同じ）：やさしい日本語（ふりがなつき）＋英語をならべて書く。英語は i18n/od-i18n.js が、
 えらんだ ことばに入れ替える。だから T() の英語は i18n/*.json にある文と一字一句同じにする（無い文は、そこに13言語ぶん足す）。
@@ -206,6 +208,8 @@ h2 .en{font-size:.58em}
 .list b{display:block;font-size:16px;line-height:1.75;padding:8px 12px 0;color:var(--efa-dark)}
 .list span{display:block;font-size:14px;line-height:1.7;color:var(--text-lt);padding:2px 12px 8px}
 .list i{align-self:flex-start;font-style:normal;font-weight:700;font-size:12px;line-height:1.9;background:var(--efa-light);color:var(--efa-dark);border-radius:12px;padding:3px 10px;margin:auto 12px 12px;max-width:calc(100% - 24px)}
+.list i.try{background:#FFE2A8;color:#5A3200;margin-bottom:6px}.list i.try+i{margin-top:0}
+.trynote{text-align:center;font-weight:800;color:#8A4B00}.vers a{display:block;margin:-12px -18px;padding:12px 18px;text-decoration:none;color:inherit}.vers li:has(a:hover){border-color:var(--efa-accent)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
 .btn{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:68px;border-radius:24px;padding:10px 28px;font-weight:800;font-size:19px;line-height:1.7;text-align:center;text-decoration:none;border:3px solid var(--efa-blue);color:var(--efa-blue);background:#fff;box-shadow:var(--shadow)}
 .btn .en{font-size:.72em;color:inherit}
@@ -336,7 +340,8 @@ def pic(b, up, alt=''):
 
 
 def card(b, up, show_lang=False):
-    tag = '<i>%s</i>' % (ruby(lruby(b['lang'])) if show_lang else ruby('%s %s' % (b['age'][3], b['age'][0]))) if show_lang or b['age'] else ''
+    free = '<i class="try">🎁 とうろくなし</i>' if b['trial'] else ''
+    tag = free + '<i>%s</i>' % (ruby(lruby(b['lang'])) if show_lang else ruby('%s %s' % (b['age'][3], b['age'][0]))) if show_lang or b['age'] else free
     return '<li><a href="%sbooks/%s/" data-od-skip>%s<b>%s</b><span lang="%s">%s</span>%s</a></li>' % (
         up, b['id'], pic(b, up), ruby(b['jpr']), b['lang'][2], esc(b['title']), tag)
 
@@ -373,6 +378,19 @@ def book_page(b, same, video):
     credit = ''.join('<dt>%s</dt><dd>%s</dd>' % (k, esc(v)) for k, v in (('文', b['author']), ('絵', b['illust']), ('出版', b['pub'])) if v)
     img = '<img class="cover" src="%s" width="%d" height="%d" alt="%s">' % (up + b['img'], b['w'], b['h'], esc('『%s』の表紙' % b['jp'])) if b['img'] else ''
     vid = '<a class="btn" href="%s" rel="noopener">%s</a>' % (esc(video), T('🎬 動画(どうが)で 聞(き)く', 'Listen on YouTube')) if video else ''
+    need = ('この本は、登録なしで読めます。Free %s–Japanese digital book with audio. No registration needed.' if b['trial'] else
+            '読むには無料の会員登録（約2分）が必要です。Free %s–Japanese digital book with audio. Free registration is required to read.') % esc(l[6])
+    main_btn = '<a class="btn main" href="%s">%%s</a>' % read
+    if b['trial']:      # おためし：登録なしで、すぐ開く
+        cta = main_btn % T('▶ とうろく なしで 読(よ)む', 'Read without registering')
+        cta += '<a class="btn" href="%s?from=page&amp;register">%s</a>' % (up, T('✏️ とうろくして もっと 読(よ)む', 'Register for free to read more books'))
+    else:
+        cta = main_btn % T('▶ この本(ほん)を 読(よ)む', 'Read') + '<a class="btn" href="%s&amp;register">%s</a>' % (read, T('✏️ はじめての人(ひと)は とうろく', 'Register here'))
+    ver = lambda v: T(VERS[v][0] + ' ' + VERS[v][1] % lruby(l), VERS[v][2])
+    if b['trial']:
+        vers = ''.join('<li><a href="%s?book=%s-%s&amp;from=page">%s</a></li>' % (up, b['id'], v, ver(v)) for v in b['vers'])
+    else:
+        vers = ''.join('<li>%s</li>' % ver(v) for v in b['vers'])
     intro = '<p class="intro" data-od-skip>%s</p>' % ruby(b['easy']) if b['easy'] else '<p data-od-skip>%s</p>' % esc(b['desc'])
     body = f'''<article>
 <div class="sheet">
@@ -381,13 +399,13 @@ def book_page(b, same, video):
 <h1 data-od-skip><span class="o" lang="{l[2]}">{esc(b['title'])}</span><span class="j">{ruby(b['jpr'])}</span></h1>
 <ul class="tags">{tags}</ul>
 {intro}
-<div class="cta"><a class="btn main" href="{read}">{T('▶ この本(ほん)を 読(よ)む', 'Read')}</a><a class="btn" href="{read}&amp;register">{T('✏️ はじめての人(ひと)は とうろく', 'Register here')}</a>{vid}</div>
+<div class="cta">{cta}{vid}</div>
 </div>
 </div>
 ''' + (f'''<h2>{T('📖 お話(はなし)の はじまり', 'How the story begins')}</h2>
 <p class="open" lang="{l[2]}" data-od-skip>{esc(b['opening'])}</p>
 ''' if b['opening'] else '') + f'''<h2>{T('👀 読(よ)みかたを えらべます', 'Each book comes in three versions: mother tongue only, mother tongue + easy Japanese, and mother tongue + Japanese.' if len(b['vers']) == 3 else 'Read together as a family')}</h2>
-<ul class="vers v{len(b['vers'])}">{''.join('<li>%s</li>' % T(VERS[v][0] + ' ' + VERS[v][1] % lruby(l), VERS[v][2]) for v in b['vers'])}</ul>
+<ul class="vers v{len(b['vers'])}">{vers}</ul>
 <h2>{T('🎧 この図書館(としょかん)の いいところ', 'About OurDAISY')}</h2>
 {points(P_LIGHT, P_BOTH, P_FREE, P_APP)}
 ''' + (f'''<h2>{T('📚 ' + lruby(l) + 'の ほかの本(ほん)', 'More books')}</h2>
@@ -396,7 +414,7 @@ def book_page(b, same, video):
 <details class="adult"><summary>{T('おとなの方(かた)へ：この本(ほん)について', 'About this book')}</summary>
 <div data-od-skip><p>{esc(b['desc'])}</p>
 <dl><dt>ことば</dt><dd>{esc(lname(l))}・日本語</dd>{credit}<dt>日本語訳・音声</dt><dd>エファジャパン（声は合成音声）</dd></dl>
-<p>読むには無料の会員登録（約2分）が必要です。Free {esc(l[6])}–Japanese digital book with audio. Free registration is required to read.</p></div></details>
+<p>{need}</p></div></details>
 </article>'''
     ld = {'@type': 'Book', '@id': SITE + path, 'url': SITE + path, 'name': b['title'], 'alternateName': b['jp'], 'description': b['desc'],
           'inLanguage': [l[2], 'ja'], 'bookFormat': 'https://schema.org/EBook', 'isAccessibleForFree': True,
@@ -465,8 +483,11 @@ def index_page(books, langs):
 <div class="lead">{T('%dの ことば、%dさつの 絵本(えほん)。声(こえ)も 聞(き)けます。' % (k, n), 'Books available in many languages with Japanese versions.')}</div>
 <img class="illust" src="{up}icons/hero.jpg" width="1200" height="685" alt="図書館で 本や タブレットを 読む 子どもたち">{WAVE}</section>
 '''
+    trial = ''.join(card(b, up, True) for b in sorted((b for b in books if b['trial']), key=lambda b: (b['n'], b['lang'][1])))
     body = f'''<h2>{T('🌏 どの ことばで 読(よ)む？', 'Which language do you want to read?')}</h2>
 {lang_tiles(langs, books, up)}
+<h2>{T('🎁 とうろく なしで 読(よ)める本(ほん)', 'Read without registering')}</h2>
+<ul class="list">{trial}</ul>
 <h2>{T('✨ あたらしい本(ほん)', 'New books')}</h2>
 <ul class="list">{''.join(card(b, up, True) for b in new)}</ul>
 <h2>{T('🎧 この図書館(としょかん)の いいところ', 'About OurDAISY')}</h2>
@@ -492,6 +513,11 @@ def main():
     now = dt.datetime.now(JST)
     videos = json.loads((ROOT / 'tools' / 'book_videos.json').read_text(encoding='utf-8'))
     video = {k: v['url'] for k, v in videos.items() if dt.datetime.fromisoformat(v['from']) <= now}
+    trial, seen = json.loads((ROOT / 'tools' / 'trial_books.json').read_text(encoding='utf-8')), {}
+    for b in books:       # n：その言語の何冊目のおためしか（一覧で、ことばが かたよらないように並べる）
+        b['trial'] = b['id'] in trial
+        if b['trial']:
+            b['n'] = seen[b['lang'][1]] = seen.get(b['lang'][1], 0) + 1
     easy = {}
     for ln in (ROOT / 'tools' / 'book_easy.tsv').read_text(encoding='utf-8').splitlines():
         c = ln.split('\t')
@@ -509,12 +535,14 @@ def main():
     for l, _ in langs:
         m = re.search(r'<li lang="%s"><b>[^<]*</b>([^<]+)</li>' % l[2], top)      # トップの「それぞれの ことばで せつめい」の文
         mine = [b for b in books if b['lang'] is l]
-        pages.append(lang_page(l, mine, langs, html.unescape(m.group(1)) if m else '', books))
+        pages.append(lang_page(l, sorted(mine, key=lambda b: not b['trial']), langs, html.unescape(m.group(1)) if m else '', books))
         for i, b in enumerate(mine):       # 「ほかの本」は次の4冊（どの本にも、同じ数だけ入口ができる）
             same = [mine[(i + j) % len(mine)] for j in range(1, min(5, len(mine)))]
             pages.append(book_page(b, same, video.get(b['id'])))
     pages.insert(0, index_page(books, langs))
 
+    (OUT / 'try.json').write_text(json.dumps([{'id': b['id'], 't': b['title'], 'jp': b['jp'], 'l': b['lang'][1]} for b in books if b['trial']],
+                                             ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
     (OUT / 'style.css').write_text(CSS + '\n', encoding='utf-8')
     old, new, changed, today = state.get('pages', {}), {}, [], now.date().isoformat()
     for path, text in pages:

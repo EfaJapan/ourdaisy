@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "si",
   "reviewed": false,
-  "strings": 433
+  "strings": 435
  },
  "t": {
   "+ Easy Japanese": "+ පහසු ජපන් භාෂාව",
@@ -437,6 +437,8 @@
   "Listen on YouTube": "YouTube හි සවන් දෙන්න",
   "More books": "තවත් පොත්",
   "See all books": "සියලු පොත් බලන්න",
-  "Which language do you want to read?": "ඔබ කියවන්න කැමති කුමන භාෂාවෙන්ද?"
+  "Which language do you want to read?": "ඔබ කියවන්න කැමති කුමන භාෂාවෙන්ද?",
+  "Read without registering": "ලියාපදිංචි නොවී කියවන්න",
+  "Register for free to read more books": "තවත් පොත් කියවීමට නොමිලේ ලියාපදිංචි වන්න"
  }
 }

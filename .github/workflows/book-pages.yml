@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/build_pages.py', 'tools/book_videos.json', 'tools/book_easy.tsv', '.github/workflows/book-pages.yml']
+    paths: ['tools/build_pages.py', 'tools/book_videos.json', 'tools/book_easy.tsv', 'tools/trial_books.json', '.github/workflows/book-pages.yml']
 permissions:
   contents: write
   pages: write

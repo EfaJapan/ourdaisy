@@ -2,7 +2,7 @@
  "_meta": {
   "lang": "ne",
   "reviewed": false,
-  "strings": 433
+  "strings": 435
  },
  "t": {
   "+ Easy Japanese": "+ सजिलो जापानी",
@@ -437,6 +437,8 @@
   "Listen on YouTube": "YouTube मा सुन्नुहोस्",
   "More books": "अरू पुस्तकहरू",
   "See all books": "सबै पुस्तकहरू हेर्नुहोस्",
-  "Which language do you want to read?": "तपाईं कुन भाषामा पढ्न चाहनुहुन्छ?"
+  "Which language do you want to read?": "तपाईं कुन भाषामा पढ्न चाहनुहुन्छ?",
+  "Read without registering": "दर्ता नगरी पढ्नुहोस्",
+  "Register for free to read more books": "अरू पुस्तक पढ्न निःशुल्क दर्ता गर्नुहोस्"
  }
 }
