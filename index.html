@@ -2,13 +2,13 @@
 <html lang="ja">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EFA OURDAISY マルチメディアデイジー図書館</title>
+<title>無料の多言語絵本をよむ電子図書館 OurDAISY｜母語とやさしい日本語・音声つき</title>
 <meta name="description" content="日本で暮らす外国ルーツの子どもたちのための、無料の多言語電子図書館。ラオス語・クメール語・ミャンマー語・ネパール語・ポルトガル語・スペイン語・中国語など13言語の絵本を、母語とやさしい日本語・日本語で、音声つきで読めます。認定NPO法人エファジャパン。">
 <link rel="canonical" href="https://ourdaisy.efa-japan.org/">
 <meta name="google-site-verification" content="r39t7TYOWQOR1ueaDBZgxYzwJX9JYCjgGeTfyHunwjg">   <!-- Search Console（www.efa-japan.org を登録したアカウント） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OurDAISY（認定NPO法人エファジャパン）">
-<meta property="og:title" content="EFA OURDAISY マルチメディアデイジー図書館">
+<meta property="og:title" content="無料の多言語絵本をよむ電子図書館 OurDAISY｜母語とやさしい日本語・音声つき">
 <meta property="og:description" content="日本で暮らす外国ルーツの子どもたちのための、無料の多言語電子図書館。ラオス語・クメール語・ミャンマー語・ネパール語・ポルトガル語・スペイン語・中国語など13言語の絵本を、母語とやさしい日本語・日本語で、音声つきで読めます。認定NPO法人エファジャパン。">
 <meta property="og:url" content="https://ourdaisy.efa-japan.org/">
 <meta property="og:image" content="https://ourdaisy.efa-japan.org/icons/og-image.jpg">
@@ -17,6 +17,8 @@
 <meta property="og:image:alt" content="図書館で本やタブレットを読む子どもたちのイラスト。OurDAISY 多言語デジタル絵本図書館">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 2026-12-25：検索サイトに、サイトの名前と運営者を伝える -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://ourdaisy.efa-japan.org/#site", "url": "https://ourdaisy.efa-japan.org/", "name": "OurDAISY", "alternateName": ["EFA OURDAISY", "OurDAISY 多言語デジタル絵本図書館", "EFA OURDAISY マルチメディアデイジー図書館"], "inLanguage": "ja", "publisher": {"@id": "https://www.efa-japan.org/#org"}}, {"@type": "NGO", "@id": "https://www.efa-japan.org/#org", "name": "認定NPO法人エファジャパン", "alternateName": "EFA Japan", "url": "https://www.efa-japan.org/", "sameAs": ["https://www.youtube.com/@ourdaisy-library"]}]}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <!-- ホーム画面に置く（2026-11-22） -->
@@ -2443,6 +2445,12 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
 .od-langs-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .od-langs-chip{display:inline-block;padding:9px 14px;min-height:44px;line-height:1.6;border-radius:22px;background:#fff;border:2px solid #B8D9F0;color:#004070;font-weight:700;font-size:15px;text-decoration:none}
 .od-langs-chip:hover,.od-langs-chip:focus-visible{background:#EAF4FC}
+.od-want{background:#FFF8E1;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14.5px;line-height:1.75}
+.od-want a{color:#0065A4;font-weight:700}
+.od-langs-books{margin:18px auto 0;text-align:center;font-size:14.5px;line-height:1.7}
+.od-langs-books .en{display:block;font-size:12.5px;color:var(--text-lt,#546E7A)}
+.od-langs-books-l{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:center;margin-top:4px}
+.od-langs-books-l a{display:inline-block;padding:9px 2px;color:#0065A4}
 .od-langs-more{margin:16px auto 0;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,64,112,.08)}
 .od-langs-more summary{cursor:pointer;font-weight:700;color:#004070;font-size:14.5px;min-height:32px}
 .od-langs-more summary .en{font-size:12.5px;font-weight:600;color:#546E7A;margin-left:8px}
@@ -2525,6 +2533,7 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
         <div class="sub" id="login-en-sub">Log in to the library</div>
       </div>
       <div class="login-card-body">
+        <p id="od-want" class="od-want" hidden>📖 えらんだ <ruby>本<rt>ほん</rt></ruby>は、<ruby>図書館<rt>としょかん</rt></ruby>に <ruby>入<rt>はい</rt></ruby>ると すぐに ひらきます。はじめての <ruby>人<rt>ひと</rt></ruby>は、<a href="#register" onclick="LR.openRegister();return false">あたらしく <ruby>登録<rt>とうろく</rt></ruby>（<ruby>無料<rt>むりょう</rt></ruby>）</a>してください。<br><span class="en">Your book will open as soon as you log in. New here? Please register first (free).</span></p>
         <p style="font-size:13px;color:var(--text-lt);margin-bottom:14px;line-height:1.65" id="login-desc">
           <ruby>登録<rt>とうろく</rt></ruby>したメールアドレスを<ruby>入<rt>い</rt></ruby>れてください。<br>
           <span class="en">Enter your registered email address.</span>
@@ -2681,6 +2690,11 @@ details.od-dl .lr-btn-dl .od-v-en { font-size: 10px; opacity: .8; }
     <div class="od-langs-in">
       <p class="od-langs-lead">ことばを えらぶと、その ことばの <ruby>画面<rt>がめん</rt></ruby>で ひらきます。<span class="en">Tap a language to open the library in that language.</span></p>
       <div class="od-langs-chips"><a class="od-langs-chip" href="?lang=lo" lang="lo">ພາສາລາວ</a><a class="od-langs-chip" href="?lang=km" lang="km">ភាសាខ្មែរ</a><a class="od-langs-chip" href="?lang=my" lang="my">မြန်မာဘာသာ</a><a class="od-langs-chip" href="?lang=ne" lang="ne">नेपाली</a><a class="od-langs-chip" href="?lang=tl" lang="tl">Tagalog</a><a class="od-langs-chip" href="?lang=vi" lang="vi">Tiếng Việt</a><a class="od-langs-chip" href="?lang=pt" lang="pt">Português</a><a class="od-langs-chip" href="?lang=id" lang="id">Bahasa Indonesia</a><a class="od-langs-chip" href="?lang=th" lang="th">ภาษาไทย</a><a class="od-langs-chip" href="?lang=si" lang="si">සිංහල</a><a class="od-langs-chip" href="?lang=es" lang="es">Español</a><a class="od-langs-chip" href="?lang=hi" lang="hi">हिन्दी</a><a class="od-langs-chip" href="?lang=zh" lang="zh-Hans">中文</a></div>
+      <!-- 2026-12-25：本の一覧（登録なしで見られるページ。tools/build_pages.py が毎日つくる） -->
+      <div class="od-langs-books">
+        <p>📖 どんな <ruby>本<rt>ほん</rt></ruby>が あるか、<ruby>登録<rt>とうろく</rt></ruby>しないで <ruby>見<rt>み</rt></ruby>られます。<span class="en">See the book list without registering.</span></p>
+        <p class="od-langs-books-l"><a href="books/"><b>ぜんぶの本</b></a><a href="books/lo/">ラオス語の本</a><a href="books/km/">クメール語の本</a><a href="books/my/">ミャンマー語の本</a><a href="books/ne/">ネパール語の本</a><a href="books/tl/">タガログ語の本</a><a href="books/vi/">ベトナム語の本</a><a href="books/pt/">ポルトガル語の本</a><a href="books/id/">インドネシア語の本</a><a href="books/th/">タイ語の本</a><a href="books/si/">シンハラ語の本</a><a href="books/es/">スペイン語の本</a><a href="books/hi/">ヒンディー語の本</a></p>
+      </div>
       <details class="od-langs-more">
         <summary>それぞれの ことばで せつめい<span class="en">About OurDAISY in each language</span></summary>
         <ul class="od-langs-list">
@@ -5613,13 +5627,20 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   if (/(^|[?&])register(=|&|$)/.test(location.search.slice(1)) || location.hash === '#register') setTimeout(() => LR.openRegister(), 300);
 });
-// 2026-12-01：?book=BOOK-070-EJ で、その本をすぐ開く（ボランティアフォームの「読んで、みがく」から来たとき）。
-//   ログインと本の一覧の読み込みを待ってから開く（10分まで）。ログインしていなければ、ログインの画面のあとに開く
+// 2026-12-01：?book=BOOK-070-EJ で、その本をすぐ開く（ボランティアフォームの「読んで、みがく」・本のページから来たとき）。
+//   ログインと本の一覧の読み込みを待ってから開く（30分まで）。ログインしていなければ、ログインの画面のあとに開く
 (function () {
   const m = /[?&]book=(BOOK-\d{3,}-[A-Z]{2})(?:&|$)/i.exec(location.search); if (!m) return;
   const id = m[1].toUpperCase(); let n = 0;
+  // 2026-12-25：本のページ（books/）から来て、まだ入っていない人には、ログインの所まで動かして案内を出す。登録を書いているあいだも待つ（10分→30分）
+  document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+    const w = document.getElementById('od-want'), s = document.getElementById('od-login-sec');
+    if (_loggedIn || !w || !s) return;
+    w.hidden = false;
+    if (!/[?&]register(=|&|$)/.test(location.search)) s.scrollIntoView({ block: 'start' });
+  }, 400));
   const t = setInterval(() => {
-    if (++n > 1200) { clearInterval(t); return; }
+    if (++n > 3600) { clearInterval(t); return; }
     if (!_loggedIn || !lrFind(id)) return;
     clearInterval(t);
     try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])book=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
@@ -6854,8 +6875,9 @@ html.od-class #ods-sec, html.od-class .odm-item[data-odm-go="share"]{display:non
   }
   // 共有されたアドレス（?from=share／qr／group）で来たとき：アドレスから from を消し、ログインしていない人だけ数える（同じ端末は30日に1回）
   (function arrive() {
-    var m = /[?&]from=(share|qr|group)(?:&|$)/.exec(location.search); if (!m) return;   // group：まとめ役の方がグループに流す案内文
-    try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])from=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+    var m = /[?&](?:from=(share|qr|group|page)|src=(yt))(?:&|$)/.exec(location.search); if (!m) return;   // group：まとめ役の方がグループに流す案内文／page：本のページ（books/）／src=yt：YouTube の説明欄
+    m[1] = m[1] || m[2];
+    try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])(?:from|src)=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
     if (loggedIn()) return;
     var f = null; try { f = JSON.parse(ls(KEY) || 'null'); } catch (e) {}
     if (f && Date.now() - f.t < DAYS * 864e5) return;
