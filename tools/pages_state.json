@@ -1,5 +1,5 @@
 {
-"count": 116,
+"count": 117,
 "covers": {
 "BOOK-002": "1ILgX6OxdBA_80nn4kuORHn7OZDhhtzyq",
 "BOOK-004": "1Wju59yFf7HrxJguTHPFHnKGm5lJanGTR",
@@ -116,12 +116,13 @@
 "BOOK-115": "1pL5tZArtsN2T-f2FEylbMmcnN_poigzp",
 "BOOK-116": "1PiaQJJQmsTgxH_HuejMyFnz9bmyOhxrF",
 "BOOK-117": "1nZTCjLfYXEZsUFSDjICmMvZCCb-68-v1",
-"BOOK-118": "1XzPdE2Yhu6YnjuD-nP9gtHKDRo7PhFOm"
+"BOOK-118": "1XzPdE2Yhu6YnjuD-nP9gtHKDRo7PhFOm",
+"BOOK-119": "1K3ygZNMuHupeODKuGN_NhYTbcrvhUjUX"
 },
 "pages": {
 "books/": {
 "d": "2026-12-25",
-"h": "79d40ef47a99c970"
+"h": "f3dceff3605120e9"
 },
 "books/BOOK-002/": {
 "d": "2026-12-25",
@@ -393,15 +394,15 @@
 },
 "books/BOOK-070/": {
 "d": "2026-12-25",
-"h": "6b40c0c83ce8510a"
+"h": "d7a9242396d974f2"
 },
 "books/BOOK-071/": {
 "d": "2026-12-25",
-"h": "a43176ab9efe0bea"
+"h": "d463765c017a025d"
 },
 "books/BOOK-072/": {
 "d": "2026-12-25",
-"h": "a53569f3913d511a"
+"h": "3a1055361e0bb224"
 },
 "books/BOOK-073/": {
 "d": "2026-12-25",
@@ -557,7 +558,7 @@
 },
 "books/BOOK-111/": {
 "d": "2026-12-25",
-"h": "300347cd9d2da850"
+"h": "8665ef58055cc24b"
 },
 "books/BOOK-112/": {
 "d": "2026-12-25",
@@ -587,53 +588,57 @@
 "d": "2026-12-25",
 "h": "768a175928472b09"
 },
+"books/BOOK-119/": {
+"d": "2026-12-25",
+"h": "006f7cd6d3044f65"
+},
 "books/es/": {
 "d": "2026-12-25",
-"h": "cfe7013729846656"
+"h": "0cc0389a48dd9079"
 },
 "books/hi/": {
 "d": "2026-12-25",
-"h": "d3dfcdefd9a5322a"
+"h": "f808985b86d13881"
 },
 "books/id/": {
 "d": "2026-12-25",
-"h": "cc770a47565b85aa"
+"h": "ba05245b17fd9f08"
 },
 "books/km/": {
 "d": "2026-12-25",
-"h": "a04c20deebaa469f"
+"h": "1b7c8810d583b43b"
 },
 "books/lo/": {
 "d": "2026-12-25",
-"h": "3f6ec21f1704073e"
+"h": "8de64a46de048fe5"
 },
 "books/my/": {
 "d": "2026-12-25",
-"h": "2bfa79e4049326ad"
+"h": "b02f1cf28a839373"
 },
 "books/ne/": {
 "d": "2026-12-25",
-"h": "f564544a6316b754"
+"h": "5bac4767372b34ac"
 },
 "books/pt/": {
 "d": "2026-12-25",
-"h": "8f3603c1ce062192"
+"h": "c176ddf0f535b3f0"
 },
 "books/si/": {
 "d": "2026-12-25",
-"h": "852b99a23e0afd45"
+"h": "c34d3906fbdfe6c4"
 },
 "books/th/": {
 "d": "2026-12-25",
-"h": "209c0179a246b7b3"
+"h": "c4dfdae9a183bdb3"
 },
 "books/tl/": {
 "d": "2026-12-25",
-"h": "85d39915578be3dd"
+"h": "8a895383ce8ec69c"
 },
 "books/vi/": {
 "d": "2026-12-25",
-"h": "539f1d2c9207c360"
+"h": "e8acd0a437fa124c"
 }
 }
 }
