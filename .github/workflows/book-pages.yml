@@ -20,7 +20,7 @@ jobs:
     env:
       SITE: https://ourdaisy.efa-japan.org
       KEY: 8986a6a324e50be0ba37c846154abd29
-      CHANGED_FILE: ${{ runner.temp }}/changed.txt
+      CHANGED_FILE: /tmp/changed.txt
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
