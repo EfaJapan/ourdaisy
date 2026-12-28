@@ -5253,6 +5253,7 @@ function tick() {
     if (qi + 1 < pars.length) playFrom(qi + 1);
     else if (pi < bk.end) showPage(pi + 1, true);
     else if (pi > bk.end) { pause(); mark(-1); }   // 「本の情報」のページ
+    else if (rec && rec.pv) { pause(); mark(-1); toast('🎉 さいごまで よみました！ / 读完啦！'); }
     else if (rec && rec.vc) { pause(); mark(-1); toast('🎉 さいごまで 聞きました。気づいたことは「📝 気づいたことを送る」から。完了報告はボランティアフォームから。'); }
     else { pause(); mark(-1); if (sess) sess.finished = true;
       toast('🎉 さいごまで よみました！ かんそうを おしえてね', () => LR.openFeedback({ kind: 'よかった', book: LR.lastBook, done: true }));
@@ -5295,7 +5296,7 @@ if ('mediaSession' in navigator) safe(() => { const ms = navigator.mediaSession;
   ms.setActionHandler('nexttrack', () => showPage(pi + 1, playing)); ms.setActionHandler('previoustrack', () => showPage(pi - 1, playing)); });
 
 let spotT;
-function saveSpot() { if (!rec || !bk) return; if (rec.vc) { rec.last = pi; return; }   // 音声の確認の本は本だなに入れない
+function saveSpot() { if (!rec || !bk) return; if (rec.vc || rec.pv) { rec.last = pi; return; }   // 音声の確認の本は本だなに入れない
   clearTimeout(spotT);
   const r = rec, at = Math.min(pi, bk.end), total = bk.end + 1;
   spotT = setTimeout(() => { r.last = at; r.maxPage = Math.max(r.maxPage || 0, at); r.total = total; r.readAt = Date.now(); DB.put(r).catch(() => {}); }, 300); }
@@ -5308,7 +5309,7 @@ function openOverlay() { if (!V.classList.contains('open')) { V.classList.add('o
 function closeAll() { if (bk) closeBook(); V.classList.remove('open', 'reading'); V.setAttribute('aria-hidden', 'true');
   document.documentElement.style.overflow = ''; }
 async function openRec(r) {
-  if (!r.vc && !LR.token() && !LR.isTry(r.id)) { LR.authLost(); return; }   // 通行証（90日）が切れていたら、もう一度ログインしてもらう（音声の確認の本は除く）
+  if (!r.vc && !r.pv && !LR.token() && !LR.isTry(r.id)) { LR.authLost(); return; }   // 通行証（90日）が切れていたら、もう一度ログインしてもらう（音声の確認の本は除く）
   busy(true, '📖 <ruby>本<rt>ほん</rt></ruby>を ひらいています');
   try {
     await needZip();
@@ -5316,8 +5317,8 @@ async function openRec(r) {
     if (sess) sessEnd();   // 前の本の記録を先に閉じる
     ordFix(r); bk = await parseEpub(r.blob, !!r.vc); rec = r;
     // 2026-12-21：音声の確認（ボランティア）の本は、読書ログ（利用の数）に入れない
-    sess = r.vc ? null : { bookId: r.id, pages: new Set(), listened: 0, finished: false, mode: LR.token() ? 'reader' : 'try' };
-    if (!r.vc) { LR.lastBook = { id: r.id, title: r.title };
+    sess = r.vc || r.pv ? null : { bookId: r.id, pages: new Set(), listened: 0, finished: false, mode: LR.token() ? 'reader' : 'try' };
+    if (!r.vc && !r.pv) { LR.lastBook = { id: r.id, title: r.title };
       logPush({ book: r.id, ev: 'open', mode: sess.mode }); logFlush(false); }
     V.classList.toggle('vc', !!r.vc);
     $('lr-hd').textContent = r.vc ? r.title : (bk.title || r.title);   // 音声の確認：どの版かを題に出す
@@ -5332,8 +5333,9 @@ async function openRec(r) {
     toast('この本は ひらけませんでした。もういちど おしてね。');
   } finally { busy(false); }
 }
-function closeBook() { const wasVc = rec && rec.vc; pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading', 'vc', 'vcdock', 'atcover'); document.body.classList.remove('vc-docked'); V.style.top = V.style.height = V.style.bottom = '';
+function closeBook() { const wasVc = rec && rec.vc, wasPv = rec && rec.pv; pause(); saveSpot(); sessEnd(); bk = null; rec = null; V.classList.remove('reading', 'vc', 'vcdock', 'atcover'); document.body.classList.remove('vc-docked'); V.style.top = V.style.height = V.style.bottom = '';
   $('lr-hd').innerHTML = '📚 <ruby>本<rt>ほん</rt></ruby>だな <span class="lr-en">My bookshelf</span>'; renderShelf();
+  if (wasPv && LR.pvHome) setTimeout(LR.pvHome, 60);
   if (wasVc && LR.vcHome) setTimeout(LR.vcHome, 60); }   // 音声の確認：本を閉じたら、確認のはじめの画面へ
 window.addEventListener('popstate', () => {
   if ($('lr-set').classList.contains('open')) { $('lr-set').classList.remove('open'); }
@@ -5749,6 +5751,55 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 500);
 })();
 if (LR.forceReader) { const b = document.createElement('div'); b.className = 'lr-beta'; b.textContent = 'β版（ためし）'; document.body.appendChild(b); }
+// ── 試し読み（2026-12-28）：リンクを知っている人だけが、公開前の本を読む。#preview=鍵 ──
+//   本は preview/ に暗号にして置く（tools/make_preview.js）。一覧・検索・books/・新刊案内には出ない。
+//   会員の登録・読書ログ・本だなは使わない。鍵はアドレスの # より後ろにあり、サーバーには送られない
+(function () {
+  const m = /(?:^#|&)preview=([\w-]{43})(?:&|$)/.exec(location.hash || ''); if (!m) return;
+  const H = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const recs = {};
+  let key, dirName, list;
+  async function get(n) {
+    const r = await fetch('preview/' + dirName + '/' + n + '.bin');
+    if (!r.ok) throw new Error('http ' + r.status);
+    const u = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12) }, key, u.subarray(12));
+  }
+  const sheet = html => { $('vc-home-in').innerHTML = html; $('vc-home').classList.add('open'); };
+  function render() {
+    sheet('<h3>📖 試し読み <span class="lr-en" lang="zh-CN">试读</span></h3>' +
+      '<p class="vc-lead">公開前の試作です。このリンクを知っている人だけが読めます。<br><span lang="zh-CN">这是尚未公开的试读版。只有知道链接的人可以阅读。</span></p>' +
+      list.books.map(b => '<p class="vc-book" lang="zh-CN">' + H(b.title) + '</p><p class="vc-meta">' + H(b.sub) + '</p>' +
+        b.editions.map((e, i) => '<button type="button" class="vc-ed' + (i === 0 ? ' main' : '') + '" data-n="' + e.n + '"><span class="ic">▶</span><span>' + H(e.label) + '<small lang="zh-CN">' + H(e.zh) + '</small></span></button>').join('')).join(''));
+    $('vc-home-in').querySelectorAll('.vc-ed').forEach(x => x.onclick = () => openN(+x.dataset.n));
+  }
+  async function openN(n) {
+    $('vc-home').classList.remove('open');
+    if (!recs[n]) {
+      busy(true, '📖 本を じゅんびしています');
+      try {
+        const buf = await get(n);
+        recs[n] = { id: 'pv:' + n, pv: true, ord: 2, title: '', blob: new Blob([buf], { type: 'application/epub+zip' }), last: 0 };
+      } catch (e) { busy(false); render(); toast('いま 本を受け取れませんでした。もう一度おしてください。', () => openN(n)); return; }
+      busy(false);
+    }
+    await openRec(recs[n]);
+  }
+  LR.pvHome = () => { if (list) render(); };
+  async function start() {
+    try {
+      const raw = Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/') + '='), c => c.charCodeAt(0));
+      dirName = [...new Uint8Array(await crypto.subtle.digest('SHA-256', raw))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+      key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+      list = JSON.parse(new TextDecoder().decode(await get(0)));
+      render();
+    } catch (e) {
+      sheet('<h3>📖 試し読み</h3><div class="vc-err">この試し読みは ひらけませんでした。期間が終わったか、アドレスが途中で切れています。<br><span lang="zh-CN">无法打开试读版。可能已经结束，或链接不完整。</span></div>');
+    }
+  }
+  start();
+})();
+
 // ── 音声の確認（ボランティア。2026-12-21）──────────────────────────
 //   ボランティアフォームの「聞いて確かめる」・予約確認メールの専用リンクから（パソコンでもスマホでも）、#vcheck=通行証 で開く。
 //   公開前の本（作業フォルダの EPUB）を作業管理GAS（v69）から受け取り、この読む画面で聞く。
