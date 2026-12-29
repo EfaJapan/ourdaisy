@@ -324,6 +324,7 @@ def page(path, title, desc, body, crumbs, ld, image='', hero='', lang='', i18n=T
 <link rel="stylesheet" href="{up}books/style.css?v={CSS_V}">
 <script type="application/ld+json">{data}</script>
 {f'<script src="{up}i18n/od-i18n.js?v=1_3_1" defer></script>' if i18n else ''}
+<script src="{up}ads/tag.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header"><a class="header-brand" href="{up}"><img src="{up}icons/efa-logo.png" width="40" height="40" alt="エファジャパン"><span data-od-skip><b>EFA OURDAISY</b><span>Multimedia Daisy Library</span></span></a>{'<div class="header-controls"></div>' if i18n else ''}</header>
@@ -331,7 +332,7 @@ def page(path, title, desc, body, crumbs, ld, image='', hero='', lang='', i18n=T
 <nav class="crumb" aria-label="いまの場所" data-od-skip>{nav}</nav>
 {body}
 </main>
-<footer><p><a href="{up}">{ruby('図書館(としょかん)の トップ')}</a><a href="{up}books/">{ruby('本(ほん)を さがす')}</a><a href="{up}books/guide/">{ruby('先生(せんせい)・支援(しえん)する方(かた)へ')}</a><a href="https://efajapan.github.io/ourdaisy-studio/">{ruby('本(ほん)づくりの ボランティア')}</a></p><p data-od-skip>運営：<a href="https://www.efa-japan.org/">認定NPO法人エファジャパン</a></p></footer>
+<footer><p><a href="{up}">{ruby('図書館(としょかん)の トップ')}</a><a href="{up}books/">{ruby('本(ほん)を さがす')}</a><a href="{up}books/guide/">{ruby('先生(せんせい)・支援(しえん)する方(かた)へ')}</a><a href="https://efajapan.github.io/ourdaisy-studio/">{ruby('本(ほん)づくりの ボランティア')}</a></p><p data-od-skip>運営：<a href="https://www.efa-japan.org/">認定NPO法人エファジャパン</a></p><p data-od-skip><small>Google の広告から来た方の「登録」「本を開いた」の数だけを、Google の Cookie で数えています。名前やメールアドレスは送りません。<br>If you came from a Google ad, we use a Google cookie only to count sign-ups and book openings. We never send your name or email.</small></p></footer>
 </body>
 </html>
 '''
@@ -398,7 +399,7 @@ def book_page(b, same, video):
     vid = '<a class="btn" href="%s" rel="noopener">%s</a>' % (esc(video), T('🎬 動画(どうが)で 聞(き)く', 'Listen on YouTube')) if video else ''
     need = ('この本は、登録なしで読めます。Free %s–Japanese digital book with audio. No registration needed.' if b['trial'] else
             '読むには無料の会員登録（約2分）が必要です。Free %s–Japanese digital book with audio. Free registration is required to read.') % esc(l[6])
-    main_btn = '<a class="btn main" href="%s">%%s</a>' % read
+    main_btn = '<a class="btn main" data-ad-open href="%s">%%s</a>' % read
     if b['trial']:      # おためし：登録なしで、すぐ開く
         cta = main_btn % T('▶ とうろく なしで 読(よ)む', 'Read without registering')
         cta += '<a class="btn" href="%s?from=page&amp;register">%s</a>' % (up, T('✏️ とうろくして もっと 読(よ)む', 'Register for free to read more books'))

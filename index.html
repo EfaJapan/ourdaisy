@@ -5651,6 +5651,9 @@ async function rgSubmit() {
   if (!res.ok) return rgShowErr([], 'いま 登録できませんでした。もういちど おしてください。<br>Please try again.');
   // 登録できた → そのまま図書館へ
   LR.onAuth(res);
+  if (res.created && /(^|;\s*)_gcl_(aw|gb)=/.test(document.cookie)) safe(() => {   // Google の広告から来た人の登録だけを数える（名前・メールは送らない）
+    const f = document.createElement('iframe'); f.hidden = true; f.referrerPolicy = 'no-referrer'; f.src = 'ads/registered.html'; document.body.appendChild(f);
+  });
   if (res.created && window.ODS) ODS.registered();   // 2026-11-28：共有されたアドレスから来た人の登録を数える（だれかは送らない）
   safe(() => { sessionStorage.setItem('efa_email', v.email); localStorage.setItem('efa_last_email', v.email); });
   try { _email = v.email; } catch (e) {}
@@ -6413,6 +6416,7 @@ html.od-class .odi-org{display:none!important}
         h4('この ' + R('端末', 'たんまつ') + 'に のこる もの', 'On this device') +
         '<div class="odm-card">' +
         ja('ログインの ' + R('記録', 'きろく') + '・' + R('本', 'ほん') + 'だなの ' + R('本', 'ほん') + '・' + R('設定', 'せってい') + 'は、この ' + R('端末', 'たんまつ') + 'に のこります。' + R('退会', 'たいかい') + 'すると ' + R('消', 'き') + 'えます。', 'Your login pass, the books on your bookshelf and your settings are kept on this device. They are deleted when you leave the library.') +
+        ja('Google の ' + R('広告', 'こうこく') + 'から ' + R('来', 'き') + 'た ときだけ、' + R('登録', 'とうろく') + 'や ' + R('本', 'ほん') + 'を ひらいた ' + R('数', 'かず') + 'を Google の Cookie で かぞえます。' + R('名前', 'なまえ') + 'や メールアドレスは ' + R('送', 'おく') + 'りません。', 'Only if you came from a Google ad, a Google cookie counts sign-ups and book openings. We never send your name or email address.') +
         '</div>' +
         h4(R('運営', 'うんえい') + 'を ' + R('引', 'ひ') + 'き' + R('継', 'つ') + 'ぐ とき', 'If the library is handed over') +
         '<div class="odm-card">' +
