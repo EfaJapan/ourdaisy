@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 応援してくださった皆さま（2026-12-29）。お名前が検索サイトに出ないよう noindex。サイト地図にも入れない。
+     お名前はこのファイルに書かない（公開リポジトリのため）。図書館GAS（action=share, kind=supporters）から受け取る。
+     受け取れないとき・まだ1人もいないときは、お名前の所を出さない -->
+<meta name="robots" content="noindex">
+<title>応援してくださった皆さま｜OurDAISY（アワデイジー）</title>
+<meta name="description" content="ご寄付で OurDAISY の絵本づくりを支えてくださった皆さまのご紹介と、2万円で絵本1冊を応援する方法のご案内です。">
+<meta name="theme-color" content="#004070">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&amp;family=Nunito:wght@400;700;800&amp;family=Kaisei+Decol:wght@700&amp;display=swap">
+<link rel="stylesheet" href="../books/style.css">
+<style>
+.hero h1{font-size:clamp(25px,6.4vw,42px)}.hero{padding-top:34px}.hero .lead{font-weight:400;font-size:16px;margin-bottom:22px}
+.ty{max-width:660px;margin:6px auto 30px;font-size:16px;text-align:center;text-wrap:balance}
+#names h2{font-size:20px;margin:26px 0 16px}
+.sup{list-style:none;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),380px));justify-content:center;max-width:960px;margin:auto}
+.sup a{display:flex;gap:12px;align-items:center;height:100%;background:#fff;border:2px solid var(--border);border-radius:20px;padding:14px;text-decoration:none;color:var(--text);box-shadow:var(--shadow)}
+.sup a:hover{border-color:var(--efa-accent)}
+.sup img{width:84px;height:105px;object-fit:cover;object-position:top;border-radius:10px;flex:none;background:#E3F0FA}.sup span{min-width:0}
+.sup b{display:block;font-size:20px;line-height:1.5;color:var(--efa-dark);overflow-wrap:anywhere}.sup b small{font-size:14px;font-weight:400;white-space:nowrap}
+.sup em{display:block;font-style:normal;font-size:14px;line-height:1.6;text-wrap:balance}.sup i{display:block;font-style:normal;font-size:13px;color:var(--text-lt);line-height:1.6}
+.sup u{display:inline-block;font-size:14px;font-weight:700;color:var(--efa-blue);margin-top:4px}
+.nt{font-size:14px;color:var(--text-lt);text-align:center;margin-top:28px;text-wrap:balance}
+.dn{background:#fff;border:2px solid #F4B183;border-radius:24px;max-width:780px;margin:44px auto 0;padding:26px 20px 24px;text-align:center}
+.dn h2{font-size:clamp(21px,5vw,26px);margin:0 0 10px}.dn p{font-size:16px;max-width:600px;margin:0 auto 10px;text-wrap:balance}
+.dn ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0;font-size:15px;line-height:1.7}.dn li{text-wrap:balance}
+.dn li b{display:block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#E6F2FA;color:#004070;margin:0 auto 6px}
+.dn .go{display:inline-block;background:#C24E00;color:#fff;font-weight:800;font-size:18px;text-decoration:none;border-radius:32px;padding:12px 30px;margin:4px 0 12px}.dn .go:hover{background:#A34100}
+.dn p.sm{font-size:13.5px;color:var(--text-lt)}.dn .sm a{display:inline-block;padding:4px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="header-brand" href="../"><img src="../icons/efa-logo.png" width="40" height="40" alt="エファジャパン"><span data-od-skip><b>EFA OURDAISY</b><span>Multimedia Daisy Library</span></span></a></header>
+<section class="hero"><h1>応援してくださった皆さま</h1><p class="lead">ご寄付が、絵本になって届いています</p><svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C200 0 400 0 600 24S1000 56 1200 20V60Z" fill="#F7FBFF"/></svg></section>
+<main>
+<p class="ty">この図書館の絵本づくりは、皆さまのご寄付に支えられています。心より感謝申し上げます。<span id="how" hidden>お名前を押すと、掲載した絵本がひらきます。</span></p>
+<div id="names" aria-live="polite"></div>
+<p class="nt" id="note" hidden>お名前は、それぞれの絵本の最後のページにもあります。登録をしなくてもお読みいただけます。</p>
+<section class="dn">
+<h2>2万円で、絵本が1冊生まれます</h2>
+<p>2万円のご寄付で、母語と日本語で読める電子絵本が1冊完成します。できた絵本は、この図書館で、だれでも無料で読むことができます。</p>
+<p>ご希望の方のお名前を、絵本の最後のページと、このページでご紹介します。</p>
+<ol><li><b>1</b>寄付のページで、2万円をお選びください</li><li><b>2</b>カードでお支払いください</li><li><b>3</b>続いてひらくフォームで、お名前の掲載をお選びください</li></ol>
+<a class="go" href="https://www.efa-japan.org/partner/join/#ourdaisy20000" target="_blank" rel="noopener">2万円で絵本づくりを応援する</a>
+<p class="sm">認定NPO法人へのご寄付として、寄付金控除の対象になります。<br><a href="https://www.efa-japan.org/partner/join/#once" target="_blank" rel="noopener">ほかの金額で応援する</a></p>
+<p class="sm">銀行振込で応援してくださる方で、お名前の掲載をご希望の場合は、<a href="mailto:info@efa-japan.org">info@efa-japan.org</a> へご連絡ください。</p>
+</section>
+</main>
+<footer><p><a href="../"><ruby>図書館<rt>としょかん</rt></ruby>の トップ</a><a href="../books/"><ruby>本<rt>ほん</rt></ruby>を さがす</a><a href="../books/guide/"><ruby>先生<rt>せんせい</rt></ruby>・<ruby>支援<rt>しえん</rt></ruby>する<ruby>方<rt>かた</rt></ruby>へ</a><a href="https://efajapan.github.io/ourdaisy-studio/"><ruby>本<rt>ほん</rt></ruby>づくりの ボランティア</a></p><p data-od-skip>運営：<a href="https://www.efa-japan.org/">認定NPO法人エファジャパン</a></p></footer>
+<script>
+(function () {
+  'use strict';
+  var GAS = 'https://script.google.com/macros/s/AKfycbwSrqY5f7XnzFZ-dWJ0qrvGW_DCkLaKP-bqa4nTAVCYFBqqv6rTP5kQKnpGohOH05k3/exec';   // index.html の SITE_CONFIG.GAS_URL と同じ
+  var LANG = { ne: 'ネパール語', vi: 'ベトナム語', tl: 'タガログ語', pt: 'ポルトガル語', es: 'スペイン語', id: 'インドネシア語', my: 'ミャンマー語', km: 'クメール語', lo: 'ラオス語', th: 'タイ語', si: 'シンハラ語', hi: 'ヒンディー語', zh: '中国語' };
+  function el(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+  function json(r) { if (!r.ok) throw new Error(r.status); return r.json(); }
+  function card(x, book) {
+    var li = el('li'), a = el('a'), img = el('img'), s = el('span'), b = el('b', x.name);
+    a.href = '../?book=' + x.book + '-SJ';
+    img.src = '../books/img/' + x.book + '.jpg'; img.alt = ''; img.width = 84; img.height = 105;
+    b.appendChild(el('small', ' 様'));
+    s.appendChild(b);
+    if (book) { s.appendChild(el('em', '『' + book.jp + '』')); s.appendChild(el('i', (LANG[book.l] || '外国語') + 'と日本語')); }
+    s.appendChild(el('u', '絵本をひらく'));
+    a.appendChild(img); a.appendChild(s); li.appendChild(a);
+    return li;
+  }
+  function show(list, books) {
+    var box = document.getElementById('names'), uls = {}, n = 0;
+    list.forEach(function (x) {
+      if (!x || !x.name || !/^BOOK-\d{3,}$/.test(x.book)) return;
+      var c = x.campaign || '', key = 'c' + c;
+      if (!uls[key]) { if (c) box.appendChild(el('h2', c)); uls[key] = box.appendChild(el('ul')); uls[key].className = 'sup'; }
+      uls[key].appendChild(card(x, books[x.book])); n++;
+    });
+    document.getElementById('how').hidden = document.getElementById('note').hidden = !n;
+  }
+  Promise.all([
+    fetch(GAS, { method: 'POST', body: new URLSearchParams({ action: 'share', kind: 'supporters' }) }).then(json),
+    fetch('../books/try.json').then(json).catch(function () { return []; })
+  ]).then(function (r) {
+    var books = {};
+    r[1].forEach(function (b) { books[b.id] = b; });
+    if (r[0] && Array.isArray(r[0].list)) show(r[0].list, books);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
