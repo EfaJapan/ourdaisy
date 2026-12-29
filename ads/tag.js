@@ -4,8 +4,8 @@
    - 名前・メールアドレスは送らない。人に合わせた広告（追いかける広告）には使わない
    - ID が空のあいだは何もしない。止めるときは ID を空にする */
 (function () {
-  var ID = '';                              // AW-から始まる番号
-  var LABEL = { register: '', open: '' };   // 会員登録の完了／本を開いた
+  var ID = 'AW-18664016961';                              // AW-から始まる番号
+  var LABEL = { register: '2nmNCOrd-NcdEMGY2cNF', open: '32iaCO3d-NcdEMGY2cNF' };   // 会員登録の完了／本を開いた
   if (!/^AW-\d+$/.test(ID)) return;
   var fromAd = /[?&](gclid|gbraid|wbraid)=/.test(location.search) || /(^|;\s*)_gcl_(aw|gb)=/.test(document.cookie);
   if (!fromAd) return;
