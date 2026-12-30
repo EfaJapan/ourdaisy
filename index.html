@@ -5220,7 +5220,9 @@ function addCoverPlay(host) {
 function mark(k) {
   V.querySelectorAll('.mo-active').forEach(e => e.classList.remove('mo-active'));
   const el = V.querySelector('[data-par="' + k + '"]');
-  if (el) { el.classList.add('mo-active'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  if (el) { el.classList.add('mo-active');
+    // 2026-12-29：ページを切りかえた直後（いちばん上・1つめの段落）は動かさない。絵の下の本文まで送られて、絵が見えなくなるため
+    if (!(k === 0 && $('lr-page').scrollTop === 0)) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   if (LR.vcSync) LR.vcSync();
 }
 // Safari（Mac・iPhone）は、ボタンを おした あと すぐに play() しないと 再生を ことわる。
